@@ -1,243 +1,32 @@
-/* ===================================
-   INICIAR EN PORTADA
-=================================== */
-
-if ("scrollRestoration" in history) {
-    history.scrollRestoration = "manual";
-}
-
-window.addEventListener("load", () => {
-
-    // Respetamos los enlaces internos
-    // cuando el usuario navega intencionalmente.
-    if (!window.location.hash) {
-
-        window.scrollTo({
-            top: 0,
-            left: 0,
-            behavior: "instant"
-        });
-
-    }
-
+(() => {
+'use strict';
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.addEventListener('load', () => { if (!location.hash) window.scrollTo(0, 0); });
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = id => document.getElementById(id);
+  const sobre = $('sobre');
+  sobre.addEventListener('click', () => { const abierto = sobre.classList.toggle('abierto'); sobre.setAttribute('aria-expanded', String(abierto)); sobre.setAttribute('aria-label', abierto ? 'Cerrar sobre' : 'Abrir sobre'); });
+  const audio = $('audioBoda'), vinilo = $('vinilo'), control = $('controlMusica'), error = $('errorMusica');
+  const sync = () => { const on = !audio.paused; vinilo.classList.toggle('reproduciendo', on); vinilo.setAttribute('aria-pressed', String(on)); control.textContent = on ? '❚❚ Pausar música' : '▶ Reproducir'; };
+  async function toggleAudio() { if (!audio.paused) { audio.pause(); return; } try { error.textContent = ''; audio.muted = false; audio.volume = 1; await audio.play(); } catch(e) { error.textContent = 'No se pudo reproducir. Revisa el archivo musica/cancion.mp3.'; console.error('Audio:', e); } }
+  vinilo.addEventListener('click', toggleAudio); control.addEventListener('click', toggleAudio); audio.addEventListener('play', sync); audio.addEventListener('pause', sync); audio.addEventListener('error', () => { error.textContent = 'Canción no disponible. Comprueba la ruta y el formato MP3.'; sync(); });
+  const reveals = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) reveals.forEach(el => el.classList.add('visible'));
+  else { const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }), {threshold: 0.08}); reveals.forEach(el => observer.observe(el)); }
+  const boda = new Date('2027-04-04T15:00:00-06:00').getTime();
+  function cuenta() { const diff = Math.max(0, boda - Date.now()); const values = [Math.floor(diff/86400000),Math.floor(diff%86400000/3600000),Math.floor(diff%3600000/60000),Math.floor(diff%60000/1000)]; ['dias','horas','minutos','segundos'].forEach((id,i) => $(id).textContent = String(values[i]).padStart(2,'0')); if (!diff) clearInterval(timer); }
+  const timer = setInterval(cuenta, 1000); cuenta();
+  const modal = $('modalInspiracion'), imgs = ['images/inspiracion1.jpg','images/inspiracion2.jpg','images/inspiracion3.jpg','images/inspiracion4.jpg']; let idx = 0;
+  function renderSlide() { $('imagenInspiracion').src = imgs[idx]; $('imagenInspiracion').alt = `Inspiración de vestimenta ${idx+1}`; $('indicadorInspiracion').textContent = `${idx+1} / ${imgs.length}`; }
+  $('abrirInspiracion').addEventListener('click', () => { renderSlide(); modal.showModal(); });
+  $('cerrarInspiracion').addEventListener('click', () => modal.close());
+  $('anteriorInspiracion').addEventListener('click', () => { idx = (idx - 1 + imgs.length) % imgs.length; renderSlide(); });
+  $('siguienteInspiracion').addEventListener('click', () => { idx = (idx + 1) % imgs.length; renderSlide(); });
+  modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+  const numero = $('numeroTarjeta'), copiar = $('copiarTarjeta');
+  const tarjeta = numero.textContent.trim();
+  if (tarjeta !== 'AGREGA_AQUI_TU_NUMERO' && tarjeta.length > 0) copiar.disabled = false;
+  copiar.addEventListener('click', async () => { try { await navigator.clipboard.writeText(numero.textContent.trim()); $('mensajeCopia').textContent = 'Número copiado'; } catch(e) { $('mensajeCopia').textContent = 'Selecciona y copia el número manualmente.'; } });
+  ['linkLiverpool','linkAmazon'].forEach(id => { const a = $(id); if (a.getAttribute('href') === '#') a.addEventListener('click', e => e.preventDefault()); });
 });
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    /* ============================
-       SOBRE
-    ============================ */
-
-    const sobre = document.getElementById("sobre");
-
-    sobre.addEventListener("click", () => {
-
-        sobre.classList.toggle("abierto");
-
-        const abierto =
-            sobre.classList.contains("abierto");
-
-        sobre.setAttribute(
-            "aria-label",
-            abierto
-                ? "Cerrar invitación"
-                : "Abrir invitación"
-        );
-
-    });
-
-
-    /* ===================================
-   REPRODUCTOR DE MUSICA
-=================================== */
-
-const vinilo = document.getElementById("vinilo");
-const audio = document.getElementById("audioBoda");
-const control = document.getElementById("controlMusica");
-
-function actualizarMusica() {
-
-    const reproduciendo = !audio.paused;
-
-    vinilo.classList.toggle(
-        "reproduciendo",
-        reproduciendo
-    );
-
-    vinilo.setAttribute(
-        "aria-pressed",
-        String(reproduciendo)
-    );
-
-    control.textContent = reproduciendo
-        ? "❚❚ Pausar música"
-        : "▶ Reproducir música";
-}
-
-async function cambiarMusica() {
-
-    if (!audio.paused) {
-        audio.pause();
-        return;
-    }
-
-    try {
-
-        audio.muted = false;
-        audio.volume = 1;
-
-        await audio.play();
-
-        console.log("Música reproduciéndose");
-
-    } catch (error) {
-
-        console.error(
-            "Error al reproducir:",
-            error.name,
-            error.message
-        );
-
-        control.textContent =
-            "No se pudo reproducir";
-    }
-}
-
-vinilo.addEventListener("click", cambiarMusica);
-control.addEventListener("click", cambiarMusica);
-
-audio.addEventListener("play", actualizarMusica);
-audio.addEventListener("pause", actualizarMusica);
-
-audio.addEventListener("error", () => {
-
-    console.error(
-        "Error de audio:",
-        audio.error?.code,
-        audio.error?.message
-    );
-
-    control.textContent =
-        "Audio no disponible";
-});
-
-audio.addEventListener("canplay", () => {
-    console.log("Audio listo");
-});
-
-    
-
-    /* ============================
-       ANIMACIONES SCROLL
-    ============================ */
-
-    const elementos =
-        document.querySelectorAll(".reveal");
-
-    if (!("IntersectionObserver" in window)) {
-
-        elementos.forEach(elemento => {
-            elemento.classList.add("visible");
-        });
-
-    } else {
-
-        const observer =
-            new IntersectionObserver(
-
-                (entries) => {
-
-                    entries.forEach(entry => {
-
-                        if (entry.isIntersecting) {
-
-                            entry.target.classList.add(
-                                "visible"
-                            );
-
-                            observer.unobserve(
-                                entry.target
-                            );
-
-                        }
-
-                    });
-
-                },
-
-                {
-                    threshold: 0.1
-                }
-
-            );
-
-        elementos.forEach(elemento => {
-            observer.observe(elemento);
-        });
-
-    }
-
-
-    /* ============================
-       CUENTA REGRESIVA
-    ============================ */
-
-    const fechaBoda =
-        new Date("2027-04-04T15:00:00-06:00")
-            .getTime();
-
-    const campos = {
-        dias: document.getElementById("dias"),
-        horas: document.getElementById("horas"),
-        minutos: document.getElementById("minutos"),
-        segundos: document.getElementById("segundos")
-    };
-
-
-    function actualizarContador() {
-
-        const ahora = Date.now();
-
-        const diferencia =
-            Math.max(0, fechaBoda - ahora);
-
-        const dias = Math.floor(
-            diferencia / 86400000
-        );
-
-        const horas = Math.floor(
-            (diferencia % 86400000) / 3600000
-        );
-
-        const minutos = Math.floor(
-            (diferencia % 3600000) / 60000
-        );
-
-        const segundos = Math.floor(
-            (diferencia % 60000) / 1000
-        );
-
-        campos.dias.textContent =
-            String(dias).padStart(2, "0");
-
-        campos.horas.textContent =
-            String(horas).padStart(2, "0");
-
-        campos.minutos.textContent =
-            String(minutos).padStart(2, "0");
-
-        campos.segundos.textContent =
-            String(segundos).padStart(2, "0");
-
-        if (diferencia === 0) {
-            clearInterval(intervaloContador);
-        }
-
-    }
-
-    const intervaloContador =
-        setInterval(actualizarContador, 1000);
-
-    actualizarContador();
-
-});
+})();
