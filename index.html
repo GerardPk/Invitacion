@@ -106,17 +106,24 @@
 
         <div class="reproductor">
 
-            <button id="vinilo"
-                    class="vinilo"
-                    type="button"
-                    aria-label="Reproducir música"
-                    aria-pressed="false">
+            <!-- Contenedor que agrupa la portada y el vinilo -->
+            <div class="vinilo-wrapper">
+                
+                <!-- Foto de portada (cambia la ruta por la foto que elijas) -->
+                <img src="images/portada.jpg" alt="Portada Nuestra Canción" class="portada-album">
 
-                <div class="vinilo-centro">
-                    ♡
-                </div>
+                <!-- El disco de vinilo que sobresale a la derecha -->
+                <button id="vinilo"
+                        class="vinilo"
+                        type="button"
+                        aria-label="Reproducir música"
+                        aria-pressed="false">
+                    <div class="vinilo-centro">
+                        ♡
+                    </div>
+                </button>
 
-            </button>
+            </div>
 
             <p class="texto-musica">
                 Nuestra canción
@@ -125,20 +132,20 @@
             <button id="controlMusica"
                     class="boton-musica"
                     type="button">
-
                 ▶ Reproducir
-
             </button>
 
-           <audio
+            <!-- Nota: Vi que aquí cambiaste el nombre a cancion.mp3, asegúrate de que coincida con tu archivo -->
+            <audio
                 id="audioBoda"
-                preload="metadata"
+                preload="auto"
                 playsinline
                 loop
                 src="musica/cancion.mp3">
             </audio>
 
         </div>
+
 
         <a href="#bienvenida"
            class="boton-elegante">
@@ -412,7 +419,7 @@
                     <span class="color azul"></span>
 
                     <p>
-                        Azul claro
+                        Azul petróleo / rey medio
                         <br>
                         Reservado para el novio
                     </p>
@@ -501,6 +508,16 @@
                 disabled>
 
                 ♡ Confirmar asistencia
+
+            </button>
+
+            <button
+                id="noAsistireBtn"
+                class="boton-no-asistire"
+                type="button"
+                disabled>
+
+                No podré asistir
 
             </button>
 

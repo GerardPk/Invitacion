@@ -41,6 +41,9 @@ const estadoElemento =
 const botonConfirmar =
   document.getElementById("confirmarBtn");
 
+const botonNoAsistire =
+  document.getElementById("noAsistireBtn");
+
 const botonSumar =
   document.getElementById("sumar");
 
@@ -173,6 +176,8 @@ function actualizarControles() {
     !habilitado || cantidad >= invitado.boletos;
 
   botonConfirmar.disabled = !habilitado;
+
+  botonNoAsistire.disabled = !habilitado;
 
 }
 
@@ -404,11 +409,84 @@ function mostrarError(mensaje) {
   }
 
   botonConfirmar.disabled = true;
+  botonNoAsistire.disabled = true;
   botonSumar.disabled = true;
   botonRestar.disabled = true;
 
 }
 
+/* ===================================
+   NO ASISTIRE
+=================================== */
+
+botonNoAsistire.addEventListener(
+  "click",
+  async () => {
+
+    if (
+      !invitado ||
+      !invitado.confirmacionAbierta ||
+      guardando
+    ) {
+      return;
+    }
+
+    const respuesta = window.confirm(
+      "¿Confirmas que no podrás asistir a nuestra boda?"
+    );
+
+    if (!respuesta) {
+      return;
+    }
+
+    guardando = true;
+    actualizarControles();
+
+    botonNoAsistire.textContent =
+      "Guardando respuesta...";
+
+    estadoElemento.textContent =
+      "Estamos registrando tu respuesta.";
+
+    try {
+
+      await enviarConfirmacion(0);
+
+      const guardado =
+        await verificarConfirmacion(0);
+
+      if (!guardado) {
+        throw new Error(
+          "No fue posible verificar la respuesta"
+        );
+      }
+
+      cantidad = 0;
+      actualizarCantidad();
+
+      estadoElemento.textContent =
+        "Gracias por avisarnos. Lamentaremos no contar con tu presencia. ♡";
+
+    } catch (error) {
+
+      console.error(error);
+
+      estadoElemento.textContent =
+        "No pudimos verificar tu respuesta. Recarga la página para comprobar si se guardó.";
+
+    } finally {
+
+      guardando = false;
+
+      botonNoAsistire.textContent =
+        "No podré asistir";
+
+      actualizarControles();
+
+    }
+
+  }
+);
 
 /* ===================================
    INICIAR
