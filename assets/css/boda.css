@@ -329,17 +329,42 @@ body.boda-page {
     text-align: center;
 }
 
-.vinilo {
+/* Contenedor que agrupa la portada y el vinilo */
+.vinilo-wrapper {
     position: relative;
+    width: 120px;  /* Ancho de la portada */
+    height: 120px; /* Alto de la portada */
+    margin: 0 auto 15px;
+    /* Desplaza ligeramente a la izquierda para centrar visualmente portada + medio vinilo */
+    transform: translateX(-28px); 
+}
+
+/* Foto de portada */
+.portada-album {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+    z-index: 2; /* Queda por encima del vinilo */
+    box-shadow: 0 10px 20px #0004;
+}
+
+/* Tu clase .vinilo adaptada para sobresalir por la derecha */
+.vinilo {
+    position: absolute;
+    top: 2.5px;      /* Centrado vertical respecto a los 120px de la portada */
+    right: -57px;    /* Exactamente la mitad de los 115px del vinilo */
     width: 115px;
     height: 115px;
     padding: 0;
     border: 0;
     border-radius: 50%;
-    margin: 0 auto 15px;
+    margin: 0;
     display: grid;
     place-items: center;
     cursor: pointer;
+    z-index: 1;      /* Queda detrás de la portada */
 
     background:
         repeating-radial-gradient(
@@ -395,6 +420,7 @@ body.boda-page {
         transform: rotate(360deg);
     }
 }
+
 
 /* ===================================
    BOTONES
@@ -922,3 +948,4 @@ body.boda-page {
     opacity: 0.45;
     cursor: not-allowed;
 }
+
