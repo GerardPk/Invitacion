@@ -1,103 +1,551 @@
 <!DOCTYPE HTML>
+<html lang="es">
 
-<html>
-	<head>
-		<title>Dimension by HTML5 UP</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<head>
+    <meta charset="utf-8">
 
-		<!-- Wrapper -->
-			<div id="wrapper">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
 
-				<!-- Header -->
-					<header id="header">
-						<div class="logo">
-							<span class="con fa-utensils"></span>
-						</div>
-						<div class="content">
-							<div class="inner">
-								<h1>Estas invitado!</h1>
-								<h3 id="nombre">Cargando...</h3>
-								<h4 id="boletos"></h4>
-								
-							</div>
-						</div>
-						
-						<div>
-							<h2 class="major">a nuestra boda!</h2>
-								<span class="image main"><img src="images/pic01.jpg" alt="" /></span>
-								<p></p>
-								<p>Será un honor contar con tu presencia</p>
-								<p>Queremos compartir este momento especial contigo.</p>
-						</div>
-						
-						<div>
-							<h2 class="major">Fecha</h2>
-								<span class="image main"><img src="images/pic02.jpg" alt="" /></span>
-								<p>
-									<p>📅 Domingo 4 abril 2027</p>
-									<p>🕒 3:00 PM</p>
-									<p>👔 Dress code: Formal (Blanco reservado para la novia, azul claro reservado pars el novio) </p>
-								</p>
-								
-								<div id="countdown">
-								  <h2 id=faltan>Faltan:</h2>
-								  <h3 id="dias">00</h3> 
-								  <h3> días </h3>
-								  <span id="horas">00</span>h
-								  <span id="minutos">00</span>m
-								  <span id="segundos">00</span>s
-								</div>
-						</div>
-						
-						<div>
-							<h2 class="major">Jardin:</h2>
-								<span class="image main"><img src="images/pic03.jpg" alt="" /></span>
-								<p>Quinta Real</p>
-								<div>
-								<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3773.237680797654!2d-99.20955692533748!3d18.965107755445587!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85cde00bce7f4f29%3A0xfdf00e3d95ef7479!2sQUINTA%20REAL%20GARDEN!5e0!3m2!1sen!2smx!4v1784059168241!5m2!1sen!2smx" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-								</div>
-								<p>Los esperamos</p>
-								   <a class="botonMaps" href="https://maps.app.goo.gl/7tmaB5mqajN3whjx8" target="_blank">
-									📍 Ver ubicación
-									</a>
-						</div>
-			
-						
-						<div>
-							<h2 class="major">Confirmación</h2>
-								<p>
-									<a class="botonWhatsapp" href="https://wa.me/525517766446?text=Hola,%20confirmo%20mi%20asistencia."target="_blank">
-      								✅ Confirma:  </a>
-								</p>
-						</div>
-					</header>
+    <title>Nuestra Boda | Una historia de amor</title>
 
-				<!-- Footer -->
-					<footer id="footer">
-						<p>“... porque una cuerda triple no se corta fácilmente.” Eclesiastés 4:12 NTV.</p>
-					</footer>
-					
-					</div>
+    <meta name="theme-color" content="#f6f0e8">
 
-			
+    <!-- Fuentes -->
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap"
+          rel="stylesheet">
+
+    <!-- Dimension -->
+    <link rel="stylesheet"
+          href="assets/css/main.css">
+
+    <!-- Personalización -->
+    <link rel="stylesheet"
+          href="assets/css/boda.css">
+
+</head>
+
+<body class="boda-page">
+
+<!-- ============================ -->
+<!-- PORTADA -->
+<!-- ============================ -->
+
+<section id="portada" class="portada">
+
+    <div class="portada-contenido">
+
+        <p class="etiqueta">
+            UNA HISTORIA ESCRITA CON AMOR
+        </p>
+
+        <h1 class="titulo-romantico">
+            Nos Casamos
+        </h1>
+
+        <p class="subtitulo">
+            Hay momentos que merecen
+            ser compartidos para siempre.
+        </p>
+
+        <!-- SOBRE ANIMADO -->
+
+        <div class="escena-sobre">
+
+            <button
+                id="sobre"
+                class="sobre"
+                type="button"
+                aria-label="Abrir invitación">
+
+                <div class="sobre-carta">
+
+                    <div class="fotos-sobre">
+
+                        <img src="images/pareja1.jpg"
+                             alt="Fotografía de los novios">
+
+                        <img src="images/pareja2.jpg"
+                             alt="Recuerdo de los novios">
+
+                        <img src="images/pareja3.jpg"
+                             alt="Momento especial">
+
+                    </div>
+
+                    <p>
+                        Para ti, con cariño ♡
+                    </p>
+
+                </div>
+
+                <div class="sobre-base"></div>
+
+                <div class="sobre-solapa"></div>
+
+                <div class="sello">
+                    ♡
+                </div>
+
+            </button>
+
+        </div>
+
+        <p class="instruccion">
+            Toca el sobre para descubrir nuestra historia
+        </p>
+
+        <!-- VINILO -->
+
+        <div class="reproductor">
+
+            <button id="vinilo"
+                    class="vinilo"
+                    type="button"
+                    aria-label="Reproducir música"
+                    aria-pressed="false">
+
+                <div class="vinilo-centro">
+                    ♡
+                </div>
+
+            </button>
+
+            <p class="texto-musica">
+                Nuestra canción
+            </p>
+
+            <button id="controlMusica"
+                    class="boton-musica"
+                    type="button">
+
+                ▶ Reproducir
+
+            </button>
+
+            <audio id="audioBoda"
+                   preload="none"
+                   loop>
+
+                <source
+                    src="musica/nuestra-cancion.mp3"
+                    type="audio/mpeg">
+
+            </audio>
+
+        </div>
+
+        <a href="#bienvenida"
+           class="boton-elegante">
+
+            Descubre nuestra invitación ↓
+
+        </a>
+
+    </div>
+
+</section>
 
 
-		<!-- BG -->
-			<div id="bg"></div>
+<!-- ============================ -->
+<!-- BIENVENIDA -->
+<!-- ============================ -->
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-			<script src="assets/js/contador.js"></script>
-			<script src="assets/js/invitado.js"></script>
+<section id="bienvenida" class="seccion">
 
-	</body>
+    <div class="contenido reveal">
+
+        <p class="etiqueta">
+            CON LA BENDICIÓN DE DIOS
+        </p>
+
+        <h2 class="titulo-romantico">
+            Nuestra Boda
+        </h2>
+
+        <div class="separador">
+            ♡
+        </div>
+
+        <p class="texto-central">
+
+            El amor nos ha llevado hasta aquí.
+
+            <br><br>
+
+            Y queremos comenzar este nuevo
+            capítulo rodeados de las personas
+            que más queremos.
+
+        </p>
+
+        <div class="tarjeta-invitado">
+
+            <p class="etiqueta">
+                INVITACIÓN ESPECIAL PARA
+            </p>
+
+            <h3 id="nombre">
+                Cargando invitación...
+            </h3>
+
+            <p id="boletos">
+                Consultando lugares reservados...
+            </p>
+
+        </div>
+
+        <p class="texto-central">
+
+            Será un honor contar con tu presencia
+            en uno de los días más importantes
+            de nuestras vidas.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ============================ -->
+<!-- FECHA -->
+<!-- ============================ -->
+
+<section id="fecha" class="seccion fondo-claro">
+
+    <div class="contenido reveal">
+
+        <p class="etiqueta">
+            SAVE THE DATE
+        </p>
+
+        <h2 class="titulo-romantico">
+            El Gran Día
+        </h2>
+
+        <div class="fecha-grande">
+
+            <span>DOMINGO</span>
+
+            <strong>04</strong>
+
+            <span>ABRIL 2027</span>
+
+        </div>
+
+        <p class="hora-evento">
+            3:00 de la tarde
+        </p>
+
+        <div class="separador">
+            ✦
+        </div>
+
+        <h3 class="titulo-seccion">
+            Cuenta regresiva
+        </h3>
+
+        <div id="countdown"
+             class="countdown-grid">
+
+            <div class="tiempo">
+
+                <strong id="dias">00</strong>
+                <span>Días</span>
+
+            </div>
+
+            <div class="tiempo">
+
+                <strong id="horas">00</strong>
+                <span>Horas</span>
+
+            </div>
+
+            <div class="tiempo">
+
+                <strong id="minutos">00</strong>
+                <span>Minutos</span>
+
+            </div>
+
+            <div class="tiempo">
+
+                <strong id="segundos">00</strong>
+                <span>Segundos</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ============================ -->
+<!-- LUGAR -->
+<!-- ============================ -->
+
+<section id="lugar" class="seccion">
+
+    <div class="contenido reveal">
+
+        <p class="etiqueta">
+            DONDE CELEBRAREMOS
+        </p>
+
+        <h2 class="titulo-romantico">
+            Nuestro Lugar Especial
+        </h2>
+
+        <div class="tarjeta-lugar">
+
+            <img src="images/jardin.jpg"
+                 alt="Jardín Quinta Real">
+
+            <div class="tarjeta-lugar-info">
+
+                <h3>
+                    Quinta Real Garden
+                </h3>
+
+                <p>
+                    Un lugar especial para
+                    celebrar nuestro amor.
+                </p>
+
+                <p>
+                    Te esperamos a las 3:00 p. m.
+                </p>
+
+                <a
+                  href="https://maps.app.goo.gl/aA5o9jz3BnEWByK9A?g_st=com.google.maps.preview.copy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="boton-elegante">
+
+                    📍 Cómo llegar
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="mapa">
+
+            <iframe
+                title="Ubicación de Quinta Real Garden"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3773.237680797654!2d-99.20955692533748!3d18.965107755445587!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85cde00bce7f4f29%3A0xfdf00e3d95ef7479!2sQUINTA%20REAL%20GARDEN!5e0!3m2!1sen!2smx!4v1784059168241!5m2!1sen!2smx"
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ============================ -->
+<!-- DRESS CODE -->
+<!-- ============================ -->
+
+<section id="vestimenta"
+         class="seccion fondo-claro">
+
+    <div class="contenido reveal">
+
+        <p class="etiqueta">
+            DETALLES IMPORTANTES
+        </p>
+
+        <h2 class="titulo-romantico">
+            Código de Vestimenta
+        </h2>
+
+        <div class="tarjeta-detalle">
+
+            <div class="icono-detalle">
+                ✨
+            </div>
+
+            <h3>
+                Formal
+            </h3>
+
+            <p>
+                Queremos que luzcas increíble
+                en esta celebración.
+            </p>
+
+            <p>
+                Te pedimos reservar los
+                siguientes colores:
+            </p>
+
+            <div class="colores-reservados">
+
+                <div>
+
+                    <span class="color blanco"></span>
+
+                    <p>
+                        Blanco
+                        <br>
+                        Reservado para la novia
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <span class="color azul"></span>
+
+                    <p>
+                        Azul claro
+                        <br>
+                        Reservado para el novio
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ============================ -->
+<!-- CONFIRMACION -->
+<!-- ============================ -->
+
+<section id="confirmacion" class="seccion">
+
+    <div class="contenido reveal">
+
+        <p class="etiqueta">
+            NOS ENCANTARÍA VERTE
+        </p>
+
+        <h2 class="titulo-romantico">
+            ¿Nos Acompañas?
+        </h2>
+
+        <p class="texto-central">
+
+            Tu presencia hará que este día
+            sea todavía más especial.
+
+        </p>
+
+        <div class="tarjeta-confirmacion">
+
+            <p>
+                Confirma tu asistencia
+                y ayúdanos a preparar
+                todo para recibirte.
+            </p>
+
+            <p id="estadoConfirmacion"
+               role="status"
+               aria-live="polite"></p>
+
+            <a
+                id="confirmarBtn"
+                href="https://wa.me/525517766446?text=Hola,%20confirmo%20mi%20asistencia."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="boton-elegante">
+
+                ♡ Confirmar asistencia
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ============================ -->
+<!-- DESPEDIDA -->
+<!-- ============================ -->
+
+<section id="despedida"
+         class="seccion despedida">
+
+    <div class="contenido reveal">
+
+        <h2 class="titulo-romantico">
+            Con Todo Nuestro Amor
+        </h2>
+
+        <div class="separador">
+            ♡
+        </div>
+
+        <p class="texto-central">
+
+            Gracias por formar parte
+            de nuestra historia.
+
+            <br><br>
+
+            Esperamos compartir contigo
+            un día lleno de amor,
+            alegría y recuerdos inolvidables.
+
+        </p>
+
+        <blockquote>
+
+            "... porque una cuerda triple
+            no se corta fácilmente."
+
+            <br><br>
+
+            Eclesiastés 4:12 NTV
+
+        </blockquote>
+
+        <p class="etiqueta">
+            04 · 04 · 2027
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- SCRIPTS ORIGINALES -->
+
+<script src="assets/js/jquery.min.js"></script>
+<script src="assets/js/browser.min.js"></script>
+<script src="assets/js/breakpoints.min.js"></script>
+
+<!-- PERSONALIZACION -->
+
+<script src="assets/js/boda.js"></script>
+
+<!-- TU INTEGRACION CON SHEETS -->
+
+<script src="assets/js/invitado.js"></script>
+
+</body>
 </html>

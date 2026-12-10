@@ -1,0 +1,713 @@
+/* ===================================
+   BODA - ESTILOS GENERALES
+=================================== */
+
+:root {
+    --marfil: #f8f3ec;
+    --champagne: #e8d8c3;
+    --dorado: #b89b70;
+    --oscuro: #51443d;
+    --rosa: #e7cfc9;
+    --blanco: #ffffff;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.boda-page {
+    margin: 0;
+    background: var(--marfil);
+    color: var(--oscuro);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    line-height: 1.8;
+    letter-spacing: normal;
+    text-transform: none;
+    overflow-x: hidden;
+}
+
+.boda-page *,
+.boda-page *::before,
+.boda-page *::after {
+    box-sizing: border-box;
+}
+
+.boda-page h1,
+.boda-page h2,
+.boda-page h3,
+.boda-page p {
+    color: inherit;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.boda-page p {
+    margin: 0 0 1.5rem;
+}
+
+.boda-page a {
+    border-bottom: none;
+}
+
+.boda-page button,
+.boda-page a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ===================================
+   TIPOGRAFIA
+=================================== */
+
+.titulo-romantico {
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    font-size: clamp(3.5rem, 10vw, 6.5rem);
+    line-height: 1.3;
+    margin: 15px 0 25px;
+    color: var(--oscuro);
+}
+
+.etiqueta {
+    font-size: 11px;
+    letter-spacing: 4px !important;
+    text-transform: uppercase !important;
+    font-weight: 600;
+    color: var(--dorado);
+}
+
+.subtitulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    max-width: 400px;
+    margin: auto;
+    line-height: 1.9;
+}
+
+.titulo-seccion {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.texto-central {
+    max-width: 550px;
+    margin: 25px auto !important;
+    font-size: 15px;
+    line-height: 2;
+}
+
+/* ===================================
+   SECCIONES
+=================================== */
+
+.seccion {
+    min-height: 80vh;
+    padding: 110px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: var(--marfil);
+}
+
+.fondo-claro {
+    background: #fffdf9;
+}
+
+.contenido {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+}
+
+.separador {
+    font-size: 28px;
+    color: var(--dorado);
+    margin: 20px 0;
+}
+
+/* ===================================
+   PORTADA
+=================================== */
+
+.portada {
+    min-height: 100svh;
+    padding: 70px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            #fffaf3,
+            transparent 45%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            #ead7cd,
+            transparent 45%
+        ),
+        var(--marfil);
+}
+
+.portada-contenido {
+    width: 100%;
+    max-width: 750px;
+}
+
+.instruccion {
+    font-size: 12px;
+    margin-top: 15px;
+    color: #8a7568;
+}
+
+/* ===================================
+   SOBRE ANIMADO
+=================================== */
+
+.escena-sobre {
+    width: min(320px, 90vw);
+    height: 260px;
+    margin: 50px auto 20px;
+    perspective: 1000px;
+}
+
+.sobre {
+    position: relative;
+    display: block;
+    width: 300px;
+    max-width: 100%;
+    height: 200px;
+    margin: 0 auto;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    cursor: pointer;
+    overflow: visible;
+    transform-style: preserve-3d;
+}
+
+.sobre:hover {
+    background: transparent;
+}
+
+.sobre-base {
+    position: absolute;
+    inset: 0;
+    background: #d8bba6;
+    border-radius: 5px;
+    box-shadow: 0 20px 45px #765b4833;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.sobre-base::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #ead3bf;
+    clip-path: polygon(
+        0 0,
+        50% 58%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+}
+
+.sobre-solapa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 65%;
+    background: #cba98f;
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 100%
+    );
+    transform-origin: top;
+    transition: transform 1s ease;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.sello {
+    position: absolute;
+    top: 75px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #a98269;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    z-index: 6;
+    transition: opacity .4s;
+    pointer-events: none;
+}
+
+.sobre-carta {
+    position: absolute;
+    top: 20px;
+    left: 8%;
+    width: 84%;
+    height: 165px;
+    background: #fffaf5;
+    border-radius: 5px;
+    padding: 12px;
+    box-shadow: 0 5px 15px #0002;
+    z-index: 1;
+    transition: transform 1.2s ease;
+    pointer-events: none;
+}
+
+.sobre-carta p {
+    font-family: 'Great Vibes', cursive;
+    font-size: 23px;
+    margin-top: 10px;
+}
+
+.fotos-sobre {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.fotos-sobre img {
+    width: 30%;
+    height: 85px;
+    object-fit: cover;
+    border: 4px solid white;
+    box-shadow: 0 4px 10px #0002;
+}
+
+.fotos-sobre img:nth-child(1) {
+    transform: rotate(-9deg);
+}
+
+.fotos-sobre img:nth-child(2) {
+    transform: translateY(-8px);
+}
+
+.fotos-sobre img:nth-child(3) {
+    transform: rotate(9deg);
+}
+
+/* SOBRE ABIERTO */
+
+.sobre.abierto .sobre-solapa {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.sobre.abierto .sobre-carta {
+    transform: translateY(-105px);
+    transition-delay: .35s;
+    z-index: 4;
+}
+
+.sobre.abierto .sello {
+    opacity: 0;
+}
+
+/* ===================================
+   VINILO
+=================================== */
+
+.reproductor {
+    margin: 65px auto 40px;
+    text-align: center;
+}
+
+.vinilo {
+    position: relative;
+    width: 115px;
+    height: 115px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+
+    background:
+        repeating-radial-gradient(
+            circle,
+            #151515 0px,
+            #151515 3px,
+            #333 4px,
+            #111 6px
+        );
+
+    box-shadow: 0 12px 25px #0003;
+}
+
+.vinilo:hover {
+    background-color: #111;
+}
+
+.vinilo.reproduciendo {
+    animation: girar 3s linear infinite;
+}
+
+.vinilo-centro {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--rosa);
+    display: grid;
+    place-items: center;
+    color: var(--oscuro);
+    font-size: 25px;
+}
+
+.texto-musica {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+}
+
+.boton-musica {
+    background: transparent;
+    color: var(--oscuro);
+    border: 1px solid var(--dorado);
+    border-radius: 30px;
+    padding: 8px 25px;
+    font-size: 12px;
+    height: auto;
+    line-height: 1.8;
+    letter-spacing: 1px;
+    box-shadow: none;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===================================
+   BOTONES
+=================================== */
+
+.boton-elegante {
+    display: inline-block;
+    padding: 15px 30px;
+    background: var(--dorado);
+    color: white !important;
+    text-decoration: none;
+    border-radius: 40px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: .3s;
+    margin-top: 20px;
+}
+
+.boton-elegante:hover {
+    background: #9e815d;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px #0002;
+}
+
+/* ===================================
+   INVITADO
+=================================== */
+
+.tarjeta-invitado {
+    margin: 45px auto;
+    padding: 45px 25px;
+    max-width: 550px;
+    background: white;
+    border: 1px solid var(--champagne);
+    box-shadow: 0 15px 40px #00000008;
+}
+
+.tarjeta-invitado h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 400;
+    margin: 15px 0;
+}
+
+.tarjeta-invitado p {
+    font-size: 13px;
+}
+
+/* ===================================
+   FECHA
+=================================== */
+
+.fecha-grande {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 35px 0;
+}
+
+.fecha-grande span {
+    font-size: 14px;
+    letter-spacing: 4px;
+}
+
+.fecha-grande strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 110px;
+    line-height: 1.3;
+    font-weight: 400;
+    color: var(--dorado);
+}
+
+.hora-evento {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+}
+
+/* ===================================
+   COUNTDOWN
+=================================== */
+
+.countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.tiempo {
+    padding: 20px 10px;
+    border: 1px solid var(--champagne);
+    background: white;
+}
+
+.tiempo strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 5vw, 38px);
+    font-weight: 400;
+    color: var(--dorado);
+}
+
+.tiempo span {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* ===================================
+   LUGAR
+=================================== */
+
+.tarjeta-lugar {
+    margin: 40px auto;
+    max-width: 650px;
+    background: white;
+    box-shadow: 0 15px 45px #0001;
+    overflow: hidden;
+}
+
+.tarjeta-lugar img {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.tarjeta-lugar-info {
+    padding: 35px 20px;
+}
+
+.tarjeta-lugar-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+}
+
+.mapa {
+    margin-top: 35px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.mapa iframe {
+    display: block;
+    width: 100%;
+    height: 350px;
+    border: 0;
+}
+
+/* ===================================
+   DRESS CODE
+=================================== */
+
+.tarjeta-detalle {
+    margin: 35px auto;
+    max-width: 550px;
+    background: white;
+    padding: 45px 25px;
+    border: 1px solid var(--champagne);
+}
+
+.icono-detalle {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.tarjeta-detalle h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 400;
+}
+
+.colores-reservados {
+    display: flex;
+    justify-content: center;
+    gap: 45px;
+    margin-top: 30px;
+}
+
+.colores-reservados > div {
+    flex: 1;
+    max-width: 180px;
+}
+
+.colores-reservados p {
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.color {
+    display: block;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    margin: auto;
+    border: 2px solid #ddd;
+}
+
+.color.blanco {
+    background: #fff;
+}
+
+.color.azul {
+    background: #add8e6;
+}
+
+/* ===================================
+   CONFIRMACION
+=================================== */
+
+.tarjeta-confirmacion {
+    margin: 35px auto;
+    padding: 45px 25px;
+    max-width: 550px;
+    background: #fffdf9;
+    border: 1px solid var(--champagne);
+}
+
+/* ===================================
+   DESPEDIDA
+=================================== */
+
+.despedida {
+    background: linear-gradient(
+        135deg,
+        #e9d9c8,
+        #f8f3ec,
+        #e7cfc9
+    );
+}
+
+.despedida blockquote {
+    margin: 45px auto;
+    max-width: 500px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    border: 0;
+    padding: 0;
+    color: var(--oscuro);
+}
+
+/* ===================================
+   SCROLL ANIMATIONS
+=================================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===================================
+   RESPONSIVE
+=================================== */
+
+@media(max-width: 600px) {
+
+    .seccion {
+        padding: 85px 20px;
+    }
+
+    .portada {
+        padding: 65px 15px;
+    }
+
+    .countdown-grid {
+        gap: 7px;
+    }
+
+    .tiempo {
+        padding: 15px 5px;
+    }
+
+    .tiempo span {
+        font-size: 9px;
+    }
+
+    .fecha-grande strong {
+        font-size: 85px;
+    }
+
+    .tarjeta-lugar img {
+        height: 230px;
+    }
+
+    .colores-reservados {
+        gap: 15px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .vinilo.reproduciendo {
+        animation: none;
+    }
+}
