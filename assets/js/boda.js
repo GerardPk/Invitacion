@@ -47,123 +47,83 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-    /* ============================
-       VINILO Y MUSICA
-    ============================ */
+    /* ===================================
+   REPRODUCTOR DE MUSICA
+=================================== */
 
-    const vinilo =
-        document.getElementById("vinilo");
+const vinilo = document.getElementById("vinilo");
+const audio = document.getElementById("audioBoda");
+const control = document.getElementById("controlMusica");
 
-    const audio =
-        document.getElementById("audioBoda");
+function actualizarMusica() {
 
-    const control =
-        document.getElementById("controlMusica");
+    const reproduciendo = !audio.paused;
 
-    function actualizarMusica() {
+    vinilo.classList.toggle(
+        "reproduciendo",
+        reproduciendo
+    );
 
-        const reproduciendo = !audio.paused;
+    vinilo.setAttribute(
+        "aria-pressed",
+        String(reproduciendo)
+    );
 
-        vinilo.classList.toggle(
-            "reproduciendo",
-            reproduciendo
-        );
-
-        vinilo.setAttribute(
-            "aria-pressed",
-            String(reproduciendo)
-        );
-
-        control.textContent = reproduciendo
-            ? "❚❚ Pausar"
-            : "▶ Reproducir";
-
-    }
-
-
-    async function cambiarMusica() {
-
-    if (!audio) return;
-
-    if (audio.paused) {
-
-        try {
-
-            audio.volume = 0.8;
-
-            await audio.play();
-
-            console.log(
-                "Música reproduciéndose"
-            );
-
-        } catch (error) {
-
-            console.error(
-                "Error de reproducción:",
-                error
-            );
-
-            control.textContent =
-                "No se pudo reproducir";
-
-        }
-
-    } else {
-
-        audio.pause();
-
-    }
-
+    control.textContent = reproduciendo
+        ? "❚❚ Pausar música"
+        : "▶ Reproducir música";
 }
 
+async function cambiarMusica() {
 
-    vinilo.addEventListener(
-        "click",
-        cambiarMusica
-    );
+    if (!audio.paused) {
+        audio.pause();
+        return;
+    }
 
-    control.addEventListener(
-        "click",
-        cambiarMusica
-    );
+    try {
 
-    audio.addEventListener(
-        "play",
-        actualizarMusica
-    );
+        audio.muted = false;
+        audio.volume = 1;
 
-    audio.addEventListener(
-        "pause",
-        actualizarMusica
-    );
+        await audio.play();
 
-    audio.addEventListener(
-        "ended",
-        actualizarMusica
-    );
+        console.log("Música reproduciéndose");
 
-    audio.addEventListener("error", () => {
+    } catch (error) {
 
-    const error = audio.error;
+        console.error(
+            "Error al reproducir:",
+            error.name,
+            error.message
+        );
+
+        control.textContent =
+            "No se pudo reproducir";
+    }
+}
+
+vinilo.addEventListener("click", cambiarMusica);
+control.addEventListener("click", cambiarMusica);
+
+audio.addEventListener("play", actualizarMusica);
+audio.addEventListener("pause", actualizarMusica);
+
+audio.addEventListener("error", () => {
 
     console.error(
-        "Error del archivo de audio:",
-        error ? error.code : "desconocido"
+        "Error de audio:",
+        audio.error?.code,
+        audio.error?.message
     );
 
     control.textContent =
-        "Canción no disponible";
+        "Audio no disponible";
+});
 
-    });
-
-    audio.addEventListener("canplay", () => {
-
-    console.log(
-        "La canción está lista para reproducirse"
-    );
-
-    });
+audio.addEventListener("canplay", () => {
+    console.log("Audio listo");
+});
 
     
 
