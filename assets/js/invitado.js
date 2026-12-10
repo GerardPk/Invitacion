@@ -101,10 +101,10 @@ async function cargarInvitado() {
     invitado = data;
 
     nombreElemento.textContent =
-      `¡Hola, ${data.nombre}!`;
+      `${data.nombre}!`;
 
     boletosElemento.textContent =
-      `Hemos reservado ${data.boletos} lugares para ti.`;
+      `Hemos reservado ${data.boletos} lugar(es) para ti.`;
 
     nombreConfirmacion.textContent =
       data.nombre;

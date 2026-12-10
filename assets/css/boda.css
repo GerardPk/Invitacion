@@ -420,6 +420,48 @@ body.boda-page {
         transform: rotate(360deg);
     }
 }
+/* Capa de texto sobre la portada */
+.portada-texto {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding-top: 10px; /* Lo coloca casi arriba */
+    border-radius: 6px 6px 0 0;
+    z-index: 3; /* Por encima de la imagen (z-index: 2) y del vinilo (z-index: 1) */
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    pointer-events: none; /* Permite hacer clic a través del texto si tocan la portada */
+
+    /* Sombra degradada sutil arriba para garantizar que el texto siempre se lea bien */
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* Estilo para "Gerardo & Sarai" */
+.portada-nombres {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* Estilo para "04.04.27" */
+.portada-fecha {
+    font-family: 'Playfair Display', serif;
+    font-size: 9px;
+    color: #f3e5d8; /* Tono crema/dorado suave */
+    letter-spacing: 2px;
+    margin-top: 2px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
 
 
 /* ===================================
