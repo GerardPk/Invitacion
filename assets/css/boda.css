@@ -250,8 +250,8 @@ body.boda-page::before {
   top: 75px;
   left: 50%;
   transform: translateX(-50%);
-  width: 46px;
-  height: 46px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: #a98269;
   color: white;
