@@ -27,6 +27,20 @@ body.boda-page {
     overflow-x: hidden;
 }
 
+body.boda-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.25; /* Ajusta la intensidad para que no oscurezca mucho el marfil */
+    mix-blend-mode: multiply; /* Mantiene tus colores de fondo intactos */
+    background-image: url("../images/papel.jpg"); /* Nota el ../ porque boda.css está dentro de assets/css/ */
+    background-repeat: repeat;
+    background-size: 400px; /* Evita que la textura se vea pixelada */
+}
+
+
 .boda-page *,
 .boda-page *::before,
 .boda-page *::after {
