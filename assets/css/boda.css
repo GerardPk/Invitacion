@@ -711,3 +711,142 @@ body.boda-page {
         animation: none;
     }
 }
+
+/* ===================================
+   CORRECCION DEL SOBRE
+=================================== */
+
+.escena-sobre {
+    overflow: visible;
+    isolation: isolate;
+}
+
+.sobre {
+    overflow: visible;
+    transform-style: flat;
+}
+
+.sobre-base {
+    z-index: 3;
+}
+
+.sobre-solapa {
+    z-index: 6;
+    backface-visibility: hidden;
+
+    transition:
+        transform 0.7s ease,
+        z-index 0s linear 0.7s;
+}
+
+.sobre-carta {
+    z-index: 2;
+
+    transition:
+        transform 1.1s cubic-bezier(
+            0.22, 1, 0.36, 1
+        ),
+        z-index 0s linear 0.7s;
+}
+
+.sobre.abierto .sobre-solapa {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.sobre.abierto .sobre-carta {
+    transform: translateY(-115px);
+    z-index: 8;
+    transition-delay: 0.7s, 0.7s;
+}
+
+.sobre.abierto .sello {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ===================================
+   CONFIRMACION DE ASISTENTES
+=================================== */
+
+.selector-asistentes {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 35px auto;
+}
+
+.selector-asistentes button {
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border-radius: 50%;
+
+    background: #f8f3ec;
+    border: 1px solid #c9ad8c;
+
+    color: #8b6d50;
+    font-size: 25px;
+    font-weight: 400;
+
+    cursor: pointer;
+    transition: 0.3s;
+    line-height: 1;
+    box-shadow: none;
+}
+
+.selector-asistentes button:hover:not(:disabled) {
+    background: #b89b70;
+    color: white;
+    transform: scale(1.08);
+}
+
+.selector-asistentes button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+#cantidadAsistentes {
+    font-family: 'Playfair Display', serif;
+    font-size: 50px;
+    min-width: 65px;
+    color: #b89b70;
+    text-align: center;
+}
+
+.nota-confirmacion {
+    font-size: 12px;
+    color: #8a7568;
+    margin-top: 15px;
+}
+
+#estadoConfirmacion {
+    margin-top: 25px;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: #8b6d50;
+}
+
+.fecha-limite {
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px solid #e8d8c3;
+}
+
+.fecha-limite p {
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.fecha-limite strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: #a98269;
+    font-weight: 500;
+}
+
+#confirmarBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

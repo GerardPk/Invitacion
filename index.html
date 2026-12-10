@@ -434,6 +434,10 @@
 <!-- CONFIRMACION -->
 <!-- ============================ -->
 
+<!-- ============================ -->
+<!-- CONFIRMACION -->
+<!-- ============================ -->
+
 <section id="confirmacion" class="seccion">
 
     <div class="contenido reveal">
@@ -447,34 +451,78 @@
         </h2>
 
         <p class="texto-central">
-
-            Tu presencia hará que este día
-            sea todavía más especial.
-
+            Hemos reservado un lugar especial
+            para ti en nuestro gran día.
         </p>
 
         <div class="tarjeta-confirmacion">
 
+            <h3 id="nombreConfirmacion">
+                Cargando invitación...
+            </h3>
+
+            <p id="lugaresDisponibles"></p>
+
             <p>
-                Confirma tu asistencia
-                y ayúdanos a preparar
-                todo para recibirte.
+                ¿Cuántas personas asistirán?
             </p>
 
-            <p id="estadoConfirmacion"
-               role="status"
-               aria-live="polite"></p>
+            <div class="selector-asistentes">
 
-            <a
+                <button
+                    id="restar"
+                    type="button"
+                    aria-label="Restar un asistente">
+                    −
+                </button>
+
+                <span
+                    id="cantidadAsistentes"
+                    aria-live="polite">
+                    0
+                </span>
+
+                <button
+                    id="sumar"
+                    type="button"
+                    aria-label="Agregar un asistente">
+                    +
+                </button>
+
+            </div>
+
+            <p class="nota-confirmacion">
+                Puedes confirmar únicamente
+                los lugares que tienes asignados.
+            </p>
+
+            <button
                 id="confirmarBtn"
-                href="https://wa.me/525517766446?text=Hola,%20confirmo%20mi%20asistencia."
-                target="_blank"
-                rel="noopener noreferrer"
-                class="boton-elegante">
+                class="boton-elegante"
+                type="button"
+                disabled>
 
                 ♡ Confirmar asistencia
 
-            </a>
+            </button>
+
+            <p
+                id="estadoConfirmacion"
+                role="status"
+                aria-live="polite">
+            </p>
+
+            <div class="fecha-limite">
+
+                <p>
+                    Fecha límite para confirmar:
+                </p>
+
+                <strong>
+                    15 de marzo de 2027
+                </strong>
+
+            </div>
 
         </div>
 

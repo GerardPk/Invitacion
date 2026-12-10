@@ -1,3 +1,27 @@
+/* ===================================
+   INICIAR EN PORTADA
+=================================== */
+
+if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+}
+
+window.addEventListener("load", () => {
+
+    // Respetamos los enlaces internos
+    // cuando el usuario navega intencionalmente.
+    if (!window.location.hash) {
+
+        window.scrollTo({
+            top: 0,
+            left: 0,
+            behavior: "instant"
+        });
+
+    }
+
+});
+
 document.addEventListener("DOMContentLoaded", () => {
 
     /* ============================
@@ -36,7 +60,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const control =
         document.getElementById("controlMusica");
 
-
     function actualizarMusica() {
 
         const reproduciendo = !audio.paused;
@@ -60,26 +83,39 @@ document.addEventListener("DOMContentLoaded", () => {
 
     async function cambiarMusica() {
 
-        if (audio.paused) {
+    if (!audio) return;
 
-            try {
-                await audio.play();
-            } catch (error) {
-                console.error(
-                    "No se pudo reproducir la canción:",
-                    error
-                );
-                control.textContent =
-                    "No se pudo reproducir";
-            }
+    if (audio.paused) {
 
-        } else {
+        try {
 
-            audio.pause();
+            audio.volume = 0.8;
+
+            await audio.play();
+
+            console.log(
+                "Música reproduciéndose"
+            );
+
+        } catch (error) {
+
+            console.error(
+                "Error de reproducción:",
+                error
+            );
+
+            control.textContent =
+                "No se pudo reproducir";
 
         }
 
+    } else {
+
+        audio.pause();
+
     }
+
+}
 
 
     vinilo.addEventListener(
@@ -107,6 +143,29 @@ document.addEventListener("DOMContentLoaded", () => {
         actualizarMusica
     );
 
+    audio.addEventListener("error", () => {
+
+    const error = audio.error;
+
+    console.error(
+        "Error del archivo de audio:",
+        error ? error.code : "desconocido"
+    );
+
+    control.textContent =
+        "Canción no disponible";
+
+    });
+
+    audio.addEventListener("canplay", () => {
+
+    console.log(
+        "La canción está lista para reproducirse"
+    );
+
+    });
+
+    
 
     /* ============================
        ANIMACIONES SCROLL
