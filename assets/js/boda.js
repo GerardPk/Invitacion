@@ -127,4 +127,25 @@
 				a.addEventListener("click", (e) => e.preventDefault());
 		});
 	});
+
+	const modalHospedaje = document.getElementById("modalHospedaje");
+	const abrirHospedaje = document.getElementById("abrirHospedaje");
+	const cerrarHospedaje = document.getElementById("cerrarHospedaje");
+
+	if (modalHospedaje && abrirHospedaje && cerrarHospedaje) {
+		abrirHospedaje.addEventListener("click", () => {
+			modalHospedaje.showModal();
+		});
+
+		cerrarHospedaje.addEventListener("click", () => {
+			modalHospedaje.close();
+		});
+
+		// Cierra el modal si tocan fuera de la tarjeta
+		modalHospedaje.addEventListener("click", (e) => {
+			if (e.target === modalHospedaje) {
+				modalHospedaje.close();
+			}
+		});
+	}
 })();

@@ -335,6 +335,24 @@
 				</div>
 			</section>
 
+			<!-- SECCIÓN: HOSPEDAJE (Dentro de main) -->
+			<section id="hospedaje" class="seccion">
+				<div class="contenido reveal">
+					<div class="marco-papel">
+						<img class="sello-marco" src="images/sello-rosa.png" alt="Sello de cera" />
+						<p class="etiqueta">PARA TU COMODIDAD</p>
+						<h2 class="titulo-romantico">Hospedaje sugerido</h2>
+						<p class="texto-central">
+							Si nos acompañas de fuera o deseas quedarte a descansar cerca del
+							jardín, hemos seleccionado algunas opciones cómodas para ti.
+						</p>
+						<button id="abrirHospedaje" class="boton-elegante" type="button">
+							Ver opciones de hospedaje
+						</button>
+					</div>
+				</div>
+			</section>
+
 			<!-- SECCIÓN: RECUERDOS (COLLAGE) -->
 			<section id="recuerdos" class="seccion fondo-claro">
 				<div class="contenido reveal">
@@ -417,6 +435,7 @@
 			<p class="etiqueta">Creado con amor por Sarai &amp; Gerardo</p>
 			<p class="etiqueta">© 2026 Todos los derechos reservados</p>
 		</footer>
+
 		<dialog id="modalInspiracion" class="modal-inspiracion" aria-labelledby="tituloInspiracion">
 			<div class="modal-cabecera">
 				<h2 id="tituloInspiracion">Inspiración de vestimenta</h2>
@@ -436,6 +455,74 @@
 				</button>
 			</div>
 			<p id="indicadorInspiracion" aria-live="polite">1 / 4</p>
+		</dialog>
+
+		<!-- VENTANA MODAL DE HOSPEDAJE (Pégalo antes de cerrar </main>) -->
+		<dialog id="modalHospedaje" class="modal-boda">
+			<div class="modal-contenido">
+				<button
+					id="cerrarHospedaje"
+					class="modal-cerrar"
+					type="button"
+					aria-label="Cerrar ventana"
+				>
+					✕
+				</button>
+				<p class="etiqueta">CERCA DE QUINTA REAL GARDEN</p>
+				<h3 class="titulo-romantico">Opciones de hospedaje</h3>
+
+				<div class="lista-hoteles">
+					<!-- Hotel 1 -->
+					<article class="tarjeta-hotel">
+						<h4>Hotel Racquet Cuernavaca</h4>
+						<p class="hotel-distancia">A 8 min del jardín · Tarifa preferencial</p>
+						<p class="hotel-nota">
+							Menciona la boda de <strong>Sarai &amp; Gerardo</strong> al reservar.
+						</p>
+						<div class="hotel-acciones">
+							<a
+								class="boton-elegante"
+								href="https://google.com"
+								target="_blank"
+								rel="noopener noreferrer"
+								>Ver ubicación</a
+							>
+						</div>
+					</article>
+
+					<!-- Hotel 2 -->
+					<article class="tarjeta-hotel">
+						<h4>Holiday Inn Express &amp; Suites Cuernavaca</h4>
+						<p class="hotel-distancia">A 12 min del jardín · Desayuno incluido</p>
+						<p class="hotel-nota">Excelente acceso desde la autopista.</p>
+						<div class="hotel-acciones">
+							<a
+								class="boton-elegante"
+								href="https://google.com"
+								target="_blank"
+								rel="noopener noreferrer"
+								>Ver ubicación</a
+							>
+						</div>
+					</article>
+
+					<!-- Hotel 3 -->
+					<article class="tarjeta-hotel">
+						<h4>Casa Francisco Hotel Boutique</h4>
+						<p class="hotel-distancia">A 10 min del jardín · Estilo colonial</p>
+						<p class="hotel-nota">Ideal para descansar en un ambiente tranquilo.</p>
+						<div class="hotel-acciones">
+							<a
+								class="boton-elegante"
+								href="https://google.com"
+								target="_blank"
+								rel="noopener noreferrer"
+								>Ver ubicación</a
+							>
+						</div>
+					</article>
+				</div>
+			</div>
 		</dialog>
 		<script src="assets/js/boda.js"></script>
 		<script src="assets/js/invitado.js"></script>

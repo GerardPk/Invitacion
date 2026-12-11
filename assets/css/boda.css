@@ -1359,3 +1359,108 @@ footer .etiqueta:last-child {
 .marco-papel.marco-ancho {
 	max-width: 720px;
 }
+
+/* ===================================
+   MODAL DE HOSPEDAJE
+   =================================== */
+
+.modal-boda {
+	border: none;
+	border-radius: 12px;
+	padding: 0;
+	max-width: 500px;
+	width: 92vw;
+	background-color: #fbf7f2;
+	color: #503f35;
+	box-shadow: 0 25px 60px rgba(45, 33, 25, 0.35);
+	outline: 6px double rgba(185, 150, 122, 0.45);
+	outline-offset: -10px;
+}
+
+.modal-boda::backdrop {
+	background: rgba(45, 33, 25, 0.55);
+	backdrop-filter: blur(4px);
+}
+
+.modal-contenido {
+	position: relative;
+	padding: 42px 26px 32px;
+	text-align: center;
+	max-height: 82vh;
+	overflow-y: auto;
+}
+
+.modal-cerrar {
+	position: absolute;
+	top: 16px;
+	right: 18px;
+	background: transparent;
+	border: 1px solid rgba(140, 109, 83, 0.4);
+	color: #503f35;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	cursor: pointer;
+	font-size: 14px;
+	display: grid;
+	place-items: center;
+	transition:
+		background 0.2s ease,
+		color 0.2s ease;
+}
+
+.modal-cerrar:hover {
+	background: #503f35;
+	color: #ffffff;
+}
+
+.lista-hoteles {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	margin-top: 22px;
+}
+
+.tarjeta-hotel {
+	background: rgba(255, 255, 255, 0.65);
+	border: 1px dashed rgba(169, 130, 105, 0.55);
+	border-radius: 8px;
+	padding: 18px 16px;
+}
+
+.tarjeta-hotel h4 {
+	font-family: "Playfair Display", serif;
+	font-size: 18px;
+	color: #503f35;
+	margin: 0 0 6px;
+}
+
+.hotel-distancia {
+	font-family: "Montserrat", sans-serif;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	color: #8c6d53;
+	margin: 0 0 8px;
+}
+
+.hotel-nota {
+	font-size: 13px;
+	color: #503f35;
+	margin: 0 0 14px;
+}
+
+.hotel-acciones .boton-elegante {
+	background: transparent;
+	color: #503f35;
+	border: 1px solid #8c6d53;
+	border-radius: 999px;
+	padding: 7px 22px;
+	font-size: 12px;
+}
+
+.hotel-acciones .boton-elegante:hover {
+	background: #503f35;
+	color: #ffffff;
+}
