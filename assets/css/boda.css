@@ -195,7 +195,7 @@ body.boda-page::before {
 	box-shadow: none;
 	cursor: pointer;
 	overflow: visible;
-	transform-style: flat;
+	transform-style: preserve-3d;
 }
 
 .sobre:hover {
@@ -216,7 +216,7 @@ body.boda-page::before {
 	pointer-events: none;
 }
 
-/* 2. Carta interior (sale de entre el fondo y el bolsillo) */
+/* 2. Carta interior */
 .sobre-carta {
 	position: absolute;
 	top: 20px;
@@ -292,13 +292,13 @@ body.boda-page::before {
 	clip-path: polygon(0 0, 100% 0, 50% 100%);
 	transform-origin: top;
 	transition:
-		transform 0.7s ease,
-		z-index 0s linear 0.35s;
+		transform 0.8s ease,
+		z-index 0s linear 0.4s;
 	z-index: 4;
 	pointer-events: none;
 }
 
-/* 5. Sello dorado (siempre arriba de la solapa cuando está cerrado) */
+/* 5. Sello dorado */
 .sello-imagen {
 	position: absolute;
 	top: 75px;
@@ -314,7 +314,7 @@ body.boda-page::before {
 /* ANIMACIÓN AL ABRIR */
 .sobre.abierto .sobre-solapa {
 	transform: rotateX(180deg);
-	z-index: 0;
+	z-index: 1;
 }
 
 .sobre.abierto .sobre-carta {
