@@ -245,19 +245,13 @@ body.boda-page::before {
   pointer-events: none;
 }
 
-.sello {
+.sello-imagen {
   position: absolute;
   top: 75px;
   left: 50%;
   transform: translateX(-50%);
-  width: 65px;
-  height: 65px;
-  border-radius: 50%;
-  background: #a98269;
-  color: white;
-  display: grid;
-  place-items: center;
-  font-size: 24px;
+  width: 60px; /* Ajusta este valor según qué tan grande quieras el sello */
+  height: auto; /* Mantiene la proporción de tu PNG sin deformarlo */
   z-index: 6;
   transition: opacity 0.4s;
   pointer-events: none;
