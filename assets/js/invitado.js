@@ -410,6 +410,11 @@ async function cargarInvitado() {
 
 		invitado = data;
 
+		const contenido = document.getElementById("contenidoInvitacion");
+		const bloqueo = document.getElementById("pantallaBloqueo");
+		if (bloqueo) bloqueo.remove();
+		if (contenido) contenido.hidden = false;
+
 		nombreElemento.textContent = data.nombre;
 
 		boletosElemento.textContent = `Hemos reservado ${data.boletos} lugares para ti.`;
