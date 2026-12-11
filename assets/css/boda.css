@@ -1464,3 +1464,98 @@ footer .etiqueta:last-child {
 	background: #503f35;
 	color: #ffffff;
 }
+
+/* ===================================
+   BOTONES DE AGENDAR EN CALENDARIO
+   =================================== */
+
+.bloque-calendario {
+	margin: 22px auto 18px;
+	padding-top: 18px;
+	border-top: 1px dashed rgba(169, 130, 105, 0.45);
+	animation: fadeInCalendario 0.45s ease;
+}
+
+.bloque-calendario[hidden] {
+	display: none;
+}
+
+.etiqueta-calendario {
+	font-family: "Montserrat", sans-serif;
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	color: #8c6d53;
+	margin: 0 0 12px;
+}
+
+.botones-calendario {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.boton-calendario {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: transparent;
+	color: #503f35;
+	border: 1px solid #8c6d53;
+	border-radius: 999px;
+	padding: 8px 18px;
+	font-family: "Montserrat", sans-serif;
+	font-size: 12px;
+	font-weight: 500;
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		background 0.25s ease,
+		color 0.25s ease;
+}
+
+.boton-calendario:hover {
+	background: #503f35;
+	color: #ffffff;
+}
+
+/* Enlaces suaves para recordatorios en Google */
+.recordatorios-google {
+	margin-top: 14px;
+	font-family: "Montserrat", sans-serif;
+	font-size: 11px;
+	color: #8c6d53;
+}
+
+.links-recordatorios {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 6px;
+}
+
+.links-recordatorios a {
+	color: #503f35;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	font-weight: 500;
+	transition: opacity 0.2s ease;
+}
+
+.links-recordatorios a:hover {
+	opacity: 0.7;
+}
+
+@keyframes fadeInCalendario {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
