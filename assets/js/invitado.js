@@ -384,6 +384,14 @@ function mostrarError(mensaje) {
 	botonSumar.disabled = true;
 
 	botonRestar.disabled = true;
+
+	const contenido = document.getElementById("contenidoInvitacion");
+	const bloqueo = document.getElementById("pantallaBloqueo");
+	const textoBloqueo = document.getElementById("mensajeBloqueo");
+
+	if (contenido) contenido.remove();
+	if (bloqueo) bloqueo.hidden = false;
+	if (textoBloqueo) textoBloqueo.textContent = mensaje;
 }
 
 /* ===================================

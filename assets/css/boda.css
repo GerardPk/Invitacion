@@ -69,6 +69,24 @@ body.boda-page::before {
 }
 
 /* ===================================
+   PROTECCIÓN DE INVITACIÓN PRIVADA
+   =================================== */
+
+main[hidden],
+.pantalla-bloqueo[hidden] {
+	display: none !important;
+}
+
+.pantalla-bloqueo {
+	min-height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	text-align: center;
+}
+
+/* ===================================
    TIPOGRAFIA
 =================================== */
 

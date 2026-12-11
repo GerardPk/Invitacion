@@ -28,7 +28,21 @@
 		<link rel="stylesheet" href="assets/css/boda.css" />
 	</head>
 	<body class="boda-page">
-		<main>
+    <body class="boda-page">
+	<!-- Pantalla de bloqueo (se muestra solo si el token falla) -->
+	<div id="pantallaBloqueo" class="pantalla-bloqueo" hidden>
+		<div class="marco-papel">
+			<img class="sello-marco" src="images/sello-rosa.png" alt="Sello de cera" />
+			<p class="etiqueta">ACCESO PRIVADO</p>
+			<h2 class="titulo-romantico">Sarai &amp; Gerardo</h2>
+			<p id="mensajeBloqueo" class="texto-central">
+				Verificando tu invitación...
+			</p>
+		</div>
+	</div>
+
+	  <!-- Todo el contenido de la boda inicia OCULTO hasta validar el token -->
+	  <main id="contenidoInvitacion" hidden>
 			<section id="portada" class="portada">
 				<div class="contenido portada-contenido">
 					<p class="etiqueta">CON LA BENDICIÓN DE DIOS</p>
