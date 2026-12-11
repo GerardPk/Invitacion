@@ -169,7 +169,7 @@ body.boda-page::before {
 }
 
 /* ===================================
-   SOBRE ANIMADO CON TEXTURA
+   SOBRE ANIMADO CON TEXTURA (3D SIN PARPADEO)
    =================================== */
 
 .escena-sobre {
@@ -178,7 +178,6 @@ body.boda-page::before {
 	margin: 50px auto 20px;
 	perspective: 1000px;
 	overflow: visible;
-	isolation: isolate;
 }
 
 .sobre {
@@ -202,7 +201,7 @@ body.boda-page::before {
 	background: transparent;
 }
 
-/* 1. Fondo interior del sobre */
+/* 1. Fondo interior del sobre (Capa física trasera: 0px) */
 .sobre-base {
 	position: absolute;
 	inset: 0;
@@ -212,11 +211,12 @@ body.boda-page::before {
 	background-blend-mode: multiply;
 	border-radius: 5px;
 	box-shadow: 0 20px 45px #765b4833;
+	transform: translateZ(0px);
 	z-index: 1;
 	pointer-events: none;
 }
 
-/* 2. Carta interior */
+/* 2. Carta interior (Capa física media: 1px) */
 .sobre-carta {
 	position: absolute;
 	top: 20px;
@@ -227,8 +227,10 @@ body.boda-page::before {
 	border-radius: 5px;
 	padding: 12px;
 	box-shadow: 0 5px 15px #0002;
+	transform: translateZ(1px) translateY(0px);
 	z-index: 2;
-	transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+	/* AL CERRAR: la carta baja primero (0s) */
+	transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0s;
 	pointer-events: none;
 }
 
@@ -264,7 +266,7 @@ body.boda-page::before {
 	transform: rotate(9deg);
 }
 
-/* 3. Bolsillo frontal del sobre */
+/* 3. Bolsillo frontal del sobre (Capa física delantera: 2px - nunca parpadea) */
 .sobre-bolsillo {
 	position: absolute;
 	inset: 0;
@@ -274,11 +276,12 @@ body.boda-page::before {
 	background-blend-mode: multiply;
 	border-radius: 5px;
 	clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+	transform: translateZ(2px);
 	z-index: 3;
 	pointer-events: none;
 }
 
-/* 4. Solapa superior */
+/* 4. Solapa superior (Capa física frontal al cerrar: 3px) */
 .sobre-solapa {
 	position: absolute;
 	top: 0;
@@ -291,39 +294,52 @@ body.boda-page::before {
 	background-blend-mode: multiply;
 	clip-path: polygon(0 0, 100% 0, 50% 100%);
 	transform-origin: top;
-	transition:
-		transform 0.8s ease,
-		z-index 0s linear 0.4s;
+	transform: translateZ(3px) rotateX(0deg);
 	z-index: 4;
+	/* AL CERRAR: espera 0.55s a que la carta entre antes de cerrar la solapa */
+	transition:
+		transform 0.6s ease 0.55s,
+		z-index 0s linear 0.85s;
 	pointer-events: none;
 }
 
-/* 5. Sello dorado */
+/* 5. Sello dorado (Capa superior: 4px) */
 .sello-imagen {
 	position: absolute;
 	top: 75px;
 	left: 50%;
-	transform: translateX(-50%);
+	transform: translateX(-50%) translateZ(4px);
 	width: 60px;
 	height: auto;
 	z-index: 10;
-	transition: opacity 0.3s ease;
+	/* AL CERRAR: reaparece cuando la solapa termina de bajar */
+	transition: opacity 0.3s ease 0.95s;
 	pointer-events: none;
 }
 
-/* ANIMACIÓN AL ABRIR */
-.sobre.abierto .sobre-solapa {
-	transform: rotateX(180deg);
-	z-index: 1;
-}
+/* ===================================
+   ESTADO ABIERTO (INVERSIÓN DE TIEMPOS)
+   =================================== */
 
-.sobre.abierto .sobre-carta {
-	transform: translateY(-115px);
-	transition-delay: 0.45s;
-}
-
+/* AL ABRIR: el sello desaparece al instante */
 .sobre.abierto .sello-imagen {
 	opacity: 0;
+	transition: opacity 0.2s ease 0s;
+}
+
+/* AL ABRIR: la solapa gira de inmediato (0s) y pasa atrás de la carta al cruzar los 90° (0.3s) */
+.sobre.abierto .sobre-solapa {
+	transform: translateZ(0px) rotateX(180deg);
+	z-index: 1;
+	transition:
+		transform 0.6s ease 0s,
+		z-index 0s linear 0.3s;
+}
+
+/* AL ABRIR: la carta espera 0.45s a que la solapa esté abierta antes de subir */
+.sobre.abierto .sobre-carta {
+	transform: translateZ(1px) translateY(-115px);
+	transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
 }
 
 /* ===================================
