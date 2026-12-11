@@ -3,69 +3,69 @@
 =================================== */
 
 :root {
-  --marfil: #f8f3ec;
-  --champagne: #e8d8c3;
-  --dorado: #b89b70;
-  --oscuro: #51443d;
-  --rosa: #e7cfc9;
-  --blanco: #ffffff;
+	--marfil: #f8f3ec;
+	--champagne: #e8d8c3;
+	--dorado: #b89b70;
+	--oscuro: #51443d;
+	--rosa: #e7cfc9;
+	--blanco: #ffffff;
 }
 
 html {
-  scroll-behavior: smooth;
+	scroll-behavior: smooth;
 }
 
 body.boda-page {
-  margin: 0;
-  background: var(--marfil);
-  color: var(--oscuro);
-  font-family: "Montserrat", sans-serif;
-  font-weight: 400;
-  line-height: 1.8;
-  letter-spacing: normal;
-  text-transform: none;
-  overflow-x: hidden;
+	margin: 0;
+	background: var(--marfil);
+	color: var(--oscuro);
+	font-family: "Montserrat", sans-serif;
+	font-weight: 400;
+	line-height: 1.8;
+	letter-spacing: normal;
+	text-transform: none;
+	overflow-x: hidden;
 }
 
 body.boda-page::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.25; /* Ajusta la intensidad para que no oscurezca mucho el marfil */
-  mix-blend-mode: multiply;
-  background-image: url("/images/papel.jpg"); /* Nota el ../ porque boda.css está dentro de assets/css/ */
-  background-repeat: repeat;
-  background-size: 400px; /* Evita que la textura se vea pixelada */
+	content: "";
+	position: fixed;
+	inset: 0;
+	pointer-events: none;
+	z-index: 9999;
+	opacity: 0.4; /* Ajusta la intensidad para que no oscurezca mucho el marfil */
+	mix-blend-mode: multiply;
+	background-image: url("/images/papel.jpg"); /* Nota el ../ porque boda.css está dentro de assets/css/ */
+	background-repeat: repeat;
+	background-size: 400px; /* Evita que la textura se vea pixelada */
 }
 
 .boda-page *,
 .boda-page *::before,
 .boda-page *::after {
-  box-sizing: border-box;
+	box-sizing: border-box;
 }
 
 .boda-page h1,
 .boda-page h2,
 .boda-page h3,
 .boda-page p {
-  color: inherit;
-  letter-spacing: normal;
-  text-transform: none;
+	color: inherit;
+	letter-spacing: normal;
+	text-transform: none;
 }
 
 .boda-page p {
-  margin: 0 0 1.5rem;
+	margin: 0 0 1.5rem;
 }
 
 .boda-page a {
-  border-bottom: none;
+	border-bottom: none;
 }
 
 .boda-page button,
 .boda-page a {
-  -webkit-tap-highlight-color: transparent;
+	-webkit-tap-highlight-color: transparent;
 }
 
 /* ===================================
@@ -73,41 +73,41 @@ body.boda-page::before {
 =================================== */
 
 .titulo-romantico {
-  font-family: "Great Vibes", cursive;
-  font-weight: 400;
-  font-size: clamp(3.5rem, 10vw, 6.5rem);
-  line-height: 1.3;
-  margin: 15px 0 25px;
-  color: var(--oscuro);
+	font-family: "Great Vibes", cursive;
+	font-weight: 400;
+	font-size: clamp(3.5rem, 10vw, 6.5rem);
+	line-height: 1.3;
+	margin: 15px 0 25px;
+	color: var(--oscuro);
 }
 
 .etiqueta {
-  font-size: 11px;
-  letter-spacing: 4px !important;
-  text-transform: uppercase !important;
-  font-weight: 600;
-  color: var(--dorado);
+	font-size: 11px;
+	letter-spacing: 4px !important;
+	text-transform: uppercase !important;
+	font-weight: 600;
+	color: var(--dorado);
 }
 
 .subtitulo {
-  font-family: "Playfair Display", serif;
-  font-size: 17px;
-  max-width: 400px;
-  margin: auto;
-  line-height: 1.9;
+	font-family: "Playfair Display", serif;
+	font-size: 17px;
+	max-width: 400px;
+	margin: auto;
+	line-height: 1.9;
 }
 
 .titulo-seccion {
-  font-family: "Playfair Display", serif;
-  font-size: 25px;
-  font-weight: 400;
+	font-family: "Playfair Display", serif;
+	font-size: 25px;
+	font-weight: 400;
 }
 
 .texto-central {
-  max-width: 550px;
-  margin: 25px auto !important;
-  font-size: 15px;
-  line-height: 2;
+	max-width: 550px;
+	margin: 25px auto !important;
+	font-size: 15px;
+	line-height: 2;
 }
 
 /* ===================================
@@ -115,29 +115,29 @@ body.boda-page::before {
 =================================== */
 
 .seccion {
-  min-height: 80vh;
-  padding: 110px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  background: var(--marfil);
+	min-height: 80vh;
+	padding: 110px 20px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	background: var(--marfil);
 }
 
 .fondo-claro {
-  background: #fffdf9;
+	background: #fffdf9;
 }
 
 .contenido {
-  width: 100%;
-  max-width: 850px;
-  margin: auto;
+	width: 100%;
+	max-width: 850px;
+	margin: auto;
 }
 
 .separador {
-  font-size: 28px;
-  color: var(--dorado);
-  margin: 20px 0;
+	font-size: 28px;
+	color: var(--dorado);
+	margin: 20px 0;
 }
 
 /* ===================================
@@ -145,27 +145,27 @@ body.boda-page::before {
 =================================== */
 
 .portada {
-  min-height: 100svh;
-  padding: 70px 20px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
+	min-height: 100svh;
+	padding: 70px 20px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
 
-  background:
-    radial-gradient(circle at 20% 20%, #fffaf3, transparent 45%),
-    radial-gradient(circle at 80% 80%, #ead7cd, transparent 45%), var(--marfil);
+	background:
+		radial-gradient(circle at 20% 20%, #fffaf3, transparent 45%),
+		radial-gradient(circle at 80% 80%, #ead7cd, transparent 45%), var(--marfil);
 }
 
 .portada-contenido {
-  width: 100%;
-  max-width: 750px;
+	width: 100%;
+	max-width: 750px;
 }
 
 .instruccion {
-  font-size: 12px;
-  margin-top: 15px;
-  color: #8a7568;
+	font-size: 12px;
+	margin-top: 15px;
+	color: #8a7568;
 }
 
 /* ===================================
@@ -173,158 +173,153 @@ body.boda-page::before {
    =================================== */
 
 .escena-sobre {
-  width: min(320px, 90vw);
-  height: 260px;
-  margin: 50px auto 20px;
-  perspective: 1000px;
+	width: min(320px, 90vw);
+	height: 260px;
+	margin: 50px auto 20px;
+	perspective: 1000px;
 }
 
 .sobre {
-  position: relative;
-  display: block;
-  width: 300px;
-  max-width: 100%;
-  height: 200px;
-  margin: 0 auto;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  cursor: pointer;
-  overflow: visible;
-  transform-style: preserve-3d;
+	position: relative;
+	display: block;
+	width: 300px;
+	max-width: 100%;
+	height: 200px;
+	margin: 0 auto;
+	padding: 0;
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	cursor: pointer;
+	overflow: visible;
+	transform-style: preserve-3d;
 }
 
 .sobre:hover {
-  background: transparent;
+	background: transparent;
 }
 
-/* Interior del sobre */
+/* Fondo interior del sobre (Capa 1) */
 .sobre-base {
-  position: absolute;
-  inset: 0;
-  background-color: #d8bba6;
-  background-image: url("ruta/a-tu-textura-papel.jpg");
-  background-size: cover;
-  background-blend-mode: multiply;
-  border-radius: 5px;
-  box-shadow: 0 20px 45px #765b4833;
-  z-index: 2;
-  pointer-events: none;
+	position: absolute;
+	inset: 0;
+	background-color: #d8bba6;
+	background-image: url("../../images/papel-sobre.jpg");
+	background-size: cover;
+	background-blend-mode: multiply;
+	border-radius: 5px;
+	box-shadow: 0 20px 45px #765b4833;
+	z-index: 1;
+	pointer-events: none;
 }
 
-/* Bolsillo frontal del sobre */
-.sobre-base::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-color: #ead3bf;
-  background-image: url("images/papel-sobre.jpg");
-  background-size: cover;
-  background-blend-mode: multiply;
-  border-radius: 5px;
-  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
-}
-
-/* Solapa superior */
-.sobre-solapa {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 65%;
-  background-color: #cba98f;
-  background-image: url("images/papel-sobre.jpg");
-  background-size: cover;
-  background-blend-mode: multiply;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  transform-origin: top;
-  transition: transform 1s ease;
-  z-index: 5;
-  pointer-events: none;
-}
-
-.sello-imagen {
-  position: absolute;
-  top: 75px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 60px; /* Ajusta este valor según qué tan grande quieras el sello */
-  height: auto; /* Mantiene la proporción de tu PNG sin deformarlo */
-  z-index: 6;
-  transition: opacity 0.4s;
-  pointer-events: none;
-}
-
-.sello img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* Recorta la imagen sin deformarla */
-  border-radius: 50%; /* Mantiene la forma circular */
-}
-
+/* Carta interior (Capa 2 - queda atrapada entre el fondo y el bolsillo) */
 .sobre-carta {
-  position: absolute;
-  top: 20px;
-  left: 8%;
-  width: 84%;
-  height: 165px;
-  background: #fffaf5;
-  border-radius: 5px;
-  padding: 12px;
-  box-shadow: 0 5px 15px #0002;
-  z-index: 1;
-  transition: transform 1.2s ease;
-  pointer-events: none;
+	position: absolute;
+	top: 20px;
+	left: 8%;
+	width: 84%;
+	height: 165px;
+	background: #fffaf5;
+	border-radius: 5px;
+	padding: 12px;
+	box-shadow: 0 5px 15px #0002;
+	z-index: 2;
+	transition: transform 1.2s ease;
+	pointer-events: none;
 }
 
 .sobre-carta p {
-  font-family: "Great Vibes", cursive;
-  font-size: 23px;
-  margin-top: 10px;
+	font-family: "Great Vibes", cursive;
+	font-size: 23px;
+	margin-top: 10px;
 }
 
 .fotos-sobre {
-  display: flex;
-  justify-content: center;
-  gap: 5px;
+	display: flex;
+	justify-content: center;
+	gap: 5px;
 }
 
 .fotos-sobre img {
-  width: 30%;
-  height: 85px;
-  object-fit: cover;
-  border: 4px solid white;
-  box-shadow: 0 4px 10px #0002;
+	width: 30%;
+	height: 85px;
+	object-fit: cover;
+	border: 4px solid white;
+	box-shadow: 0 4px 10px #0002;
 }
 
 .fotos-sobre img:nth-child(1) {
-  transform: rotate(-9deg);
+	transform: rotate(-9deg);
 }
 
 .fotos-sobre img:nth-child(2) {
-  transform: translateY(-8px);
+	transform: translateY(-8px);
 }
 
 .fotos-sobre img:nth-child(3) {
-  transform: rotate(9deg);
+	transform: rotate(9deg);
 }
 
-/* SOBRE ABIERTO */
+/* Bolsillo frontal del sobre (Capa 3 - tapa la parte baja de la carta) */
+.sobre-bolsillo {
+	position: absolute;
+	inset: 0;
+	background-color: #ead3bf;
+	background-image: url("../../images/papel-sobre.jpg");
+	background-size: cover;
+	background-blend-mode: multiply;
+	border-radius: 5px;
+	clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+	z-index: 3;
+	pointer-events: none;
+}
+
+/* Solapa superior (Capa 4) */
+.sobre-solapa {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 65%;
+	background-color: #cba98f;
+	background-image: url("../../images/papel-sobre.jpg");
+	background-size: cover;
+	background-blend-mode: multiply;
+	clip-path: polygon(0 0, 100% 0, 50% 100%);
+	transform-origin: top;
+	transition: transform 1s ease;
+	z-index: 4;
+	pointer-events: none;
+}
+
+/* Sello dorado (Capa 5) */
+.sello-imagen {
+	position: absolute;
+	top: 75px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 60px;
+	height: auto;
+	z-index: 5;
+	transition: opacity 0.4s;
+	pointer-events: none;
+}
+
+/* ANIMACIÓN AL ABRIR */
 .sobre.abierto .sobre-solapa {
-  transform: rotateX(180deg);
-  z-index: 0;
+	transform: rotateX(180deg);
+	z-index: 0;
 }
 
 .sobre.abierto .sobre-carta {
-  transform: translateY(-105px);
-  transition-delay: 0.35s;
-  z-index: 4;
+	transform: translateY(-105px);
+	transition-delay: 0.35s;
 }
 
-.sobre.abierto .sello {
-  opacity: 0;
+.sobre.abierto .sello-imagen {
+	opacity: 0;
 }
 
 /* ===================================
@@ -332,169 +327,177 @@ body.boda-page::before {
 =================================== */
 
 .reproductor {
-  margin: 65px auto 40px;
-  text-align: center;
+	margin: 65px auto 40px;
+	text-align: center;
 }
 
 /* Contenedor que agrupa la portada y el vinilo */
 .vinilo-wrapper {
-  position: relative;
-  width: 120px; /* Ancho de la portada */
-  height: 120px; /* Alto de la portada */
-  margin: 0 auto 15px;
-  /* Desplaza ligeramente a la izquierda para centrar visualmente portada + medio vinilo */
-  transform: translateX(-28px);
+	position: relative;
+	width: 120px; /* Ancho de la portada */
+	height: 120px; /* Alto de la portada */
+	margin: 0 auto 15px;
+	/* Desplaza ligeramente a la izquierda para centrar visualmente portada + medio vinilo */
+	transform: translateX(-28px);
 }
 
 /* Foto de portada */
 .portada-album {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 6px;
-  z-index: 2; /* Queda por encima del vinilo */
-  box-shadow: 0 10px 20px #0004;
+	position: relative;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 6px;
+	z-index: 2; /* Queda por encima del vinilo */
+	box-shadow: 0 10px 20px #0004;
 }
 
 /* Tu clase .vinilo adaptada para sobresalir por la derecha */
 .vinilo {
-  position: absolute;
-  top: 2.5px; /* Centrado vertical respecto a los 120px de la portada */
-  right: -57px; /* Exactamente la mitad de los 115px del vinilo */
-  width: 115px;
-  height: 115px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  margin: 0;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  z-index: 1; /* Queda detrás de la portada */
+	position: absolute;
+	top: 2.5px; /* Centrado vertical respecto a los 120px de la portada */
+	right: -57px; /* Exactamente la mitad de los 115px del vinilo */
+	width: 115px;
+	height: 115px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	margin: 0;
+	display: grid;
+	place-items: center;
+	cursor: pointer;
+	z-index: 1; /* Queda detrás de la portada */
 
-  background: repeating-radial-gradient(
-    circle,
-    #151515 0px,
-    #151515 3px,
-    #333 4px,
-    #111 6px
-  );
+	background: repeating-radial-gradient(circle, #151515 0px, #151515 3px, #333 4px, #111 6px);
 
-  box-shadow: 0 12px 25px #0003;
+	box-shadow: 0 12px 25px #0003;
 }
 
 .vinilo:hover {
-  background-color: #111;
+	background-color: #111;
 }
 
 .vinilo.reproduciendo {
-  animation: girar 3s linear infinite;
+	animation: girar 3s linear infinite;
 }
 
 .vinilo-centro {
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  background: var(--rosa);
-  display: grid;
-  place-items: center;
-  color: var(--oscuro);
-  font-size: 25px;
+	width: 45px;
+	height: 45px;
+	border-radius: 50%;
+	background: var(--rosa);
+	display: grid;
+	place-items: center;
+	color: var(--oscuro);
+	font-size: 25px;
 }
 
 .texto-musica {
-  font-family: "Playfair Display", serif;
-  font-size: 15px;
+	font-family: "Playfair Display", serif;
+	font-size: 15px;
 }
 
 .boton-musica {
-  background: transparent;
-  color: var(--oscuro);
-  border: 1px solid var(--dorado);
-  border-radius: 30px;
-  padding: 8px 25px;
-  font-size: 12px;
-  height: auto;
-  line-height: 1.8;
-  letter-spacing: 1px;
-  box-shadow: none;
+	background: transparent;
+	color: var(--oscuro);
+	border: 1px solid var(--dorado);
+	border-radius: 30px;
+	padding: 8px 25px;
+	font-size: 12px;
+	height: auto;
+	line-height: 1.8;
+	letter-spacing: 1px;
+	box-shadow: none;
 }
 
 @keyframes girar {
-  to {
-    transform: rotate(360deg);
-  }
+	to {
+		transform: rotate(360deg);
+	}
 }
-/* Capa de texto sobre la portada */
+
 /* Capa de texto sobre la portada */
 .portada-texto {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  padding-top: 10px; /* Lo coloca casi arriba */
-  border-radius: 6px 6px 0 0;
-  z-index: 3; /* Por encima de la imagen (z-index: 2) y del vinilo (z-index: 1) */
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	padding-top: 10px; /* Lo coloca casi arriba */
+	border-radius: 6px 6px 0 0;
+	z-index: 3; /* Por encima de la imagen (z-index: 2) y del vinilo (z-index: 1) */
 
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  pointer-events: none; /* Permite hacer clic a través del texto si tocan la portada */
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	pointer-events: none; /* Permite hacer clic a través del texto si tocan la portada */
 
-  /* Sombra degradada sutil arriba para garantizar que el texto siempre se lea bien */
-  background: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.55) 0%,
-    rgba(0, 0, 0, 0) 100%
-  );
+	/* Sombra degradada sutil arriba para garantizar que el texto siempre se lea bien */
+	background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 100%);
 }
 
 /* Estilo para "Gerardo & Sarai" */
 .portada-nombres {
-  font-family: "Playfair Display", serif;
-  font-style: italic;
-  font-size: 13px;
-  font-weight: 600;
-  color: #ffffff;
-  letter-spacing: 0.5px;
-  line-height: 1.2;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+	font-family: "Playfair Display", serif;
+	font-style: italic;
+	font-size: 13px;
+	font-weight: 600;
+	color: #ffffff;
+	letter-spacing: 0.5px;
+	line-height: 1.2;
+	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
 }
 
 /* Estilo para "04.04.27" */
 .portada-fecha {
-  font-family: "Playfair Display", serif;
-  font-size: 9px;
-  color: #f3e5d8; /* Tono crema/dorado suave */
-  letter-spacing: 2px;
-  margin-top: 2px;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+	font-family: "Playfair Display", serif;
+	font-size: 9px;
+	color: #f3e5d8; /* Tono crema/dorado suave */
+	letter-spacing: 2px;
+	margin-top: 2px;
+	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+/* ===================================
+   CORAZON DECORATIVO
+=================================== */
+
+.adorno-dress {
+	display: block;
+	width: 55px; /* Ajusta este valor si lo quieres más grande o más pequeño */
+	height: auto; /* Mantiene la proporción original sin aplastarlo */
+	margin: 15px auto 20px; /* Lo centra horizontalmente y le da espacio arriba y abajo */
+	object-fit: contain;
 }
 
+.adorno-corazon {
+	display: block;
+	width: 55px; /* Ajusta este valor si lo quieres más grande o más pequeño */
+	height: auto; /* Mantiene la proporción original sin aplastarlo */
+	margin: 15px auto 20px; /* Lo centra horizontalmente y le da espacio arriba y abajo */
+	object-fit: contain;
+}
 /* ===================================
    BOTONES
 =================================== */
 
 .boton-elegante {
-  display: inline-block;
-  padding: 15px 30px;
-  background: var(--dorado);
-  color: white !important;
-  text-decoration: none;
-  border-radius: 40px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  transition: 0.3s;
-  margin-top: 20px;
+	display: inline-block;
+	padding: 15px 30px;
+	background: var(--dorado);
+	color: white !important;
+	text-decoration: none;
+	border-radius: 40px;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 1px;
+	transition: 0.3s;
+	margin-top: 20px;
 }
 
 .boton-elegante:hover {
-  background: #9e815d;
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px #0002;
+	background: #9e815d;
+	transform: translateY(-3px);
+	box-shadow: 0 10px 25px #0002;
 }
 
 /* ===================================
@@ -502,23 +505,23 @@ body.boda-page::before {
 =================================== */
 
 .tarjeta-invitado {
-  margin: 45px auto;
-  padding: 45px 25px;
-  max-width: 550px;
-  background: white;
-  border: 1px solid var(--champagne);
-  box-shadow: 0 15px 40px #00000008;
+	margin: 45px auto;
+	padding: 45px 25px;
+	max-width: 550px;
+	background: white;
+	border: 1px solid var(--champagne);
+	box-shadow: 0 15px 40px #00000008;
 }
 
 .tarjeta-invitado h3 {
-  font-family: "Playfair Display", serif;
-  font-size: 27px;
-  font-weight: 400;
-  margin: 15px 0;
+	font-family: "Playfair Display", serif;
+	font-size: 27px;
+	font-weight: 400;
+	margin: 15px 0;
 }
 
 .tarjeta-invitado p {
-  font-size: 13px;
+	font-size: 13px;
 }
 
 /* ===================================
@@ -526,28 +529,28 @@ body.boda-page::before {
 =================================== */
 
 .fecha-grande {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 35px 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin: 35px 0;
 }
 
 .fecha-grande span {
-  font-size: 14px;
-  letter-spacing: 4px;
+	font-size: 14px;
+	letter-spacing: 4px;
 }
 
 .fecha-grande strong {
-  font-family: "Playfair Display", serif;
-  font-size: 110px;
-  line-height: 1.3;
-  font-weight: 400;
-  color: var(--dorado);
+	font-family: "Playfair Display", serif;
+	font-size: 110px;
+	line-height: 1.3;
+	font-weight: 400;
+	color: var(--dorado);
 }
 
 .hora-evento {
-  font-family: "Playfair Display", serif;
-  font-size: 20px;
+	font-family: "Playfair Display", serif;
+	font-size: 20px;
 }
 
 /* ===================================
@@ -555,30 +558,30 @@ body.boda-page::before {
 =================================== */
 
 .countdown-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-  margin-top: 35px;
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 15px;
+	margin-top: 35px;
 }
 
 .tiempo {
-  padding: 20px 10px;
-  border: 1px solid var(--champagne);
-  background: white;
+	padding: 20px 10px;
+	border: 1px solid var(--champagne);
+	background: white;
 }
 
 .tiempo strong {
-  display: block;
-  font-family: "Playfair Display", serif;
-  font-size: clamp(24px, 5vw, 38px);
-  font-weight: 400;
-  color: var(--dorado);
+	display: block;
+	font-family: "Playfair Display", serif;
+	font-size: clamp(24px, 5vw, 38px);
+	font-weight: 400;
+	color: var(--dorado);
 }
 
 .tiempo span {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+	font-size: 10px;
+	text-transform: uppercase;
+	letter-spacing: 1px;
 }
 
 /* ===================================
@@ -586,41 +589,41 @@ body.boda-page::before {
 =================================== */
 
 .tarjeta-lugar {
-  margin: 40px auto;
-  max-width: 650px;
-  background: white;
-  box-shadow: 0 15px 45px #0001;
-  overflow: hidden;
+	margin: 40px auto;
+	max-width: 650px;
+	background: white;
+	box-shadow: 0 15px 45px #0001;
+	overflow: hidden;
 }
 
 .tarjeta-lugar img {
-  display: block;
-  width: 100%;
-  height: 300px;
-  object-fit: cover;
+	display: block;
+	width: 100%;
+	height: 300px;
+	object-fit: cover;
 }
 
 .tarjeta-lugar-info {
-  padding: 35px 20px;
+	padding: 35px 20px;
 }
 
 .tarjeta-lugar-info h3 {
-  font-family: "Playfair Display", serif;
-  font-size: 28px;
-  font-weight: 400;
+	font-family: "Playfair Display", serif;
+	font-size: 28px;
+	font-weight: 400;
 }
 
 .mapa {
-  margin-top: 35px;
-  border-radius: 10px;
-  overflow: hidden;
+	margin-top: 35px;
+	border-radius: 10px;
+	overflow: hidden;
 }
 
 .mapa iframe {
-  display: block;
-  width: 100%;
-  height: 350px;
-  border: 0;
+	display: block;
+	width: 100%;
+	height: 350px;
+	border: 0;
 }
 
 /* ===================================
@@ -628,57 +631,57 @@ body.boda-page::before {
 =================================== */
 
 .tarjeta-detalle {
-  margin: 35px auto;
-  max-width: 550px;
-  background: white;
-  padding: 45px 25px;
-  border: 1px solid var(--champagne);
+	margin: 35px auto;
+	max-width: 550px;
+	background: white;
+	padding: 45px 25px;
+	border: 1px solid var(--champagne);
 }
 
 .icono-detalle {
-  font-size: 45px;
-  margin-bottom: 20px;
+	font-size: 45px;
+	margin-bottom: 20px;
 }
 
 .tarjeta-detalle h3 {
-  font-family: "Playfair Display", serif;
-  font-size: 30px;
-  font-weight: 400;
+	font-family: "Playfair Display", serif;
+	font-size: 30px;
+	font-weight: 400;
 }
 
 .colores-reservados {
-  display: flex;
-  justify-content: center;
-  gap: 45px;
-  margin-top: 30px;
+	display: flex;
+	justify-content: center;
+	gap: 45px;
+	margin-top: 30px;
 }
 
 .colores-reservados > div {
-  flex: 1;
-  max-width: 180px;
+	flex: 1;
+	max-width: 180px;
 }
 
 .colores-reservados p {
-  font-size: 12px;
-  margin-top: 12px;
+	font-size: 12px;
+	margin-top: 12px;
 }
 
 .color {
-  display: block;
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
-  margin: auto;
-  border: 2px solid #ddd;
+	display: block;
+	width: 55px;
+	height: 55px;
+	border-radius: 50%;
+	margin: auto;
+	border: 2px solid #ddd;
 }
 
 .color.blanco {
-  background: #fff;
+	background: #fff;
 }
 
 .color.azul {
-  background: #245a73;
-  border: 2px solid #1b4559;
+	background: #245a73;
+	border: 2px solid #1b4559;
 }
 
 /* ===================================
@@ -686,11 +689,11 @@ body.boda-page::before {
 =================================== */
 
 .tarjeta-confirmacion {
-  margin: 35px auto;
-  padding: 45px 25px;
-  max-width: 550px;
-  background: #fffdf9;
-  border: 1px solid var(--champagne);
+	margin: 35px auto;
+	padding: 45px 25px;
+	max-width: 550px;
+	background: #fffdf9;
+	border: 1px solid var(--champagne);
 }
 
 /* ===================================
@@ -698,18 +701,18 @@ body.boda-page::before {
 =================================== */
 
 .despedida {
-  background: linear-gradient(135deg, #e9d9c8, #f8f3ec, #e7cfc9);
+	background: linear-gradient(135deg, #e9d9c8, #f8f3ec, #e7cfc9);
 }
 
 .despedida blockquote {
-  margin: 45px auto;
-  max-width: 500px;
-  font-family: "Playfair Display", serif;
-  font-style: italic;
-  font-size: 17px;
-  border: 0;
-  padding: 0;
-  color: var(--oscuro);
+	margin: 45px auto;
+	max-width: 500px;
+	font-family: "Playfair Display", serif;
+	font-style: italic;
+	font-size: 17px;
+	border: 0;
+	padding: 0;
+	color: var(--oscuro);
 }
 
 /* ===================================
@@ -717,16 +720,16 @@ body.boda-page::before {
 =================================== */
 
 .reveal {
-  opacity: 0;
-  transform: translateY(45px);
-  transition:
-    opacity 1s ease,
-    transform 1s ease;
+	opacity: 0;
+	transform: translateY(45px);
+	transition:
+		opacity 1s ease,
+		transform 1s ease;
 }
 
 .reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
+	opacity: 1;
+	transform: translateY(0);
 }
 
 /* ===================================
@@ -734,53 +737,53 @@ body.boda-page::before {
 =================================== */
 
 @media (max-width: 600px) {
-  .seccion {
-    padding: 85px 20px;
-  }
+	.seccion {
+		padding: 85px 20px;
+	}
 
-  .portada {
-    padding: 65px 15px;
-  }
+	.portada {
+		padding: 65px 15px;
+	}
 
-  .countdown-grid {
-    gap: 7px;
-  }
+	.countdown-grid {
+		gap: 7px;
+	}
 
-  .tiempo {
-    padding: 15px 5px;
-  }
+	.tiempo {
+		padding: 15px 5px;
+	}
 
-  .tiempo span {
-    font-size: 9px;
-  }
+	.tiempo span {
+		font-size: 9px;
+	}
 
-  .fecha-grande strong {
-    font-size: 85px;
-  }
+	.fecha-grande strong {
+		font-size: 85px;
+	}
 
-  .tarjeta-lugar img {
-    height: 230px;
-  }
+	.tarjeta-lugar img {
+		height: 230px;
+	}
 
-  .colores-reservados {
-    gap: 15px;
-  }
+	.colores-reservados {
+		gap: 15px;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+	html {
+		scroll-behavior: auto;
+	}
 
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+	.reveal {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
 
-  .vinilo.reproduciendo {
-    animation: none;
-  }
+	.vinilo.reproduciendo {
+		animation: none;
+	}
 }
 
 /* ===================================
@@ -788,50 +791,73 @@ body.boda-page::before {
 =================================== */
 
 .escena-sobre {
-  overflow: visible;
-  isolation: isolate;
+	overflow: visible;
+	isolation: isolate;
 }
 
 .sobre {
-  overflow: visible;
-  transform-style: flat;
+	overflow: visible;
+	transform-style: flat;
 }
 
 .sobre-base {
-  z-index: 3;
+	z-index: 3;
 }
 
 .sobre-solapa {
-  z-index: 6;
-  backface-visibility: hidden;
+	z-index: 6;
+	backface-visibility: hidden;
 
-  transition:
-    transform 0.7s ease,
-    z-index 0s linear 0.7s;
+	transition:
+		transform 0.7s ease,
+		z-index 0s linear 0.7s;
 }
 
 .sobre-carta {
-  z-index: 2;
+	z-index: 2;
 
-  transition:
-    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
-    z-index 0s linear 0.7s;
+	transition:
+		transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+		z-index 0s linear 0.7s;
 }
 
 .sobre.abierto .sobre-solapa {
-  transform: rotateX(180deg);
-  z-index: 0;
+	transform: rotateX(180deg);
+	z-index: 0;
 }
 
 .sobre.abierto .sobre-carta {
-  transform: translateY(-115px);
-  z-index: 8;
-  transition-delay: 0.7s, 0.7s;
+	transform: translateY(-115px);
+	z-index: 8;
+	transition-delay: 0.7s, 0.7s;
 }
 
 .sobre.abierto .sello {
-  opacity: 0;
-  pointer-events: none;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.regalos-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 18px;
+	margin-top: 35px;
+}
+.tarjeta-regalo {
+	min-width: 0;
+	padding: 28px 15px;
+}
+.tarjeta-regalo code {
+	display: block;
+	overflow-wrap: anywhere;
+	background: #f5eee6;
+	padding: 10px;
+	margin: 18px auto;
+	font-size: 13px;
+	color: #503f35;
+}
+.tarjeta-regalo .boton-elegante {
+	max-width: 100%;
 }
 
 /* ===================================
@@ -839,85 +865,85 @@ body.boda-page::before {
 =================================== */
 
 .selector-asistentes {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 25px;
-  margin: 35px auto;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 25px;
+	margin: 35px auto;
 }
 
 .selector-asistentes button {
-  width: 50px;
-  height: 50px;
-  padding: 0;
-  border-radius: 50%;
+	width: 50px;
+	height: 50px;
+	padding: 0;
+	border-radius: 50%;
 
-  background: #f8f3ec;
-  border: 1px solid #c9ad8c;
+	background: #f8f3ec;
+	border: 1px solid #c9ad8c;
 
-  color: #8b6d50;
-  font-size: 25px;
-  font-weight: 400;
+	color: #8b6d50;
+	font-size: 25px;
+	font-weight: 400;
 
-  cursor: pointer;
-  transition: 0.3s;
-  line-height: 1;
-  box-shadow: none;
+	cursor: pointer;
+	transition: 0.3s;
+	line-height: 1;
+	box-shadow: none;
 }
 
 .selector-asistentes button:hover:not(:disabled) {
-  background: #b89b70;
-  color: white;
-  transform: scale(1.08);
+	background: #b89b70;
+	color: white;
+	transform: scale(1.08);
 }
 
 .selector-asistentes button:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
+	opacity: 0.35;
+	cursor: not-allowed;
 }
 
 #cantidadAsistentes {
-  font-family: "Playfair Display", serif;
-  font-size: 50px;
-  min-width: 65px;
-  color: #b89b70;
-  text-align: center;
+	font-family: "Playfair Display", serif;
+	font-size: 50px;
+	min-width: 65px;
+	color: #b89b70;
+	text-align: center;
 }
 
 .nota-confirmacion {
-  font-size: 12px;
-  color: #8a7568;
-  margin-top: 15px;
+	font-size: 12px;
+	color: #8a7568;
+	margin-top: 15px;
 }
 
 #estadoConfirmacion {
-  margin-top: 25px;
-  font-family: "Playfair Display", serif;
-  font-size: 16px;
-  color: #8b6d50;
+	margin-top: 25px;
+	font-family: "Playfair Display", serif;
+	font-size: 16px;
+	color: #8b6d50;
 }
 
 .fecha-limite {
-  margin-top: 40px;
-  padding-top: 25px;
-  border-top: 1px solid #e8d8c3;
+	margin-top: 40px;
+	padding-top: 25px;
+	border-top: 1px solid #e8d8c3;
 }
 
 .fecha-limite p {
-  font-size: 12px;
-  margin-bottom: 5px;
+	font-size: 12px;
+	margin-bottom: 5px;
 }
 
 .fecha-limite strong {
-  font-family: "Playfair Display", serif;
-  font-size: 18px;
-  color: #a98269;
-  font-weight: 500;
+	font-family: "Playfair Display", serif;
+	font-size: 18px;
+	color: #a98269;
+	font-weight: 500;
 }
 
 #confirmarBtn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+	opacity: 0.5;
+	cursor: not-allowed;
 }
 
 /* ===================================
@@ -925,25 +951,25 @@ body.boda-page::before {
 =================================== */
 
 .fotos-sobre img {
-  display: block;
-  width: 30%;
-  height: 85px;
+	display: block;
+	width: 30%;
+	height: 85px;
 
-  object-fit: cover;
-  object-position: center;
+	object-fit: cover;
+	object-position: center;
 
-  opacity: 1;
-  visibility: visible;
+	opacity: 1;
+	visibility: visible;
 
-  background-color: #fffaf5;
+	background-color: #fffaf5;
 
-  border: 4px solid white;
-  border-radius: 2px;
+	border: 4px solid white;
+	border-radius: 2px;
 
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
 
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
 }
 
 /* ===================================
@@ -951,41 +977,41 @@ body.boda-page::before {
 =================================== */
 
 .boton-no-asistire {
-  display: block;
+	display: block;
 
-  width: fit-content;
-  max-width: 100%;
+	width: fit-content;
+	max-width: 100%;
 
-  margin: 20px auto 0;
+	margin: 20px auto 0;
 
-  padding: 12px 25px;
+	padding: 12px 25px;
 
-  background: transparent;
-  color: #8a7568;
+	background: transparent;
+	color: #8a7568;
 
-  border: 1px solid #c9ad8c;
-  border-radius: 30px;
+	border: 1px solid #c9ad8c;
+	border-radius: 30px;
 
-  font-family: "Montserrat", sans-serif;
-  font-size: 12px;
-  font-weight: 500;
+	font-family: "Montserrat", sans-serif;
+	font-size: 12px;
+	font-weight: 500;
 
-  letter-spacing: 1px;
-  text-transform: none;
+	letter-spacing: 1px;
+	text-transform: none;
 
-  cursor: pointer;
+	cursor: pointer;
 
-  transition: all 0.3s ease;
+	transition: all 0.3s ease;
 
-  box-shadow: none;
+	box-shadow: none;
 }
 
 .boton-no-asistire:hover:not(:disabled) {
-  background: #f4ebe2;
-  color: #51443d;
-  border-color: #b89b70;
+	background: #f4ebe2;
+	color: #51443d;
+	border-color: #b89b70;
 }
 .boton-no-asistire:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
+	opacity: 0.45;
+	cursor: not-allowed;
 }
