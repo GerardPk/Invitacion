@@ -1,204 +1,419 @@
-// Conserva la API y la confirmacion mediante formulario que ya utilizabas.
+/* ===================================
+   CONFIGURACIÓN
+=================================== */
+
 const params = new URLSearchParams(window.location.search);
+
 const token = params.get("token");
-const API = "https://google.com";
-let invitado = null,
-	cantidad = 0,
-	guardando = false;
+
+const API =
+	"https://script.google.com/macros/s/AKfycbw8CREdG0D2joBa_VEoVBoxUPiCAfDgCmpfTBfaGidG_2lAAAyxNzMr4w0SmklwPFIN/exec";
+
+let invitado = null;
+
+let cantidad = 0;
+
+let guardando = false;
+
+let restriccionesGuardadas = [];
+
+/* ===================================
+   ELEMENTOS HTML
+=================================== */
 
 const el = (id) => document.getElementById(id);
-const nombreElemento = el("nombre"),
-	boletosElemento = el("boletos"),
-	nombreConfirmacion = el("nombreConfirmacion"),
-	lugaresDisponibles = el("lugaresDisponibles"),
-	cantidadElemento = el("cantidadAsistentes"),
-	estadoElemento = el("estadoConfirmacion"),
-	botonConfirmar = el("confirmarBtn"),
-	botonNoAsistire = el("noAsistireBtn"),
-	botonSumar = el("sumar"),
-	botonRestar = el("restar"),
-	bloqueAlergias = el("bloqueAlergias"),
-	listaInputsAlergias = el("listaInputsAlergias"),
-	bloqueCalendario = el("bloqueCalendario"),
-	btnGoogleCalendar = el("btnGoogleCalendar"),
-	btnAppleCalendar = el("btnAppleCalendar");
 
-// ===================================
-// 1. RESTRICCIONES ALIMENTARIAS DINÁMICAS
-// ===================================
+const nombreElemento = el("nombre");
+
+const boletosElemento = el("boletos");
+
+const nombreConfirmacion = el("nombreConfirmacion");
+
+const lugaresDisponibles = el("lugaresDisponibles");
+
+const cantidadElemento = el("cantidadAsistentes");
+
+const estadoElemento = el("estadoConfirmacion");
+
+const botonConfirmar = el("confirmarBtn");
+
+const botonNoAsistire = el("noAsistireBtn");
+
+const botonSumar = el("sumar");
+
+const botonRestar = el("restar");
+
+const bloqueAlergias = el("bloqueAlergias");
+
+const listaInputsAlergias = el("listaInputsAlergias");
+
+const bloqueCalendario = el("bloqueCalendario");
+
+const btnGoogleCalendar = el("btnGoogleCalendar");
+
+const btnAppleCalendar = el("btnAppleCalendar");
+
+/* ===================================
+   RESTRICCIONES ALIMENTARIAS
+=================================== */
+
+const cantidadAsistentesEl = document.getElementById("cantidadAsistentes");
+
+// Conserva los textos aunque se reduzca
+// temporalmente el número de asistentes.
+let valoresAlergias = [];
+
 function actualizarCamposAlergias() {
-	if (!bloqueAlergias || !listaInputsAlergias) return;
+	if (!bloqueAlergias || !listaInputsAlergias || !cantidadAsistentesEl) {
+		return;
+	}
 
-	if (cantidad <= 0) {
+	const total = parseInt(cantidadAsistentesEl.textContent, 10) || 0;
+
+	// Guardar los valores actuales.
+	listaInputsAlergias.querySelectorAll("input").forEach((input, index) => {
+		valoresAlergias[index] = input.value;
+	});
+
+	if (total <= 0) {
 		bloqueAlergias.hidden = true;
+
 		listaInputsAlergias.innerHTML = "";
+
 		return;
 	}
 
 	bloqueAlergias.hidden = false;
 
-	const valoresPrevios = Array.from(listaInputsAlergias.querySelectorAll("input")).map(
-		(inp) => inp.value,
-	);
-
 	listaInputsAlergias.innerHTML = "";
 
-	for (let i = 1; i <= cantidad; i++) {
+	for (let i = 1; i <= total; i++) {
 		const grupo = document.createElement("div");
+
 		grupo.className = "item-alergia";
 
 		const label = document.createElement("label");
-		label.setAttribute("for", `alergia-asistente-${i}`);
+
+		label.htmlFor = `alergia-asistente-${i}`;
+
 		label.textContent = i === 1 ? "Asistente 1 (Titular):" : `Asistente ${i}:`;
 
 		const input = document.createElement("input");
+
 		input.type = "text";
+
 		input.id = `alergia-asistente-${i}`;
+
 		input.name = `alergia_${i}`;
+
+		input.maxLength = 250;
+
 		input.placeholder = "Ej. Ninguna, vegetariano, alergia a nueces...";
-		input.value = valoresPrevios[i - 1] || "";
+
+		input.value = valoresAlergias[i - 1] || "";
+
+		input.addEventListener("input", () => {
+			valoresAlergias[i - 1] = input.value;
+		});
 
 		grupo.appendChild(label);
+
 		grupo.appendChild(input);
+
 		listaInputsAlergias.appendChild(grupo);
 	}
 }
 
-function obtenerRestriccionesAlimentarias() {
-	if (!listaInputsAlergias || cantidad <= 0) return "";
-	const inputs = Array.from(listaInputsAlergias.querySelectorAll("input"));
-	const notas = inputs
-		.map((inp, idx) => {
-			const val = inp.value.trim();
-			return val ? `Asistente ${idx + 1}: ${val}` : null;
-		})
-		.filter(Boolean);
+/* ===================================
+   OBSERVAR CAMBIOS
+=================================== */
 
-	return notas.length > 0 ? notas.join(" | ") : "Sin restricciones";
+if (cantidadAsistentesEl) {
+	const obsAsistentes = new MutationObserver(actualizarCamposAlergias);
+
+	obsAsistentes.observe(cantidadAsistentesEl, {
+		childList: true,
+		characterData: true,
+		subtree: true,
+	});
+
+	actualizarCamposAlergias();
 }
 
-// ===================================
-// 2. CONFIGURACIÓN DEL CALENDARIO (1 EVENTO + 3 ALERTAS)
-// ===================================
+/* ===================================
+   OBTENER RESTRICCIONES
+=================================== */
+
+function obtenerRestriccionesAlimentarias() {
+	if (!listaInputsAlergias || cantidad <= 0) {
+		return "";
+	}
+
+	const notas = [];
+
+	listaInputsAlergias.querySelectorAll("input").forEach((input, index) => {
+		const valor = input.value.trim();
+
+		if (valor) {
+			notas.push(`Asistente ${index + 1}: ${valor}`);
+		}
+	});
+
+	return notas.length ? notas.join(" | ") : "Sin restricciones";
+}
+
+/* ===================================
+   RECUPERAR RESTRICCIONES
+=================================== */
+
+function recuperarRestricciones(texto) {
+	restriccionesGuardadas = [];
+
+	if (!texto || texto === "Sin restricciones") {
+		return;
+	}
+
+	const partes = texto.split(" | ");
+
+	partes.forEach((parte) => {
+		const resultado = parte.match(/^Asistente (\d+): (.*)$/);
+
+		if (resultado) {
+			const indice = Number(resultado[1]) - 1;
+
+			restriccionesGuardadas[indice] = resultado[2];
+		}
+	});
+}
+
+/* ===================================
+   CALENDARIO
+=================================== */
+
 const eventoBoda = {
 	titulo: "Boda de Sarai & Gerardo",
+
 	inicioUTC: "20270404T210000Z",
+
 	finUTC: "20270405T050000Z",
+
 	lugar: "Quinta Real Garden, Cuernavaca, Morelos",
-	descripcion:
-		"¡Nos casamos! Te esperamos a las 3:00 p. m. en Quinta Real Garden.\\n\\nRecordatorios:\\n- 1 mes antes: Mesa de regalos en Liverpool (Evento 60048985) y Amazon.\\n- 1 semana antes: Prepara tu outfit formal (reservando blanco y azul petróleo/rey medio).\\n\\nUbicación: https://goo.gl",
+
+	descripcion: "¡Nos casamos! Te esperamos a las 3:00 p. m. en Quinta Real Garden.",
 };
 
+/* ===================================
+   GOOGLE CALENDAR
+=================================== */
+
 if (btnGoogleCalendar) {
-	const urlGoogle = new URL("https://google.com");
+	const urlGoogle = new URL("https://calendar.google.com/calendar/render");
+
 	urlGoogle.searchParams.set("action", "TEMPLATE");
+
 	urlGoogle.searchParams.set("text", eventoBoda.titulo);
+
 	urlGoogle.searchParams.set("dates", `${eventoBoda.inicioUTC}/${eventoBoda.finUTC}`);
-	urlGoogle.searchParams.set("details", eventoBoda.descripcion.replace(/\\n/g, "\n"));
+
+	urlGoogle.searchParams.set("details", eventoBoda.descripcion);
+
 	urlGoogle.searchParams.set("location", eventoBoda.lugar);
+
 	btnGoogleCalendar.href = urlGoogle.toString();
 }
+
+/* ===================================
+   APPLE CALENDAR
+=================================== */
 
 if (btnAppleCalendar) {
 	btnAppleCalendar.addEventListener("click", () => {
 		const contenidoICS = [
 			"BEGIN:VCALENDAR",
 			"VERSION:2.0",
-			"PRODID:-//Sarai y Gerardo//Invitacion Boda//ES",
+
+			"PRODID:-//Sarai y Gerardo//Boda//ES",
+
 			"CALSCALE:GREGORIAN",
+
 			"BEGIN:VEVENT",
+
 			"UID:boda-sarai-gerardo-2027@invitacion.mx",
-			`DTSTAMP:${eventoBoda.inicioUTC}`,
+
+			`DTSTAMP:${new Date()
+				.toISOString()
+				.replace(/[-:]/g, "")
+				.replace(/\.\d{3}/, "")}`,
+
 			`DTSTART:${eventoBoda.inicioUTC}`,
+
 			`DTEND:${eventoBoda.finUTC}`,
+
 			`SUMMARY:${eventoBoda.titulo}`,
+
 			`LOCATION:${eventoBoda.lugar}`,
+
 			`DESCRIPTION:${eventoBoda.descripcion}`,
+
 			"BEGIN:VALARM",
 			"TRIGGER:-P30D",
 			"ACTION:DISPLAY",
-			"DESCRIPTION:¡Falta 1 mes para la boda de Sarai & Gerardo! Es buen momento para ver su mesa de regalos.",
+			"DESCRIPTION:Falta un mes para la boda",
 			"END:VALARM",
+
 			"BEGIN:VALARM",
 			"TRIGGER:-P7D",
 			"ACTION:DISPLAY",
-			"DESCRIPTION:¡Falta solo 1 semana para la boda de Sarai & Gerardo! Prepara tu outfit y detalles.",
+			"DESCRIPTION:Falta una semana para la boda",
 			"END:VALARM",
+
 			"BEGIN:VALARM",
 			"TRIGGER:-PT2H",
 			"ACTION:DISPLAY",
-			"DESCRIPTION:¡Hoy es la boda de Sarai & Gerardo! Nos vemos a las 3:00 p. m. en Quinta Real Garden.",
+			"DESCRIPTION:Hoy es la boda",
 			"END:VALARM",
+
 			"END:VEVENT",
+
 			"END:VCALENDAR",
 		].join("\r\n");
 
-		const blob = new Blob([contenidoICS], { type: "text/calendar;charset=utf-8" });
+		const blob = new Blob([contenidoICS], {
+			type: "text/calendar;charset=utf-8",
+		});
+
 		const url = URL.createObjectURL(blob);
+
 		const enlace = document.createElement("a");
+
 		enlace.href = url;
-		enlace.download = "Boda-Sarai-y-Gerardo.ics";
+
+		enlace.download = "Boda-Sarai-Gerardo.ics";
+
 		document.body.appendChild(enlace);
+
 		enlace.click();
-		document.body.removeChild(enlace);
-		URL.revokeObjectURL(url);
+
+		enlace.remove();
+
+		setTimeout(() => {
+			URL.revokeObjectURL(url);
+		}, 1000);
 	});
 }
 
-// ===================================
-// 3. CONSULTA Y GUARDADO EN GOOGLE SHEETS
-// ===================================
+/* ===================================
+   CONSULTAR GOOGLE SHEETS
+=================================== */
+
 async function consultarInvitado() {
 	const url = new URL(API);
+
 	url.searchParams.set("token", token);
+
 	url.searchParams.set("_", Date.now());
-	const response = await fetch(url.toString(), { cache: "no-store" });
-	if (!response.ok) throw Error("Error consultando invitado");
+
+	const response = await fetch(url.toString(), {
+		cache: "no-store",
+	});
+
+	if (!response.ok) {
+		throw new Error("Error consultando invitado");
+	}
+
 	const data = await response.json();
-	if (data.error) throw Error(data.error);
+
+	if (data.error) {
+		throw new Error(data.error);
+	}
+
 	return data;
 }
 
+/* ===================================
+   ACTUALIZAR CONTROLES
+=================================== */
+
 function actualizarControles() {
-	const ok = !!invitado && invitado.confirmacionAbierta && !guardando;
-	botonRestar.disabled = !ok || cantidad <= 0;
-	botonSumar.disabled = !ok || cantidad >= invitado.boletos;
-	botonConfirmar.disabled = !ok;
-	botonNoAsistire.disabled = !ok;
+	const habilitado = !!invitado && invitado.confirmacionAbierta && !guardando;
+
+	botonRestar.disabled = !habilitado || cantidad <= 0;
+
+	botonSumar.disabled = !habilitado || cantidad >= (invitado?.boletos ?? 0);
+
+	botonConfirmar.disabled = !habilitado;
+
+	botonNoAsistire.disabled = !habilitado;
+
 	if (listaInputsAlergias) {
-		listaInputsAlergias.querySelectorAll("input").forEach((inp) => {
-			inp.disabled = !ok;
+		listaInputsAlergias.querySelectorAll("input").forEach((input) => {
+			input.disabled = !habilitado;
 		});
 	}
 }
 
+/* ===================================
+   ACTUALIZAR CANTIDAD
+=================================== */
+
 function actualizarCantidad() {
 	cantidadElemento.textContent = cantidad;
+
 	actualizarCamposAlergias();
+
 	actualizarControles();
 }
 
+/* ===================================
+   MOSTRAR ERROR
+=================================== */
+
 function mostrarError(mensaje) {
 	nombreElemento.textContent = mensaje;
+
 	boletosElemento.textContent = "";
+
 	nombreConfirmacion.textContent = mensaje;
+
 	lugaresDisponibles.textContent = "";
-	[botonConfirmar, botonNoAsistire, botonSumar, botonRestar].forEach((b) => (b.disabled = true));
+
+	botonConfirmar.disabled = true;
+
+	botonNoAsistire.disabled = true;
+
+	botonSumar.disabled = true;
+
+	botonRestar.disabled = true;
 }
+
+/* ===================================
+   CARGAR INVITADO
+=================================== */
 
 async function cargarInvitado() {
 	if (!token) {
 		mostrarError("Enlace de invitación inválido");
+
 		return;
 	}
+
 	try {
 		const data = await consultarInvitado();
+
 		invitado = data;
+
 		nombreElemento.textContent = data.nombre;
-		boletosElemento.textContent = `Hemos reservado ${data.boletos} lugar(es) para ti.`;
+
+		boletosElemento.textContent = `Hemos reservado ${data.boletos} lugares para ti.`;
+
 		nombreConfirmacion.textContent = data.nombre;
+
 		lugaresDisponibles.textContent = `Lugares disponibles: ${data.boletos}`;
+
 		cantidad = data.confirmado ? data.asistentes : data.boletos;
+
+		recuperarRestricciones(data.alergias);
+
 		actualizarCantidad();
 
 		if (data.confirmado) {
@@ -206,21 +421,32 @@ async function cargarInvitado() {
 				data.asistentes === 0
 					? "Has indicado que no podrás asistir."
 					: `Ya confirmaste ${data.asistentes} persona(s).`;
-			if (bloqueCalendario) bloqueCalendario.hidden = data.asistentes <= 0;
 		}
 
-		if (!data.confirmacionAbierta)
+		if (!data.confirmacionAbierta) {
 			estadoElemento.textContent = "El periodo de confirmación ha finalizado.";
+		}
+
+		if (bloqueCalendario) {
+			bloqueCalendario.hidden = !data.confirmado || data.asistentes <= 0;
+		}
+
 		actualizarControles();
 	} catch (error) {
 		console.error(error);
+
 		mostrarError("No pudimos cargar tu invitación. Intenta nuevamente.");
 	}
 }
 
+/* ===================================
+   BOTONES DE ASISTENTES
+=================================== */
+
 botonSumar.addEventListener("click", () => {
 	if (invitado && !guardando && cantidad < invitado.boletos) {
 		cantidad++;
+
 		actualizarCantidad();
 	}
 });
@@ -228,72 +454,146 @@ botonSumar.addEventListener("click", () => {
 botonRestar.addEventListener("click", () => {
 	if (invitado && !guardando && cantidad > 0) {
 		cantidad--;
+
 		actualizarCantidad();
 	}
 });
 
+/* ===================================
+   ENVIAR CONFIRMACIÓN
+=================================== */
+
 function enviarConfirmacion(asistentes, alergias) {
 	return new Promise((resolve, reject) => {
 		const iframe = document.createElement("iframe");
+
 		iframe.name = "confirmacion_" + Date.now();
+
 		iframe.style.display = "none";
+
 		const form = document.createElement("form");
+
 		form.method = "POST";
+
 		form.action = API;
+
 		form.target = iframe.name;
+
 		form.style.display = "none";
+
 		const input = document.createElement("input");
+
 		input.type = "hidden";
+
 		input.name = "payload";
-		input.value = JSON.stringify({ token, asistentes, alergias });
-		form.append(input);
-		document.body.append(iframe, form);
-		let done = false;
-		const timeout = setTimeout(() => finish(Error("Tiempo de espera agotado")), 15000);
-		function finish(err) {
-			if (done) return;
-			done = true;
+
+		input.value = JSON.stringify({
+			token,
+			asistentes,
+			alergias,
+		});
+
+		form.appendChild(input);
+
+		document.body.appendChild(iframe);
+
+		document.body.appendChild(form);
+
+		let terminado = false;
+
+		const timeout = setTimeout(() => {
+			finalizar(new Error("Tiempo de espera agotado"));
+		}, 15000);
+
+		function finalizar(error) {
+			if (terminado) return;
+
+			terminado = true;
+
 			clearTimeout(timeout);
+
 			form.remove();
-			setTimeout(() => iframe.remove(), 1000);
-			err ? reject(err) : resolve();
+
+			setTimeout(() => {
+				iframe.remove();
+			}, 1000);
+
+			if (error) {
+				reject(error);
+			} else {
+				resolve();
+			}
 		}
-		iframe.addEventListener("load", () => finish(), { once: true });
+
+		iframe.addEventListener("load", () => finalizar(), { once: true });
+
 		form.submit();
 	});
 }
 
-async function verificarConfirmacion(asistentes) {
-	for (let i = 0; i < 5; i++) {
-		await new Promise((r) => setTimeout(r, 1000));
+/* ===================================
+   VERIFICAR CONFIRMACIÓN
+=================================== */
+
+async function verificarConfirmacion(asistentes, alergias) {
+	for (let intento = 0; intento < 6; intento++) {
+		await new Promise((resolve) => {
+			setTimeout(resolve, 1000);
+		});
+
 		const data = await consultarInvitado();
-		if (data.confirmado && data.asistentes === asistentes) {
+
+		const alergiasEsperadas = asistentes === 0 ? "" : alergias || "Sin restricciones";
+
+		if (
+			data.confirmado &&
+			Number(data.asistentes) === asistentes &&
+			String(data.alergias || "") === alergiasEsperadas
+		) {
 			invitado = data;
+
 			return true;
 		}
 	}
+
 	return false;
 }
 
+/* ===================================
+   GUARDAR CONFIRMACIÓN
+=================================== */
+
 async function guardar(asistentes) {
-	if (!invitado || !invitado.confirmacionAbierta || guardando) return;
+	if (!invitado || !invitado.confirmacionAbierta || guardando) {
+		return;
+	}
+
 	const alergias = asistentes > 0 ? obtenerRestriccionesAlimentarias() : "";
 
 	guardando = true;
+
 	actualizarControles();
+
 	estadoElemento.textContent = "Estamos registrando tu respuesta...";
+
 	botonConfirmar.textContent = "Guardando...";
 
 	try {
 		await enviarConfirmacion(asistentes, alergias);
-		if (!(await verificarConfirmacion(asistentes)))
-			throw Error("No se pudo verificar el guardado");
+
+		const guardado = await verificarConfirmacion(asistentes, alergias);
+
+		if (!guardado) {
+			throw new Error("No fue posible verificar el guardado");
+		}
+
 		cantidad = asistentes;
-		actualizarCantidad();
+
 		estadoElemento.textContent =
 			asistentes === 0
 				? "Gracias por avisarnos. Lamentaremos no contar con tu presencia. ♡"
 				: `¡Gracias! Confirmaste ${asistentes} persona(s).`;
+
 		botonConfirmar.textContent = "♡ Actualizar confirmación";
 
 		if (bloqueCalendario) {
@@ -301,16 +601,38 @@ async function guardar(asistentes) {
 		}
 	} catch (error) {
 		console.error(error);
+
 		estadoElemento.textContent =
 			"No pudimos verificar tu respuesta. Recarga la página para comprobar si se guardó antes de reintentar.";
+
 		botonConfirmar.textContent = "Intentar nuevamente";
 	} finally {
 		guardando = false;
+
 		actualizarControles();
 	}
 }
+
+/* ===================================
+   CONFIRMAR ASISTENCIA
+=================================== */
+
 botonConfirmar.addEventListener("click", () => guardar(cantidad));
+
+/* ===================================
+   NO ASISTIRÉ
+=================================== */
+
 botonNoAsistire.addEventListener("click", () => {
-	if (window.confirm("¿Confirmas que no podrás asistir a nuestra boda?")) guardar(0);
+	const respuesta = window.confirm("¿Confirmas que no podrás asistir a nuestra boda?");
+
+	if (respuesta) {
+		guardar(0);
+	}
 });
+
+/* ===================================
+   INICIAR
+=================================== */
+
 cargarInvitado();
