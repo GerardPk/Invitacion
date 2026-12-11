@@ -250,8 +250,8 @@ body.boda-page::before {
   top: 75px;
   left: 50%;
   transform: translateX(-50%);
-  width: 10px;
-  height: 10px;
+  width: 65px;
+  height: 65px;
   border-radius: 50%;
   background: #a98269;
   color: white;
@@ -261,6 +261,13 @@ body.boda-page::before {
   z-index: 6;
   transition: opacity 0.4s;
   pointer-events: none;
+}
+
+.sello img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Recorta la imagen sin deformarla */
+  border-radius: 50%; /* Mantiene la forma circular */
 }
 
 .sobre-carta {
