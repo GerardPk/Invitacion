@@ -95,12 +95,11 @@
 
 			<section id="cuenta-regresiva" class="seccion fondo-claro">
 				<div class="contenido reveal">
-					<p class="etiqueta">EL GRAN DÍA SE ACERCA</p>
-					<h2 class="titulo-romantico">Cuenta regresiva</h2>
+					<p class="etiqueta">CONTAMOS LOS DIAS</p>
 					<div class="fecha-grande">
 						<span>DOMINGO</span><strong>04</strong><span>ABRIL 2027</span>
 					</div>
-					<p class="hora-evento">3:00 de la tarde</p>
+					<p class="hora-evento">3:00 P.M.</p>
 					<div id="countdown" class="countdown-grid">
 						<div class="tiempo"><strong id="dias">00</strong><span>Días</span></div>
 						<div class="tiempo"><strong id="horas">00</strong><span>Horas</span></div>
@@ -140,9 +139,9 @@
 					<p class="etiqueta">DONDE CELEBRAREMOS</p>
 					<h2 class="titulo-romantico">Nuestro lugar especial</h2>
 					<div class="tarjeta-lugar">
-						<img src="images/jardin.jpg" alt="Quinta Real Garden" />
+						<img src="images/jardin.jpg" alt="Jardín Quinta Real" />
 						<div class="tarjeta-lugar-info">
-							<h3>Quinta Real Garden</h3>
+							<h3>Jardín Quinta Real</h3>
 							<p>Un lugar especial para celebrar nuestro amor.</p>
 							<p>Te esperamos a las 3:00 p. m.</p>
 							<a
@@ -204,43 +203,60 @@
 					<p class="etiqueta">SU PRESENCIA ES NUESTRO MEJOR REGALO</p>
 					<h2 class="titulo-romantico">Mesa de regalos</h2>
 					<p class="texto-central">
-						Si deseas hacernos un obsequio, aquí encontrarás algunas opciones.
+						Tu compañía será nuestro mejor regalo. Si deseas hacernos un obsequio, hemos
+						preparado algunas opciones.
 					</p>
 					<div class="regalos-grid">
-						<div class="tarjeta-regalo">
-							<h3>Liverpool</h3>
-							<p>Mesa de regalos</p>
+						<!-- Fila superior: Liverpool y Amazon lado a lado -->
+						<div class="regalos-tiendas">
 							<a
-								class="boton-elegante"
+								class="tarjeta-regalo-img"
 								id="linkLiverpool"
 								href="https://mesaderegalos.liverpool.com.mx/milistaderegalos/60048985"
 								aria-disabled="true"
-								>Próximamente</a
 							>
-						</div>
-						<div class="tarjeta-regalo">
-							<h3>Amazon</h3>
-							<p>Lista de regalos</p>
+								<img
+									src="images/tarjeta-liverpool.png"
+									alt="Mesa de regalos Liverpool"
+								/>
+							</a>
+
 							<a
-								class="boton-elegante"
+								class="tarjeta-regalo-img"
 								id="linkAmazon"
 								href="https://www.amazon.com.mx/wedding/guest-view/20V1YT7C8XHCQ"
 								aria-disabled="true"
-								>Próximamente</a
 							>
+								<img
+									src="images/tarjeta-amazon.png"
+									alt="Lista de regalos Amazon"
+								/>
+							</a>
 						</div>
-						<div class="tarjeta-regalo">
-							<h3>Luna de miel</h3>
-							<p>Si prefieres apoyarnos con nuestra luna de miel:</p>
-							<code id="numeroTarjeta">AGREGA_AQUI_TU_NUMERO</code
-							><button
+
+						<!-- Fila inferior: Luna de miel centrada -->
+						<div class="regalos-luna">
+							<h3 class="titulo-luna">Luna de miel</h3>
+
+							<div class="tarjeta-regalo-img tarjeta-banco">
+								<img
+									src="images/tarjeta-bbva.png"
+									alt="Tarjeta para Luna de miel"
+								/>
+							</div>
+
+							<p class="etiqueta-tarjeta">No. Tarjeta</p>
+
+							<button
 								id="copiarTarjeta"
-								class="boton-elegante"
+								class="pildora-tarjeta"
 								type="button"
 								disabled
+								title="Toca para copiar el número"
 							>
-								Copiar número
+								<code id="numeroTarjeta">722969010477644916</code>
 							</button>
+
 							<p id="mensajeCopia" role="status" aria-live="polite"></p>
 						</div>
 					</div>
