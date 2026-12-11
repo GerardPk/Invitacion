@@ -150,64 +150,38 @@
 	}
 
 	// ===================================
-	// AGENDAR EN CALENDARIO + RECORDATORIOS
+	// AGENDAR EN CALENDARIO (1 SOLO EVENTO + 3 ALERTAS)
 	// ===================================
 	const bloqueCalendario = document.getElementById("bloqueCalendario");
 	const btnGoogleCalendar = document.getElementById("btnGoogleCalendar");
-	const btnGoogleRegalo = document.getElementById("btnGoogleRegalo");
-	const btnGoogleSemana = document.getElementById("btnGoogleSemana");
 	const btnAppleCalendar = document.getElementById("btnAppleCalendar");
 
 	const confirmarBtn = document.getElementById("confirmarBtn");
 	const noAsistireBtn = document.getElementById("noAsistireBtn");
 	const estadoConfirmacion = document.getElementById("estadoConfirmacion");
 
-	// 1. Evento principal: 4 de abril de 2027, 15:00 a 23:00 (Hora Centro México UTC-6)
+	// Evento único: Domingo 4 de abril de 2027, 3:00 p. m. a 11:00 p. m. (Hora Centro México UTC-6)
 	const eventoBoda = {
 		titulo: "Boda de Sarai & Gerardo",
 		inicioUTC: "20270404T210000Z",
 		finUTC: "20270405T050000Z",
 		lugar: "Quinta Real Garden, Cuernavaca, Morelos",
 		descripcion:
-			"¡Nos casamos! Te esperamos a las 3:00 p. m. en Quinta Real Garden. Ubicación: https://goo.gl",
+			"¡Nos casamos! Te esperamos a las 3:00 p. m. en Quinta Real Garden.\\n\\nRecordatorios:\\n- 1 mes antes: Mesa de regalos en Liverpool (Evento 60048985) y Amazon.\\n- 1 semana antes: Prepara tu outfit formal (reservando blanco y azul petróleo/rey medio).\\n\\nUbicación: https://goo.gl",
 	};
 
-	// 2. Recordatorio 1 mes antes: 4 de marzo de 2027, 10:00 a 11:00 a. m.
-	const eventoRegalo = {
-		titulo: "Recordatorio: Regalo boda Sarai & Gerardo",
-		inicioUTC: "20270304T160000Z",
-		finUTC: "20270304T170000Z",
-		lugar: "Mesa de regalos Liverpool / Amazon",
-		descripcion:
-			"Falta 1 mes para la boda de Sarai & Gerardo (4 de abril). Revisa su mesa de regalos en Liverpool (Evento 60048985) o Amazon.",
-	};
-
-	// 3. Recordatorio 1 semana antes: 28 de marzo de 2027, 10:00 a 11:00 a. m.
-	const eventoSemana = {
-		titulo: "¡Falta 1 semana! Boda de Sarai & Gerardo",
-		inicioUTC: "20270328T160000Z",
-		finUTC: "20270328T170000Z",
-		lugar: "Quinta Real Garden, Cuernavaca, Morelos",
-		descripcion:
-			"¡Falta solo 1 semana para celebrar juntos! Recuerda tener listo tu outfit formal (reservando blanco y azul petróleo/rey medio).",
-	};
-
-	// Función auxiliar para armar links de Google Calendar
-	function crearUrlGoogle(ev) {
-		const url = new URL("https://google.com");
-		url.searchParams.set("action", "TEMPLATE");
-		url.searchParams.set("text", ev.titulo);
-		url.searchParams.set("dates", `${ev.inicioUTC}/${ev.finUTC}`);
-		url.searchParams.set("details", ev.descripcion);
-		url.searchParams.set("location", ev.lugar);
-		return url.toString();
+	// 1. Enlace directo para Google Calendar (Web / Android)
+	if (btnGoogleCalendar) {
+		const urlGoogle = new URL("https://google.com");
+		urlGoogle.searchParams.set("action", "TEMPLATE");
+		urlGoogle.searchParams.set("text", eventoBoda.titulo);
+		urlGoogle.searchParams.set("dates", `${eventoBoda.inicioUTC}/${eventoBoda.finUTC}`);
+		urlGoogle.searchParams.set("details", eventoBoda.descripcion.replace(/\\n/g, "\n"));
+		urlGoogle.searchParams.set("location", eventoBoda.lugar);
+		btnGoogleCalendar.href = urlGoogle.toString();
 	}
 
-	if (btnGoogleCalendar) btnGoogleCalendar.href = crearUrlGoogle(eventoBoda);
-	if (btnGoogleRegalo) btnGoogleRegalo.href = crearUrlGoogle(eventoRegalo);
-	if (btnGoogleSemana) btnGoogleSemana.href = crearUrlGoogle(eventoSemana);
-
-	// Generar archivo .ics para iOS / Apple Calendar con los 3 eventos + alarmas incluidas
+	// 2. Archivo .ics (1 solo evento con 3 notificaciones programadas)
 	if (btnAppleCalendar) {
 		btnAppleCalendar.addEventListener("click", () => {
 			const contenidoICS = [
@@ -215,8 +189,6 @@
 				"VERSION:2.0",
 				"PRODID:-//Sarai y Gerardo//Invitacion Boda//ES",
 				"CALSCALE:GREGORIAN",
-
-				// Evento 1: La Boda (con alerta 1 día antes y 2 horas antes)
 				"BEGIN:VEVENT",
 				"UID:boda-sarai-gerardo-2027@invitacion.mx",
 				`DTSTAMP:${eventoBoda.inicioUTC}`,
@@ -225,45 +197,29 @@
 				`SUMMARY:${eventoBoda.titulo}`,
 				`LOCATION:${eventoBoda.lugar}`,
 				`DESCRIPTION:${eventoBoda.descripcion}`,
-				"BEGIN:VALARM",
-				"TRIGGER:-P1D",
-				"ACTION:DISPLAY",
-				"DESCRIPTION:Mañana es la boda de Sarai & Gerardo",
-				"END:VALARM",
-				"END:VEVENT",
 
-				// Evento 2: Recordatorio regalo (1 mes antes - 4 marzo 2027)
-				"BEGIN:VEVENT",
-				"UID:regalo-sarai-gerardo-2027@invitacion.mx",
-				`DTSTAMP:${eventoRegalo.inicioUTC}`,
-				`DTSTART:${eventoRegalo.inicioUTC}`,
-				`DTEND:${eventoRegalo.finUTC}`,
-				`SUMMARY:${eventoRegalo.titulo}`,
-				`LOCATION:${eventoRegalo.lugar}`,
-				`DESCRIPTION:${eventoRegalo.descripcion}`,
+				// Alerta 1: 30 días (1 mes) antes -> Comprar regalo
 				"BEGIN:VALARM",
-				"TRIGGER:-PT0M",
+				"TRIGGER:-P30D",
 				"ACTION:DISPLAY",
-				`DESCRIPTION:${eventoRegalo.titulo}`,
+				"DESCRIPTION:¡Falta 1 mes para la boda de Sarai & Gerardo! Es buen momento para ver su mesa de regalos.",
 				"END:VALARM",
-				"END:VEVENT",
 
-				// Evento 3: Recordatorio preparativos (1 semana antes - 28 marzo 2027)
-				"BEGIN:VEVENT",
-				"UID:semana-sarai-gerardo-2027@invitacion.mx",
-				`DTSTAMP:${eventoSemana.inicioUTC}`,
-				`DTSTART:${eventoSemana.inicioUTC}`,
-				`DTEND:${eventoSemana.finUTC}`,
-				`SUMMARY:${eventoSemana.titulo}`,
-				`LOCATION:${eventoSemana.lugar}`,
-				`DESCRIPTION:${eventoSemana.descripcion}`,
+				// Alerta 2: 7 días (1 semana) antes -> Estar listos
 				"BEGIN:VALARM",
-				"TRIGGER:-PT0M",
+				"TRIGGER:-P7D",
 				"ACTION:DISPLAY",
-				`DESCRIPTION:${eventoSemana.titulo}`,
+				"DESCRIPTION:¡Falta solo 1 semana para la boda de Sarai & Gerardo! Prepara tu outfit y detalles.",
 				"END:VALARM",
-				"END:VEVENT",
 
+				// Alerta 3: 2 horas antes -> El gran día
+				"BEGIN:VALARM",
+				"TRIGGER:-PT2H",
+				"ACTION:DISPLAY",
+				"DESCRIPTION:¡Hoy es la boda de Sarai & Gerardo! Nos vemos a las 3:00 p. m. en Quinta Real Garden.",
+				"END:VALARM",
+
+				"END:VEVENT",
 				"END:VCALENDAR",
 			].join("\r\n");
 
@@ -279,7 +235,7 @@
 		});
 	}
 
-	// Mostrar bloque al confirmar y ocultarlo si cancela
+	// 3. Mostrar botones al confirmar asistencia y ocultarlos si cancela
 	if (confirmarBtn && bloqueCalendario) {
 		confirmarBtn.addEventListener("click", () => {
 			bloqueCalendario.hidden = false;
@@ -292,7 +248,7 @@
 		});
 	}
 
-	// Detectar confirmación automática al cargar desde base de datos
+	// Detectar confirmación automática al recargar la página
 	if (estadoConfirmacion && bloqueCalendario) {
 		const observador = new MutationObserver(() => {
 			const texto = estadoConfirmacion.textContent.toLowerCase();
