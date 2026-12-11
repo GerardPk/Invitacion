@@ -644,6 +644,16 @@ body.boda-page::before {
 	border: 0;
 }
 
+.logo-lugar {
+	display: block;
+	max-width: 150px; /* Ajusta este ancho si quieres el logo más chico o más grande */
+	max-height: 60px; /* Evita que se haga muy alto si el logo es vertical */
+	width: auto;
+	height: auto;
+	margin: 0 auto 12px; /* Lo centra y le da espacio abajo antes del texto */
+	object-fit: contain;
+}
+
 /* ===================================
    DRESS CODE
 =================================== */
