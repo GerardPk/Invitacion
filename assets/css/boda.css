@@ -489,7 +489,7 @@ body.boda-page::before {
 
 .adorno-corazon {
 	display: block;
-	width: 300px; /* Ajusta este valor si lo quieres más grande o más pequeño */
+	width: 200px; /* Ajusta este valor si lo quieres más grande o más pequeño */
 	height: auto; /* Mantiene la proporción original sin aplastarlo */
 	margin: 15px auto 20px; /* Lo centra horizontalmente y le da espacio arriba y abajo */
 	object-fit: contain;
@@ -1345,4 +1345,17 @@ footer .etiqueta:last-child {
 	.marco-ovalo::before {
 		border-radius: 50% / 24%;
 	}
+}
+
+/* Integración de la tarjeta de confirmación dentro del marco */
+.marco-papel .tarjeta-confirmacion {
+	background: transparent !important;
+	box-shadow: none !important;
+	border: none !important;
+	padding: 10px 0 0 !important;
+}
+
+/* Un poco más de amplitud para el marco del collage */
+.marco-papel.marco-ancho {
+	max-width: 720px;
 }

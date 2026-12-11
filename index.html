@@ -93,7 +93,7 @@
 				</div>
 			</section>
 
-			<!-- SECCIÓN 1: CUENTA REGRESIVA (Marco Rectangular) -->
+			<!-- SECCIÓN 1: CUENTA REGRESIVA -->
 			<section id="cuenta-regresiva" class="seccion fondo-claro">
 				<div class="contenido reveal">
 					<div class="marco-papel">
@@ -119,7 +119,7 @@
 				</div>
 			</section>
 
-			<!-- SECCIÓN 2: BIENVENIDA (Marco Ovalado) -->
+			<!-- SECCIÓN 2: BIENVENIDA-->
 			<section id="bienvenida" class="seccion">
 				<div class="contenido reveal">
 					<div class="marco-papel">
@@ -148,7 +148,7 @@
 				</div>
 			</section>
 
-			<!-- SECCIÓN 3: LUGAR (Marco Rectangular) -->
+			<!-- SECCIÓN 3: LUGAR -->
 			<section id="lugar" class="seccion fondo-claro">
 				<div class="contenido reveal">
 					<div class="marco-papel">
@@ -187,7 +187,7 @@
 				</div>
 			</section>
 
-			<!-- SECCIÓN 4: DRESS CODE (Marco Ovalado) -->
+			<!-- SECCIÓN 4: DRESS CODE-->
 			<section id="vestimenta" class="seccion">
 				<div class="contenido reveal">
 					<div class="marco-papel">
@@ -224,175 +224,191 @@
 				</div>
 			</section>
 
+			<!-- SECCIÓN: MESA DE REGALOS -->
 			<section id="regalos" class="seccion fondo-claro">
 				<div class="contenido reveal">
-					<p class="etiqueta">SU PRESENCIA ES NUESTRO MEJOR REGALO</p>
-					<h2 class="titulo-romantico">Mesa de regalos</h2>
-					<p class="texto-central">
-						Tu compañía será nuestro mejor regalo. Si deseas hacernos un obsequio, hemos
-						preparado algunas opciones.
-					</p>
-					<div class="regalos-grid">
-						<!-- Fila superior: Liverpool y Amazon lado a lado -->
-						<div class="regalos-tiendas">
-							<a
-								class="tarjeta-regalo-img"
-								id="linkLiverpool"
-								href="https://mesaderegalos.liverpool.com.mx/milistaderegalos/60048985"
-								aria-disabled="true"
-							>
-								<img
-									src="images/tarjeta-liverpool.png"
-									alt="Mesa de regalos Liverpool"
-								/>
-							</a>
+					<div class="marco-papel">
+						<img class="sello-marco" src="images/sello-rosa.png" alt="Sello de cera" />
+						<p class="etiqueta">SU PRESENCIA ES NUESTRO MEJOR REGALO</p>
+						<h2 class="titulo-romantico">Mesa de regalos</h2>
+						<p class="texto-central">
+							Tu compañía será nuestro mejor regalo. Si deseas hacernos un obsequio,
+							hemos preparado algunas opciones.
+						</p>
+						<div class="regalos-grid">
+							<!-- Fila superior: Liverpool y Amazon lado a lado -->
+							<div class="regalos-tiendas">
+								<a
+									class="tarjeta-regalo-img"
+									id="linkLiverpool"
+									href="https://mesaderegalos.liverpool.com.mx/milistaderegalos/60048985"
+									aria-disabled="true"
+								>
+									<img
+										src="images/tarjeta-liverpool.png"
+										alt="Mesa de regalos Liverpool"
+									/>
+								</a>
 
-							<a
-								class="tarjeta-regalo-img"
-								id="linkAmazon"
-								href="https://www.amazon.com.mx/wedding/guest-view/20V1YT7C8XHCQ"
-								aria-disabled="true"
-							>
-								<img
-									src="images/tarjeta-amazon.png"
-									alt="Lista de regalos Amazon"
-								/>
-							</a>
-						</div>
-
-						<!-- Fila inferior: Luna de miel centrada -->
-						<div class="regalos-luna">
-							<h3 class="titulo-luna">Luna de miel</h3>
-
-							<div class="tarjeta-regalo-img tarjeta-banco">
-								<img
-									src="images/tarjeta-mercado-pago.png"
-									alt="Tarjeta para Luna de miel"
-								/>
+								<a
+									class="tarjeta-regalo-img"
+									id="linkAmazon"
+									href="https://www.amazon.com.mx/wedding/guest-view/20V1YT7C8XHCQ"
+									aria-disabled="true"
+								>
+									<img
+										src="images/tarjeta-amazon.png"
+										alt="Lista de regalos Amazon"
+									/>
+								</a>
 							</div>
 
-							<p class="etiqueta-tarjeta">No. Tarjeta</p>
+							<!-- Fila inferior: Luna de miel centrada -->
+							<div class="regalos-luna">
+								<h3 class="titulo-luna">Luna de miel</h3>
 
-							<button
-								id="copiarTarjeta"
-								class="pildora-tarjeta"
-								type="button"
-								disabled
-								title="Toca para copiar el número"
-							>
-								<code id="numeroTarjeta">722969010477644916</code>
-							</button>
+								<div class="tarjeta-regalo-img tarjeta-banco">
+									<img
+										src="images/tarjeta-mercado-pago.png"
+										alt="Tarjeta para Luna de miel"
+									/>
+								</div>
 
-							<p id="mensajeCopia" role="status" aria-live="polite"></p>
+								<p class="etiqueta-tarjeta">No. Tarjeta</p>
+
+								<button
+									id="copiarTarjeta"
+									class="pildora-tarjeta"
+									type="button"
+									disabled
+									title="Toca para copiar el número"
+								>
+									<code id="numeroTarjeta">722969010477644916</code>
+								</button>
+
+								<p id="mensajeCopia" role="status" aria-live="polite"></p>
+							</div>
 						</div>
 					</div>
 				</div>
 			</section>
 
+			<!-- SECCIÓN: CONFIRMACIÓN -->
 			<section id="confirmacion" class="seccion">
 				<div class="contenido reveal">
-					<p class="etiqueta">NOS ENCANTARÍA VERTE</p>
-					<h2 class="titulo-romantico">¿Nos acompañas?</h2>
-					<div class="tarjeta-confirmacion">
-						<h3 id="nombreConfirmacion">Cargando invitación...</h3>
-						<p id="lugaresDisponibles"></p>
-						<p>¿Cuántas personas asistirán?</p>
-						<div class="selector-asistentes">
-							<button id="restar" type="button" aria-label="Restar asistente">
-								−</button
-							><span id="cantidadAsistentes" aria-live="polite">0</span
-							><button id="sumar" type="button" aria-label="Agregar asistente">
-								+
+					<div class="marco-papel">
+						<img class="sello-marco" src="images/sello-rosa.png" alt="Sello de cera" />
+						<p class="etiqueta">NOS ENCANTARÍA VERTE</p>
+						<h2 class="titulo-romantico">¿Nos acompañas?</h2>
+						<div class="tarjeta-confirmacion">
+							<h3 id="nombreConfirmacion">Cargando invitación...</h3>
+							<p id="lugaresDisponibles"></p>
+							<p>¿Cuántas personas asistirán?</p>
+							<div class="selector-asistentes">
+								<button id="restar" type="button" aria-label="Restar asistente">
+									−</button
+								><span id="cantidadAsistentes" aria-live="polite">0</span
+								><button id="sumar" type="button" aria-label="Agregar asistente">
+									+
+								</button>
+							</div>
+							<p class="nota-confirmacion">
+								Puedes confirmar únicamente los lugares que tienes asignados.
+							</p>
+							<button id="confirmarBtn" class="boton-elegante" type="button" disabled>
+								♡ Confirmar asistencia</button
+							><button
+								id="noAsistireBtn"
+								class="boton-no-asistire"
+								type="button"
+								disabled
+							>
+								No podré asistir
 							</button>
-						</div>
-						<p class="nota-confirmacion">
-							Puedes confirmar únicamente los lugares que tienes asignados.
-						</p>
-						<button id="confirmarBtn" class="boton-elegante" type="button" disabled>
-							♡ Confirmar asistencia</button
-						><button
-							id="noAsistireBtn"
-							class="boton-no-asistire"
-							type="button"
-							disabled
-						>
-							No podré asistir
-						</button>
-						<p id="estadoConfirmacion" role="status" aria-live="polite"></p>
-						<div class="fecha-limite">
-							<p>Fecha límite para confirmar:</p>
-							<strong>15 de marzo de 2027</strong>
-						</div>
-					</div>
-				</div>
-			</section>
-
-			<section id="recuerdos" class="seccion fondo-claro">
-				<div class="contenido reveal">
-					<p class="etiqueta">NUESTRA HISTORIA</p>
-
-					<div class="collage-editorial">
-						<!-- Columna izquierda -->
-						<div class="col-izq">
-							<img
-								class="foto-c1"
-								src="images/collage1.jpg"
-								alt="Recuerdo uno"
-								loading="lazy"
-							/>
-							<img
-								class="foto-c2"
-								src="images/collage2.jpg"
-								alt="Recuerdo dos"
-								loading="lazy"
-							/>
-						</div>
-
-						<!-- Columna central (foto grande protagonista) -->
-						<div class="col-centro">
-							<img
-								class="foto-c3"
-								src="images/collage3.jpg"
-								alt="Recuerdo tres"
-								loading="lazy"
-							/>
-							<div class="collage-pie">
-								<span>NUESTROS RECUERDOS</span>
-								<span class="linea-decorativa"></span>
+							<p id="estadoConfirmacion" role="status" aria-live="polite"></p>
+							<div class="fecha-limite">
+								<p>Fecha límite para confirmar:</p>
+								<strong>15 de marzo de 2027</strong>
 							</div>
 						</div>
+					</div>
+				</div>
+			</section>
 
-						<!-- Columna derecha -->
-						<div class="col-der">
-							<img
-								class="foto-c4"
-								src="images/collage4.jpg"
-								alt="Recuerdo cuatro"
-								loading="lazy"
-							/>
-							<img
-								class="foto-c5"
-								src="images/collage5.jpg"
-								alt="Recuerdo cinco"
-								loading="lazy"
-							/>
+			<!-- SECCIÓN: RECUERDOS (COLLAGE) -->
+			<section id="recuerdos" class="seccion fondo-claro">
+				<div class="contenido reveal">
+					<div class="marco-papel marco-ancho">
+						<img class="sello-marco" src="images/sello-rosa.png" alt="Sello de cera" />
+						<p class="etiqueta">NUESTRA HISTORIA</p>
+
+						<div class="collage-editorial">
+							<!-- Columna izquierda -->
+							<div class="col-izq">
+								<img
+									class="foto-c1"
+									src="images/collage1.jpg"
+									alt="Recuerdo uno"
+									loading="lazy"
+								/>
+								<img
+									class="foto-c2"
+									src="images/collage2.jpg"
+									alt="Recuerdo dos"
+									loading="lazy"
+								/>
+							</div>
+
+							<!-- Columna central (foto grande protagonista) -->
+							<div class="col-centro">
+								<img
+									class="foto-c3"
+									src="images/collage3.jpg"
+									alt="Recuerdo tres"
+									loading="lazy"
+								/>
+								<div class="collage-pie">
+									<span>NUESTROS RECUERDOS</span>
+									<span class="linea-decorativa"></span>
+								</div>
+							</div>
+
+							<!-- Columna derecha -->
+							<div class="col-der">
+								<img
+									class="foto-c4"
+									src="images/collage4.jpg"
+									alt="Recuerdo cuatro"
+									loading="lazy"
+								/>
+								<img
+									class="foto-c5"
+									src="images/collage5.jpg"
+									alt="Recuerdo cinco"
+									loading="lazy"
+								/>
+							</div>
 						</div>
 					</div>
 				</div>
 			</section>
 
+			<!-- SECCIÓN: DESPEDIDA -->
 			<section id="despedida" class="seccion despedida">
 				<div class="contenido reveal">
-					<h2 class="titulo-romantico">Con todo nuestro amor</h2>
-					<p class="texto-central">
-						Gracias por formar parte de nuestra historia. Esperamos compartir contigo un
-						día lleno de amor, alegría y recuerdos inolvidables.
-					</p>
-					<blockquote>
-						“... porque una cuerda triple no se corta fácilmente.”<br />Eclesiastés 4:12
-						NTV
-					</blockquote>
-					<p class="etiqueta">04 · 04 · 2027</p>
+					<div class="marco-papel">
+						<img class="sello-marco" src="images/sello-rosa.png" alt="Sello de cera" />
+						<h2 class="titulo-romantico">Con todo nuestro amor</h2>
+						<p class="texto-central">
+							Gracias por formar parte de nuestra historia. Esperamos compartir
+							contigo un día lleno de amor, alegría y recuerdos inolvidables.
+						</p>
+						<blockquote>
+							“... porque una cuerda triple no se corta fácilmente.”<br />Eclesiastés
+							4:12 NTV
+						</blockquote>
+						<p class="etiqueta">04 · 04 · 2027</p>
+					</div>
 				</div>
 			</section>
 		</main>
