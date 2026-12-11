@@ -268,4 +268,78 @@
 			subtree: true,
 		});
 	}
+
+	// ===================================
+	// RESTRICCIONES ALIMENTARIAS DINÁMICAS
+	// ===================================
+	const bloqueAlergias = document.getElementById("bloqueAlergias");
+	const listaInputsAlergias = document.getElementById("listaInputsAlergias");
+	const cantidadAsistentesEl = document.getElementById("cantidadAsistentes");
+
+	function actualizarCamposAlergias() {
+		if (!bloqueAlergias || !listaInputsAlergias || !cantidadAsistentesEl) return;
+
+		const total = parseInt(cantidadAsistentesEl.textContent, 10) || 0;
+
+		if (total <= 0) {
+			bloqueAlergias.hidden = true;
+			listaInputsAlergias.innerHTML = "";
+			return;
+		}
+
+		bloqueAlergias.hidden = false;
+
+		// Guarda textos ya escritos para no perderlos al sumar/restar
+		const valoresPrevios = Array.from(listaInputsAlergias.querySelectorAll("input")).map(
+			(inp) => inp.value,
+		);
+
+		listaInputsAlergias.innerHTML = "";
+
+		for (let i = 1; i <= total; i++) {
+			const grupo = document.createElement("div");
+			grupo.className = "item-alergia";
+
+			const label = document.createElement("label");
+			label.setAttribute("for", `alergia-asistente-${i}`);
+			label.textContent = i === 1 ? "Asistente 1 (Titular):" : `Asistente ${i}:`;
+
+			const input = document.createElement("input");
+			input.type = "text";
+			input.id = `alergia-asistente-${i}`;
+			input.name = `alergia_${i}`;
+			input.placeholder = "Ej. Ninguna, vegetariano, alergia a nueces...";
+			input.value = valoresPrevios[i - 1] || "";
+
+			grupo.appendChild(label);
+			grupo.appendChild(input);
+			listaInputsAlergias.appendChild(grupo);
+		}
+	}
+
+	// Observa cualquier cambio en el número de asistentes (al sumar, restar o cargar datos)
+	if (cantidadAsistentesEl) {
+		const obsAsistentes = new MutationObserver(actualizarCamposAlergias);
+		obsAsistentes.observe(cantidadAsistentesEl, {
+			childList: true,
+			characterData: true,
+			subtree: true,
+		});
+		// Ejecuta una vez al iniciar
+		actualizarCamposAlergias();
+	}
+
+	// Función auxiliar para leer las respuestas al guardar la confirmación en tu BD
+	function obtenerRestriccionesAlimentarias() {
+		if (!listaInputsAlergias) return "";
+		const inputs = Array.from(listaInputsAlergias.querySelectorAll("input"));
+		const notas = inputs
+			.map((inp, idx) => {
+				const val = inp.value.trim();
+				return val ? `Asistente ${idx + 1}: ${val}` : null;
+			})
+			.filter(Boolean);
+
+		return notas.length > 0 ? notas.join(" | ") : "Sin restricciones";
+	}
 })();

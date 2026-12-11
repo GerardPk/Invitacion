@@ -5,6 +5,19 @@
 		<meta name="viewport" content="width=device-width,initial-scale=1" />
 		<title>Sarai &amp; Gerardo | Nuestra boda</title>
 		<meta name="theme-color" content="#f8f3ec" />
+		<!-- Vista previa para WhatsApp / Redes Sociales -->
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Sarai &amp; Gerardo | Nuestra boda" />
+		<meta
+			property="og:description"
+			content="Domingo 4 de abril de 2027 · Quinta Real Garden. ¡Acompáñanos a celebrar este día tan especial!"
+		/>
+		<!-- IMPORTANTE: Pon la URL completa (con https://) de tu sitio y de una foto horizontal de ustedes -->
+		<meta property="og:url" content="https://tudominio.com" />
+		<meta property="og:image" content="https://tudominio.com" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
@@ -274,7 +287,10 @@
 									/>
 								</div>
 
-								<p class="etiqueta-tarjeta">No. Tarjeta</p>
+								<p class="etiqueta-tarjeta">
+									Beneficiario: Gerardo Reyes Jiménez<br />CLABE:
+									722969010477644916
+								</p>
 
 								<button
 									id="copiarTarjeta"
@@ -283,7 +299,7 @@
 									disabled
 									title="Toca para copiar el número"
 								>
-									<code id="numeroTarjeta">722969010477644916</code>
+									<code id="numeroTarjeta">copiar</code>
 								</button>
 
 								<p id="mensajeCopia" role="status" aria-live="polite"></p>
@@ -315,6 +331,14 @@
 							<p class="nota-confirmacion">
 								Puedes confirmar únicamente los lugares que tienes asignados.
 							</p>
+							<!-- Apartado dinámico de restricciones alimentarias -->
+							<div id="bloqueAlergias" class="bloque-alergias" hidden>
+								<p class="etiqueta-alergias">
+									RESTRICCIONES ALIMENTARIAS O ALERGIAS (OPCIONAL)
+								</p>
+								<div id="listaInputsAlergias" class="lista-inputs-alergias"></div>
+							</div>
+
 							<button id="confirmarBtn" class="boton-elegante" type="button" disabled>
 								♡ Confirmar asistencia</button
 							><button
