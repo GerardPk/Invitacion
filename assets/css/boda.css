@@ -481,7 +481,7 @@ body.boda-page::before {
 
 .adorno-dress {
 	display: block;
-	width: 200px; /* Ajusta este valor si lo quieres más grande o más pequeño */
+	width: 100px; /* Ajusta este valor si lo quieres más grande o más pequeño */
 	height: auto; /* Mantiene la proporción original sin aplastarlo */
 	margin: 15px auto 20px; /* Lo centra horizontalmente y le da espacio arriba y abajo */
 	object-fit: contain;
@@ -1199,4 +1199,42 @@ body.boda-page::before {
 	.linea-decorativa {
 		width: 28px;
 	}
+}
+
+/* ===================================
+   PIE DE PÁGINA (FOOTER)
+   =================================== */
+
+footer {
+	background-color: #f3ebe1; /* Tono crema ligeramente más cálido para cerrar la página */
+	border-top: 1px solid rgba(140, 109, 83, 0.25); /* Línea divisoria sutil en tono bronce/café */
+	padding: 40px 20px 45px;
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}
+
+/* Primera línea: "Creado con amor por Sarai & Gerardo" */
+footer .etiqueta:first-child {
+	font-family: "Montserrat", sans-serif;
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: 2.5px;
+	text-transform: uppercase;
+	color: #503f35;
+	margin: 0;
+}
+
+/* Segunda línea: "© 2026 Todos los derechos reservados" */
+footer .etiqueta:last-child {
+	font-family: "Montserrat", sans-serif;
+	font-size: 10px;
+	font-weight: 300;
+	letter-spacing: 1.5px;
+	text-transform: none;
+	color: #8c6d53;
+	margin: 0;
 }
