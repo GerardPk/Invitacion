@@ -187,7 +187,7 @@ main[hidden],
 }
 
 /* ===================================
-   SOBRE ANIMADO CON TEXTURA (3D SIN PARPADEO)
+   SOBRE ANIMADO CON IMAGEN REAL (SIN PARPADEO)
    =================================== */
 
 .escena-sobre {
@@ -219,29 +219,30 @@ main[hidden],
 	background: transparent;
 }
 
-/* 1. Fondo interior del sobre (Capa física trasera: 0px) */
+/* 1. Fondo interior del sobre */
 .sobre-base {
 	position: absolute;
 	inset: 0;
-	background-color: #d8bba6;
+	/* Tu imagen tal cual, mismo tamaño del sobre */
 	background-image: url("../../images/papel-sobre.jpg");
-	background-size: cover;
-	background-blend-mode: multiply;
+	background-size: 300px 200px;
+	background-position: center;
+	background-repeat: no-repeat;
 	border-radius: 5px;
-	box-shadow: 0 20px 45px #765b4833;
+	box-shadow: 0 20px 45px #1e2e2633;
 	transform: translateZ(0px);
 	z-index: 1;
 	pointer-events: none;
 }
 
-/* 2. Carta interior (Capa física media: 1px) */
+/* 2. Carta interior */
 .sobre-carta {
 	position: absolute;
 	top: 20px;
 	left: 8%;
 	width: 84%;
 	height: 165px;
-	background: #fffaf5;
+	background: #f4f6f0;
 	border-radius: 5px;
 	padding: 12px;
 	box-shadow: 0 5px 15px #0002;
@@ -284,14 +285,15 @@ main[hidden],
 	transform: rotate(9deg);
 }
 
-/* 3. Bolsillo frontal del sobre (Capa física delantera: 2px - nunca parpadea) */
+/* 3. Bolsillo frontal - usa la misma imagen */
 .sobre-bolsillo {
 	position: absolute;
 	inset: 0;
-	background-color: #ead3bf;
-	background-image: url("../../images/papel-sobre.jpg");
-	background-size: cover;
-	background-blend-mode: multiply;
+	/* Misma imagen, mismo tamaño, sin estirarse */
+	background-image: url("../../images/sobre.png");
+	background-size: 300px 200px;
+	background-position: center;
+	background-repeat: no-repeat;
 	border-radius: 5px;
 	clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
 	transform: translateZ(2px);
@@ -299,17 +301,18 @@ main[hidden],
 	pointer-events: none;
 }
 
-/* 4. Solapa superior (Capa física frontal al cerrar: 3px) */
+/* 4. Solapa superior */
 .sobre-solapa {
 	position: absolute;
 	top: 0;
 	left: 0;
 	width: 100%;
 	height: 65%;
-	background-color: #cba98f;
+	/* Misma imagen, alineada arriba para que coincida */
 	background-image: url("../../images/papel-sobre.jpg");
-	background-size: cover;
-	background-blend-mode: multiply;
+	background-size: 300px 200px;
+	background-position: center top;
+	background-repeat: no-repeat;
 	clip-path: polygon(0 0, 100% 0, 50% 100%);
 	transform-origin: top;
 	transform: translateZ(3px) rotateX(0deg);
@@ -321,7 +324,7 @@ main[hidden],
 	pointer-events: none;
 }
 
-/* 5. Sello dorado (Capa superior: 4px) */
+/* 5. Sello dorado */
 .sello-imagen {
 	position: absolute;
 	top: 75px;
@@ -359,7 +362,6 @@ main[hidden],
 	transform: translateZ(1px) translateY(-115px);
 	transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
 }
-
 /* ===================================
    VINILO
 =================================== */
