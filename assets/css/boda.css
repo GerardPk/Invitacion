@@ -354,11 +354,11 @@ body.boda-page::before {
 /* Contenedor que agrupa la portada y el vinilo */
 .vinilo-wrapper {
 	position: relative;
-	width: 120px; /* Ancho de la portada */
-	height: 120px; /* Alto de la portada */
+	width: 250px; /* Ancho de la portada */
+	height: 250px; /* Alto de la portada */
 	margin: 0 auto 15px;
 	/* Desplaza ligeramente a la izquierda para centrar visualmente portada + medio vinilo */
-	transform: translateX(-28px);
+	transform: translateX(-35px);
 }
 
 /* Foto de portada */
@@ -377,8 +377,8 @@ body.boda-page::before {
 	position: absolute;
 	top: 2.5px; /* Centrado vertical respecto a los 120px de la portada */
 	right: -57px; /* Exactamente la mitad de los 115px del vinilo */
-	width: 115px;
-	height: 115px;
+	width: 245px;
+	height: 245px;
 	padding: 0;
 	border: 0;
 	border-radius: 50%;
@@ -481,7 +481,7 @@ body.boda-page::before {
 
 .adorno-dress {
 	display: block;
-	width: 500px; /* Ajusta este valor si lo quieres más grande o más pequeño */
+	width: 200px; /* Ajusta este valor si lo quieres más grande o más pequeño */
 	height: auto; /* Mantiene la proporción original sin aplastarlo */
 	margin: 15px auto 20px; /* Lo centra horizontalmente y le da espacio arriba y abajo */
 	object-fit: contain;
