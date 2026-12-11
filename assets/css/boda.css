@@ -1248,57 +1248,83 @@ footer .etiqueta:last-child {
 	color: #8c6d53;
 	margin: 0;
 }
-
 /* ===================================
-   MARCOS CON IMAGEN REAL (RECTANGULAR Y OVALADO)
+   MARCOS DE ENCAJE VECTORIAL (SIN DEFORMARSE)
    =================================== */
 
-/* Sello flotante (si el sello viene aparte de la imagen del marco; 
-   si tus imágenes de marco YA traen el sello dibujado, ponle display: none;) */
 .sello-marco {
 	position: absolute;
-	top: -28px;
+	top: -32px;
 	left: 50%;
 	transform: translateX(-50%);
-	width: 60px;
+	width: 64px;
 	height: auto;
 	z-index: 5;
+	filter: drop-shadow(0 6px 10px rgba(80, 63, 53, 0.25));
 	pointer-events: none;
 }
 
 /* -----------------------------------
-   TIPO 1: IMAGEN DE MARCO RECTANGULAR
+   TIPO 1: MARCO RECTANGULAR CON BORDE DE ENCAJE
    ----------------------------------- */
 .marco-papel {
 	position: relative;
 	max-width: 540px;
-	margin: 35px auto 20px;
-	/* El padding empuja tu texto hacia el centro para que no pise los bordes de la imagen */
-	padding: 65px 48px 55px;
-	background-color: transparent;
-	background-image: url("../../images/marco-rectangular.png"); /* <-- Pon aquí el nombre exacto de tu imagen rectangular */
-	background-size: 100% 100%;
-	background-repeat: no-repeat;
-	background-position: center;
+	margin: 45px auto 25px;
+	padding: 60px 36px 48px;
+	background-color: #fbf7f2;
+	/* Borde de encaje festoneado que se repite sin estirarse */
+	border: 14px solid transparent;
+	border-image: radial-gradient(
+			circle at 50% 50%,
+			#fbf7f2 55%,
+			rgba(196, 164, 138, 0.45) 58%,
+			transparent 62%
+		)
+		14 / 14px / 6px round;
+	box-shadow: 0 18px 40px rgba(80, 63, 53, 0.08);
+}
+
+/* Doble costura fina interior */
+.marco-papel::before {
+	content: "";
+	position: absolute;
+	inset: 8px;
+	border: 1px solid rgba(185, 150, 122, 0.55);
+	outline: 1px dashed rgba(185, 150, 122, 0.45);
+	outline-offset: -5px;
+	pointer-events: none;
 }
 
 /* -----------------------------------
-   TIPO 2: IMAGEN DE MARCO OVALADO
+   TIPO 2: MARCO OVALADO ESTILO MEDALLÓN
    ----------------------------------- */
 .marco-ovalo {
 	position: relative;
 	max-width: 520px;
-	margin: 35px auto 20px;
-	/* Más espacio arriba, abajo y a los lados para que el texto no toque las curvas del óvalo */
-	padding: 85px 65px 80px;
-	background-color: transparent;
-	background-image: url("../../images/marco-ovalado.png"); /* <-- Pon aquí el nombre exacto de tu imagen ovalada */
-	background-size: 100% 100%;
-	background-repeat: no-repeat;
-	background-position: center;
+	margin: 45px auto 25px;
+	padding: 78px 48px 68px;
+	background-color: #fbf7f2;
+	border-radius: 50% / 36%;
+	/* Aro exterior estilo blonda */
+	border: 2px solid rgba(196, 164, 138, 0.65);
+	box-shadow:
+		0 0 0 6px #fbf7f2,
+		0 0 0 8px rgba(196, 164, 138, 0.35),
+		0 18px 40px rgba(80, 63, 53, 0.09);
 }
 
-/* Limpieza de fondos internos para que se vea el fondo de tu imagen */
+/* Segundo óvalo interior con pespunte fino */
+.marco-ovalo::before {
+	content: "";
+	position: absolute;
+	inset: 12px;
+	border: 1px dashed rgba(185, 150, 122, 0.65);
+	border-radius: 50% / 36%;
+	pointer-events: none;
+}
+
+/* Limpieza de tarjetas internas */
 .marco-ovalo .tarjeta-detalle,
 .marco-papel .tarjeta-lugar {
 	background: transparent !important;
@@ -1307,12 +1333,16 @@ footer .etiqueta:last-child {
 	padding: 0 !important;
 }
 
-/* Ajuste para celulares para que el texto no se salga del marco */
+/* Ajuste responsivo */
 @media (max-width: 540px) {
 	.marco-papel {
-		padding: 55px 32px 45px;
+		padding: 52px 22px 40px;
 	}
 	.marco-ovalo {
-		padding: 75px 42px 70px;
+		padding: 68px 28px 58px;
+		border-radius: 50% / 24%;
+	}
+	.marco-ovalo::before {
+		border-radius: 50% / 24%;
 	}
 }
