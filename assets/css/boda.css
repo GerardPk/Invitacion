@@ -489,7 +489,7 @@ body.boda-page::before {
 
 .adorno-corazon {
 	display: block;
-	width: 450px; /* Ajusta este valor si lo quieres más grande o más pequeño */
+	width: 300px; /* Ajusta este valor si lo quieres más grande o más pequeño */
 	height: auto; /* Mantiene la proporción original sin aplastarlo */
 	margin: 15px auto 20px; /* Lo centra horizontalmente y le da espacio arriba y abajo */
 	object-fit: contain;
@@ -1078,4 +1078,125 @@ body.boda-page::before {
 .boton-no-asistire:disabled {
 	opacity: 0.45;
 	cursor: not-allowed;
+}
+
+/* ===================================
+   COLLAGE EDITORIAL DE RECUERDOS
+   =================================== */
+
+.collage-editorial {
+	display: grid;
+	grid-template-columns: 1fr 1.65fr 1.15fr;
+	gap: 12px;
+	max-width: 760px;
+	margin: 35px auto 0;
+	align-items: start;
+}
+
+.collage-editorial img {
+	display: block;
+	width: 100%;
+	object-fit: cover;
+	border-radius: 2px;
+	box-shadow: 0 8px 20px rgba(80, 63, 53, 0.08);
+	transition: transform 0.35s ease;
+}
+
+.collage-editorial img:hover {
+	transform: scale(1.02);
+}
+
+/* Columna Izquierda: dos fotos escalonadas arriba */
+.col-izq {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 12px;
+	margin-top: 18px; /* Desfase superior estilo revista */
+}
+
+.foto-c1 {
+	width: 82% !important;
+	aspect-ratio: 1 / 1;
+}
+
+.foto-c2 {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+}
+
+/* Columna Central: foto protagonista + texto con línea */
+.col-centro {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+}
+
+.foto-c3 {
+	width: 100%;
+	aspect-ratio: 4 / 4.2;
+}
+
+.collage-pie {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding-left: 4px;
+}
+
+.collage-pie span:first-child {
+	font-family: "Montserrat", sans-serif;
+	font-size: 9px;
+	font-weight: 600;
+	letter-spacing: 3px;
+	color: #503f35;
+	text-transform: uppercase;
+}
+
+.linea-decorativa {
+	display: inline-block;
+	width: 45px;
+	height: 1px;
+	background-color: #8c6d53;
+}
+
+/* Columna Derecha: foto vertical alta + foto cuadrada abajo */
+.col-der {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 12px;
+	margin-top: 34px; /* Desfase asimétrico como en la referencia */
+}
+
+.foto-c4 {
+	width: 100%;
+	aspect-ratio: 3 / 4.1;
+}
+
+.foto-c5 {
+	width: 72% !important;
+	aspect-ratio: 1 / 1;
+}
+
+/* Ajuste responsivo para celulares */
+@media (max-width: 600px) {
+	.collage-editorial {
+		gap: 8px;
+	}
+	.col-izq {
+		margin-top: 10px;
+		gap: 8px;
+	}
+	.col-der {
+		margin-top: 20px;
+		gap: 8px;
+	}
+	.collage-pie span:first-child {
+		font-size: 7.5px;
+		letter-spacing: 2px;
+	}
+	.linea-decorativa {
+		width: 28px;
+	}
 }
