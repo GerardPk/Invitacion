@@ -33,7 +33,7 @@ body.boda-page::before {
 	inset: 0;
 	pointer-events: none;
 	z-index: 9999;
-	opacity: 0.4; /* Ajusta la intensidad para que no oscurezca mucho el marfil */
+	opacity: 0.8; /* Ajusta la intensidad para que no oscurezca mucho el marfil */
 	mix-blend-mode: multiply;
 	background-image: url("/images/papel.jpg"); /* Nota el ../ porque boda.css está dentro de assets/css/ */
 	background-repeat: repeat;
