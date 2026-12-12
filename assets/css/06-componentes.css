@@ -1,0 +1,520 @@
+/* ===================================
+   06 - COMPONENTES
+   Vinilo, tarjetas, fecha, countdown,
+   lugar, dress code, regalos, collage,
+   footer y animaciones de scroll.
+   Todo con variables de 01-variables.css
+   para no repetir colores.
+=================================== */
+
+/* ===================================
+   VINILO / REPRODUCTOR
+   Portada + vinilo que sale por la derecha
+=================================== */
+.reproductor {
+  margin: 65px auto 40px;
+  text-align: center;
+}
+
+/* Contenedor que agrupa la portada y el vinilo */
+.vinilo-wrapper {
+  position: relative;
+  width: 250px; /* Ancho de la portada */
+  height: 250px; /* Alto de la portada */
+  margin: 0 auto 15px;
+  /* Desplaza ligeramente a la izquierda para centrar visualmente portada + medio vinilo */
+  transform: translateX(-65px);
+}
+
+/* Foto de portada */
+.portada-album {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  z-index: 2; /* Queda por encima del vinilo */
+  box-shadow: 0 10px 20px #0004;
+}
+
+/* Vinilo que sobresale por la derecha */
+.vinilo {
+  position: absolute;
+  top: 2.5px; /* Centrado vertical respecto a la portada */
+  right: -125px; /* Exactamente la mitad del vinilo */
+  width: 245px;
+  height: 245px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 1; /* Queda detrás de la portada */
+  background-image: url("../../images/vinilo.png");
+  background-size: 300px 300px;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0 12px 25px #0003;
+}
+.vinilo:hover { background-color: #111; }
+.vinilo.reproduciendo { animation: girar 3s linear infinite; }
+
+.vinilo-centro {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: var(--wax-rose);
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  font-size: 25px;
+}
+
+.texto-musica {
+  font-family: "Playfair Display", serif;
+  font-size: 15px;
+}
+
+.boton-musica {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--champagne);
+  border-radius: 30px;
+  padding: 8px 25px;
+  font-size: 12px;
+  height: auto;
+  line-height: 1.8;
+  letter-spacing: 1px;
+  box-shadow: none;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+/* Capa de texto sobre la portada del vinilo */
+.portada-texto {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding-top: 10px; /* Lo coloca casi arriba */
+  border-radius: 6px 6px 0 0;
+  z-index: 3; /* Por encima de la imagen y del vinilo */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  pointer-events: none; /* Permite hacer clic a través del texto */
+  /* Sombra degradada sutil arriba para que el texto siempre se lea bien */
+  background: linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 100%);
+}
+.portada-nombres {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+}
+.portada-fecha {
+  font-family: "Playfair Display", serif;
+  font-size: 9px;
+  color: #f3e5d8; /* Tono crema/dorado suave */
+  letter-spacing: 2px;
+  margin-top: 2px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+}
+
+/* ===================================
+   DECORATIVO
+   Adornos de vestido y corazón
+=================================== */
+.adorno-dress {
+  display: block;
+  width: 100px; /* Ajusta si lo quieres más grande o más pequeño */
+  height: auto; /* Mantiene la proporción sin aplastarlo */
+  margin: 15px auto 20px; /* Lo centra y le da espacio */
+  object-fit: contain;
+}
+.adorno-corazon {
+  display: block;
+  width: 200px;
+  height: auto;
+  margin: 15px auto 20px;
+  object-fit: contain;
+}
+
+/* ===================================
+   INVITADO
+   Tarjeta con nombre del invitado
+=================================== */
+.tarjeta-invitado {
+  margin: 45px auto;
+  padding: 45px 25px;
+  max-width: 550px;
+  background: var(--surface);
+  border: 1px solid var(--champagne);
+  box-shadow: 0 15px 40px #00000008;
+}
+.tarjeta-invitado h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 27px;
+  font-weight: 400;
+  margin: 15px 0;
+}
+.tarjeta-invitado p { font-size: 13px; }
+
+/* ===================================
+   FECHA
+   Fecha grande del evento
+=================================== */
+.fecha-grande {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 35px 0;
+}
+.fecha-grande span { font-size: 14px; letter-spacing: 4px; }
+.fecha-grande strong {
+  font-family: "Playfair Display", serif;
+  font-size: 110px;
+  line-height: 1.3;
+  font-weight: 400;
+  color: var(--champagne);
+}
+.hora-evento {
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+}
+
+/* ===================================
+   COUNTDOWN
+   Días / Horas / Min / Seg
+=================================== */
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-top: 35px;
+}
+.tiempo {
+  padding: 20px 10px;
+  border: 1px solid var(--champagne);
+  background: var(--surface);
+}
+.tiempo strong {
+  display: block;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(24px, 5vw, 38px);
+  font-weight: 400;
+  color: var(--champagne);
+}
+.tiempo span { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; }
+
+/* ===================================
+   LUGAR
+   Tarjeta con foto, info y mapa
+=================================== */
+.tarjeta-lugar {
+  margin: 40px auto;
+  max-width: 650px;
+  background: var(--surface);
+  box-shadow: 0 15px 45px #0001;
+  overflow: hidden;
+}
+.tarjeta-lugar img {
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+.tarjeta-lugar-info { padding: 35px 20px; }
+.tarjeta-lugar-info h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  font-weight: 400;
+}
+.mapa { margin-top: 35px; border-radius: 10px; overflow: hidden; }
+.mapa iframe { display: block; width: 100%; height: 350px; border: 0; }
+.logo-lugar {
+  display: block;
+  max-width: 190px; /* Ajusta si quieres el logo más chico o más grande */
+  max-height: 55px; /* Evita que se haga muy alto si el logo es vertical */
+  width: auto;
+  height: auto;
+  margin: 0 auto 12px; /* Lo centra y le da espacio abajo */
+  object-fit: contain;
+}
+
+/* ===================================
+   DRESS CODE
+   Tarjeta de detalles y colores reservados
+=================================== */
+.tarjeta-detalle {
+  margin: 35px auto;
+  max-width: 550px;
+  background: var(--surface);
+  padding: 45px 25px;
+  border: 1px solid var(--champagne);
+}
+.icono-detalle { font-size: 45px; margin-bottom: 20px; }
+.tarjeta-detalle h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+  font-weight: 400;
+}
+.colores-reservados {
+  display: flex;
+  justify-content: center;
+  gap: 45px;
+  margin-top: 30px;
+}
+.colores-reservados > div { flex: 1; max-width: 180px; }
+.colores-reservados p { font-size: 12px; margin-top: 12px; }
+.color {
+  display: block;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  margin: auto;
+  border: 2px solid #ddd;
+}
+.color.blanco { background: #fff; }
+.color.azul { background: #245a73; border: 2px solid #1b4559; }
+
+/* ===================================
+   CONFIRMACIÓN - TARJETA BASE
+   El selector y botones viven en 07
+=================================== */
+.tarjeta-confirmacion {
+  margin: 35px auto;
+  padding: 45px 25px;
+  max-width: 550px;
+  background: #fffdf9;
+  border: 1px solid var(--champagne);
+}
+
+/* ===================================
+   DESPEDIDA
+   Cita final
+=================================== */
+.despedida blockquote {
+  margin: 45px auto;
+  max-width: 500px;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 17px;
+  border: 0;
+  padding: 0;
+  color: var(--text);
+}
+
+/* ===================================
+   MESA DE REGALOS CON TARJETAS
+=================================== */
+.regalos-grid {
+  max-width: 560px;
+  margin: 35px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+/* Fila superior: 2 tarjetas lado a lado */
+.regalos-tiendas {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+/* Estilo de las imágenes de tarjetas */
+.tarjeta-regalo-img {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.tarjeta-regalo-img:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(80,63,53,0.16);
+}
+.tarjeta-regalo-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+/* Bloque inferior: Luna de miel */
+.regalos-luna {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+.titulo-luna {
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  font-weight: 500;
+  color: #7c4d25; /* Tono café dorado cálido */
+  margin: 0 0 14px;
+}
+.tarjeta-banco {
+  max-width: 260px; /* Mismo ancho que las tarjetas de arriba */
+  margin-bottom: 14px;
+}
+.tarjeta-banco:hover { transform: none; box-shadow: none; }
+.etiqueta-tarjeta {
+  font-family: "Playfair Display", serif;
+  font-size: 15px;
+  color: var(--text);
+  margin: 0 0 6px;
+}
+/* Píldora redondeada con borde café - para copiar CLABE / tarjeta */
+.pildora-tarjeta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1.5px solid var(--vintage-brown);
+  border-radius: 999px;
+  padding: 8px 24px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.pildora-tarjeta:hover:not(:disabled) {
+  background-color: #f5eee6;
+  transform: scale(1.02);
+}
+.pildora-tarjeta code {
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: var(--text);
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+/* ===================================
+   COLLAGE EDITORIAL DE RECUERDOS
+=================================== */
+.collage-editorial {
+  display: grid;
+  grid-template-columns: 1fr 1.65fr 1.15fr;
+  gap: 12px;
+  max-width: 760px;
+  margin: 35px auto 0;
+  align-items: start;
+}
+.collage-editorial img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 8px 20px rgba(80,63,53,0.08);
+  transition: transform 0.35s ease;
+}
+.collage-editorial img:hover { transform: scale(1.02); }
+/* Columna Izquierda: dos fotos escalonadas arriba */
+.col-izq {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 18px; /* Desfase superior estilo revista */
+}
+.foto-c1 { width: 82% !important; aspect-ratio: 1 / 1; }
+.foto-c2 { width: 100%; aspect-ratio: 4 / 3; }
+/* Columna Central: foto protagonista + texto con línea */
+.col-centro { display: flex; flex-direction: column; gap: 18px; }
+.foto-c3 { width: 100%; aspect-ratio: 4 / 4.2; }
+.collage-pie {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 4px;
+}
+.collage-pie span:first-child {
+  font-family: "Montserrat", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--text);
+  text-transform: uppercase;
+}
+.linea-decorativa {
+  display: inline-block;
+  width: 45px;
+  height: 1px;
+  background-color: var(--vintage-brown);
+}
+/* Columna Derecha: foto vertical alta + foto cuadrada abajo */
+.col-der {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 34px; /* Desfase asimétrico como en la referencia */
+}
+.foto-c4 { width: 100%; aspect-ratio: 3 / 4.1; }
+.foto-c5 { width: 72% !important; aspect-ratio: 1 / 1; }
+
+/* ===================================
+   PIE DE PÁGINA (FOOTER)
+=================================== */
+footer {
+  background-color: #f3ebe1; /* Tono crema ligeramente más cálido para cerrar la página */
+  border-top: 1px solid rgba(140,109,83,0.25); /* Línea divisoria sutil en tono bronce/café */
+  padding: 40px 20px 45px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+/* Primera línea: "Creado con amor por Sarai & Gerardo" */
+footer .etiqueta:first-child {
+  font-family: "Montserrat", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--text);
+  margin: 0;
+}
+/* Segunda línea: "© 2026 Todos los derechos reservados" */
+footer .etiqueta:last-child {
+  font-family: "Montserrat", sans-serif;
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 1.5px;
+  text-transform: none;
+  color: var(--vintage-brown);
+  margin: 0;
+}
+
+/* ===================================
+   SCROLL ANIMATIONS
+   Reveal al bajar
+=================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(45px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }

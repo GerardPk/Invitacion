@@ -1,0 +1,37 @@
+/* ===================================
+   08 - RESPONSIVE
+   Aquí viven TODOS los @media, para
+   que no se te pierdan entre archivos
+=================================== */
+@media (max-width: 600px) {
+  .seccion { padding: 85px 20px; }
+  .seccion::before { inset: 8px; } /* Hoja más pegada al borde en celular */
+  .portada { padding: 65px 15px; }
+  .countdown-grid { gap: 7px; }
+  .tiempo { padding: 15px 5px; }
+  .tiempo span { font-size: 9px; }
+  .fecha-grande strong { font-size: 85px; }
+  .tarjeta-lugar img { height: 230px; }
+  .colores-reservados { gap: 15px; }
+
+  /* Encaje más delgado en celular para que no se coma el contenido */
+  .marco-encaje { --grosor: 28px; padding: calc(var(--grosor) + 14px); }
+  .boton-elegante, .boton-no-asistire { width: 100%; padding-left: 15px; padding-right: 15px; }
+  .botones-calendario { flex-direction: column; align-items: stretch; }
+  .boton-calendario { width: 100%; }
+
+  .collage-editorial { gap: 8px; }
+  .col-izq { margin-top: 10px; gap: 8px; }
+  .col-der { margin-top: 20px; gap: 8px; }
+  .collage-pie span:first-child { font-size: 7.5px; letter-spacing: 2px; }
+  .linea-decorativa { width: 28px; }
+}
+@media (max-width: 420px) {
+  .regalos-tiendas { gap: 12px; }
+  .tarjeta-banco { max-width: 220px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .vinilo.reproduciendo { animation: none; }
+}

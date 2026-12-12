@@ -1,0 +1,38 @@
+/* ===================================
+   01 - VARIABLES / PALETA
+   Vintage Sunset Garden
+   Aquí solo viven los colores.
+   Si quieres cambiar un tono, solo aquí.
+=================================== */
+:root {
+  /* Papel y fondos */
+  --paper: #F7EFE3;
+  --ivory: #FFF9F0;
+  --surface: #FFFCF7;
+
+  /* Marrones vintage / dorados */
+  --vintage-brown: #96785D;
+  --champagne: #C5A575;
+  --wax-rose: #D99B98;
+
+  /* Texto y vino */
+  --wine: #783B4B;
+  --text: #493B32;
+
+  /* Acentos Sunset */
+  --raspberry: #CC3C57;
+  --pink: #F0A0B5;
+  --coral: #FE897F;
+  --butter: #FEEEB2;
+  --amber: #ED9C43;
+
+  /* Botánico */
+  --sage: #A5AD8A;
+
+  /* ===== ALIAS para no romper tu código actual ===== */
+  --marfil: var(--paper);
+  --blanco: var(--surface);
+  --dorado: var(--champagne);
+  --oscuro: var(--text);
+  --rosa: var(--wax-rose);
+}

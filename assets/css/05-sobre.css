@@ -1,0 +1,23 @@
+/* ===================================
+   05 - SOBRE ANIMADO
+   Tal cual lo dejamos: sin sombras rojas,
+   sin ::before / ::after extra. Tu sobre.png
+   ya trae los pliegues.
+=================================== */
+.escena-sobre { width: min(320px, 90vw); height: 260px; margin: 50px auto 20px; perspective: 1000px; overflow: visible; }
+.sobre { position: relative; display: block; width: 300px; max-width: 100%; height: 200px; margin: 0 auto; padding: 0; background: transparent; border: 0; cursor: pointer; overflow: visible; transform-style: preserve-3d; }
+.sobre:hover { background: transparent; }
+.sobre-base { position: absolute; inset: 0; background-image: url("../../images/papel-sobre.jpg"); background-size: 300px 200px; background-position: center; background-repeat: no-repeat; border-radius: 5px; box-shadow: 0 20px 45px #1e2e2633; transform: translateZ(0px); z-index: 1; pointer-events: none; }
+.sobre-carta { position: absolute; top: 20px; left: 8%; width: 84%; height: 165px; background: #f4f6f0; border-radius: 5px; padding: 12px; box-shadow: 0 5px 15px #0002; transform: translateZ(1px) translateY(0px); z-index: 2; transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0s; pointer-events: none; }
+.sobre-carta p { font-family: "Great Vibes", cursive; font-size: 23px; margin-top: 10px; }
+.fotos-sobre { display: flex; justify-content: center; gap: 5px; }
+.fotos-sobre img { display: block; width: 30%; height: 85px; object-fit: cover; object-position: center; border: 4px solid white; border-radius: 2px; box-shadow: 0 4px 12px rgba(0,0,0,0.18); background-color: #fffaf5; backface-visibility: hidden; }
+.fotos-sobre img:nth-child(1) { transform: rotate(-9deg); }
+.fotos-sobre img:nth-child(2) { transform: translateY(-8px); }
+.fotos-sobre img:nth-child(3) { transform: rotate(9deg); }
+.sobre-bolsillo { position: absolute; inset: 0; background-image: url("../../images/sobre.png"); background-size: 300px 200px; background-position: center; background-repeat: no-repeat; border-radius: 5px; clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%); transform: translateZ(2px); z-index: 3; pointer-events: none; }
+.sobre-solapa { position: absolute; top: 0; left: 0; width: 100%; height: 65%; background-image: url("../../images/papel-sobre.jpg"); background-size: 300px 200px; background-position: center top; background-repeat: no-repeat; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transform: translateZ(3px) rotateX(0deg); z-index: 4; transition: transform 0.6s ease 0.55s, z-index 0s linear 0.85s; pointer-events: none; }
+.sello-imagen { position: absolute; top: 75px; left: 50%; transform: translateX(-50%) translateZ(4px); width: 60px; height: auto; z-index: 10; transition: opacity 0.3s ease 0.95s; pointer-events: none; }
+.sobre.abierto .sello-imagen { opacity: 0; transition: opacity 0.2s ease 0s; }
+.sobre.abierto .sobre-solapa { transform: translateZ(0px) rotateX(180deg); z-index: 1; transition: transform 0.6s ease 0s, z-index 0s linear 0.3s; }
+.sobre.abierto .sobre-carta { transform: translateZ(1px) translateY(-115px); transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.45s; }
