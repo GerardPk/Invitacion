@@ -408,7 +408,10 @@ main[hidden],
 	cursor: pointer;
 	z-index: 1; /* Queda detrás de la portada */
 
-	background: repeating-radial-gradient(circle, #151515 0px, #151515 3px, #333 4px, #111 6px);
+	background-image: url("../../images/vinilo.png");
+	background-size: 300px 300px;
+	background-position: center;
+	background-repeat: no-repeat;
 
 	box-shadow: 0 12px 25px #0003;
 }
@@ -1274,10 +1277,10 @@ footer .etiqueta:last-child {
 
 .sello-marco {
 	position: absolute;
-	top: -32px;
+	top: -17px;
 	left: 50%;
 	transform: translateX(-50%);
-	width: 64px;
+	width: 85px;
 	height: auto;
 	z-index: 5;
 	filter: drop-shadow(0 6px 10px rgba(80, 63, 53, 0.25));
@@ -1287,97 +1290,83 @@ footer .etiqueta:last-child {
 /* -----------------------------------
    TIPO 1: MARCO RECTANGULAR CON BORDE DE ENCAJE
    ----------------------------------- */
-.marco-papel {
+
+/* ===================================
+   estilo de encaje para enlaces de confirmación y regalos
+   =================================== */
+.marco-encaje {
+	/* Ajusta este valor al grosor exacto de tu tira de encaje */
+	--grosor: 45px;
+
 	position: relative;
-	max-width: 540px;
-	margin: 45px auto 25px;
-	padding: 60px 36px 48px;
-	background-color: #fbf7f2;
-	/* Borde de encaje festoneado que se repite sin estirarse */
-	border: 14px solid transparent;
-	border-image: radial-gradient(
-			circle at 50% 50%,
-			#fbf7f2 55%,
-			rgba(196, 164, 138, 0.45) 58%,
-			transparent 62%
-		)
-		14 / 14px / 6px round;
-	box-shadow: 0 18px 40px rgba(80, 63, 53, 0.08);
+	max-width: 600px;
+	margin: 40px auto;
+	padding: calc(var(--grosor) + 20px);
+	background-color: #fcf9f5; /* Mismo tono crema de tu fondo */
+	box-sizing: border-box;
 }
 
-/* Doble costura fina interior */
-.marco-papel::before {
+.contenido {
+	position: relative;
+	z-index: 1;
+}
+
+/* =========================================
+   1. BORDES VERTICALES (Izquierda y Derecha)
+   ========================================= */
+.marco-encaje::before,
+.marco-encaje::after {
 	content: "";
 	position: absolute;
-	inset: 8px;
-	border: 1px solid rgba(185, 150, 122, 0.55);
-	outline: 1px dashed rgba(185, 150, 122, 0.45);
-	outline-offset: -5px;
+	top: 0;
+	bottom: 0;
+	width: var(--grosor);
+	background-image: url("../../images/encaje-vertical.png");
+	background-size: var(--grosor) auto;
+	background-repeat: repeat-y;
+	background-position: center;
 	pointer-events: none;
+
+	/* Corte en diagonal de 45° en ambas puntas (forma de trapecio) */
+	clip-path: polygon(0 0, 100% var(--grosor), 100% calc(100% - var(--grosor)), 0 100%);
 }
 
-/* -----------------------------------
-   TIPO 2: MARCO OVALADO ESTILO MEDALLÓN
-   ----------------------------------- */
-.marco-ovalo {
-	position: relative;
-	max-width: 520px;
-	margin: 45px auto 25px;
-	padding: 78px 48px 68px;
-	background-color: #fbf7f2;
-	border-radius: 50% / 36%;
-	/* Aro exterior estilo blonda */
-	border: 2px solid rgba(196, 164, 138, 0.65);
-	box-shadow:
-		0 0 0 6px #fbf7f2,
-		0 0 0 8px rgba(196, 164, 138, 0.35),
-		0 18px 40px rgba(80, 63, 53, 0.09);
+.marco-encaje::before {
+	left: 0;
 }
 
-/* Segundo óvalo interior con pespunte fino */
-.marco-ovalo::before {
+.marco-encaje::after {
+	right: 0;
+	transform: scaleX(-1); /* Invierte el dibujo y mantiene el corte 45° hacia adentro */
+}
+
+/* =========================================
+   2. BORDES HORIZONTALES (Arriba y Abajo)
+   ========================================= */
+.borde-horizontal::before,
+.borde-horizontal::after {
 	content: "";
 	position: absolute;
-	inset: 12px;
-	border: 1px dashed rgba(185, 150, 122, 0.65);
-	border-radius: 50% / 36%;
+	left: 0;
+	right: 0;
+	height: var(--grosor);
+	background-image: url("../../images/encaje-horizontal.png");
+	background-size: auto var(--grosor);
+	background-repeat: repeat-x;
+	background-position: center;
 	pointer-events: none;
+
+	/* Corte en diagonal de 45° en ambas puntas */
+	clip-path: polygon(0 0, 100% 0, calc(100% - var(--grosor)) 100%, var(--grosor) 100%);
 }
 
-/* Limpieza de tarjetas internas */
-.marco-ovalo .tarjeta-detalle,
-.marco-papel .tarjeta-lugar {
-	background: transparent !important;
-	box-shadow: none !important;
-	border: none !important;
-	padding: 0 !important;
+.borde-horizontal::before {
+	top: 0;
 }
 
-/* Ajuste responsivo */
-@media (max-width: 540px) {
-	.marco-papel {
-		padding: 52px 22px 40px;
-	}
-	.marco-ovalo {
-		padding: 68px 28px 58px;
-		border-radius: 50% / 24%;
-	}
-	.marco-ovalo::before {
-		border-radius: 50% / 24%;
-	}
-}
-
-/* Integración de la tarjeta de confirmación dentro del marco */
-.marco-papel .tarjeta-confirmacion {
-	background: transparent !important;
-	box-shadow: none !important;
-	border: none !important;
-	padding: 10px 0 0 !important;
-}
-
-/* Un poco más de amplitud para el marco del collage */
-.marco-papel.marco-ancho {
-	max-width: 720px;
+.borde-horizontal::after {
+	bottom: 0;
+	transform: scaleY(-1); /* Invierte el dibujo y mantiene el corte 45° hacia adentro */
 }
 
 /* ===================================
