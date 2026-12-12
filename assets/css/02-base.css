@@ -1,16 +1,15 @@
 /* ===================================
    02 - BASE
-   Reseteo, body y protección de invitación
-   CAMBIO IMPORTANTE: ya NO hay body::before con papel.jpg
-   en toda la pantalla. El papel ahora vive dentro
-   de cada .seccion, como hojas sueltas.
+   Reseteo, body y protección de invitación.
+   YA NO hay body::before con papel.jpg en
+   toda la pantalla. El papel ahora vive
+   solo dentro de .marco-encaje.
 =================================== */
-
 html { scroll-behavior: smooth; }
 
 body.boda-page {
   margin: 0;
-  background: var(--paper); /* Fondo general neutro, fuera de las hojas */
+  background: var(--paper); /* Fondo general entre secciones */
   color: var(--text);
   font-family: "Montserrat", sans-serif;
   font-weight: 400;
@@ -19,7 +18,6 @@ body.boda-page {
 }
 
 .boda-page *, .boda-page *::before, .boda-page *::after { box-sizing: border-box; }
-
 .boda-page button, .boda-page a { -webkit-tap-highlight-color: transparent; }
 .boda-page a { border-bottom: none; }
 .boda-page p { margin: 0 0 1.5rem; }
