@@ -1,23 +1,210 @@
 /* ===================================
-   05 - SOBRE ANIMADO
-   Tal cual lo dejamos: sin sombras rojas,
-   sin ::before / ::after extra. Tu sobre.png
-   ya trae los pliegues.
+   05 - SOBRE ANIMADO HIPERREALISTA
 =================================== */
-.escena-sobre { width: min(320px, 90vw); height: 260px; margin: 50px auto 20px; perspective: 1000px; overflow: visible; }
-.sobre { position: relative; display: block; width: 300px; max-width: 100%; height: 200px; margin: 0 auto; padding: 0; background: transparent; border: 0; cursor: pointer; overflow: visible; transform-style: preserve-3d; }
-.sobre:hover { background: transparent; }
-.sobre-base { position: absolute; inset: 0; background-image: url("../../images/papel-sobre.jpg"); background-size: 300px 200px; background-position: center; background-repeat: no-repeat; border-radius: 5px; box-shadow: 0 20px 45px #1e2e2633; transform: translateZ(0px); z-index: 1; pointer-events: none; }
-.sobre-carta { position: absolute; top: 20px; left: 8%; width: 84%; height: 165px; background: #f4f6f0; border-radius: 5px; padding: 12px; box-shadow: 0 5px 15px #0002; transform: translateZ(1px) translateY(0px); z-index: 2; transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0s; pointer-events: none; }
-.sobre-carta p { font-family: "Great Vibes", cursive; font-size: 23px; margin-top: 10px; }
-.fotos-sobre { display: flex; justify-content: center; gap: 5px; }
-.fotos-sobre img { display: block; width: 30%; height: 85px; object-fit: cover; object-position: center; border: 4px solid white; border-radius: 2px; box-shadow: 0 4px 12px rgba(0,0,0,0.18); background-color: #fffaf5; backface-visibility: hidden; }
-.fotos-sobre img:nth-child(1) { transform: rotate(-9deg); }
-.fotos-sobre img:nth-child(2) { transform: translateY(-8px); }
-.fotos-sobre img:nth-child(3) { transform: rotate(9deg); }
-.sobre-bolsillo { position: absolute; inset: 0; background-image: url("../../images/sobre.png"); background-size: 300px 200px; background-position: center; background-repeat: no-repeat; border-radius: 5px; clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%); transform: translateZ(2px); z-index: 3; pointer-events: none; }
-.sobre-solapa { position: absolute; top: 0; left: 0; width: 100%; height: 65%; background-image: url("../../images/papel-sobre.jpg"); background-size: 300px 200px; background-position: center top; background-repeat: no-repeat; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transform: translateZ(3px) rotateX(0deg); z-index: 4; transition: transform 0.6s ease 0.55s, z-index 0s linear 0.85s; pointer-events: none; }
-.sello-imagen { position: absolute; top: 75px; left: 50%; transform: translateX(-50%) translateZ(4px); width: 60px; height: auto; z-index: 10; transition: opacity 0.3s ease 0.95s; pointer-events: none; }
-.sobre.abierto .sello-imagen { opacity: 0; transition: opacity 0.2s ease 0s; }
-.sobre.abierto .sobre-solapa { transform: translateZ(0px) rotateX(180deg); z-index: 1; transition: transform 0.6s ease 0s, z-index 0s linear 0.3s; }
-.sobre.abierto .sobre-carta { transform: translateZ(1px) translateY(-115px); transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.45s; }
+.escena-sobre {
+  width: min(330px, 92vw);
+  height: 310px; /* Altura extra arriba para que salgan las fotos */
+  margin: 30px auto 20px;
+  perspective: 1200px;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.sobre {
+  position: relative;
+  display: block;
+  width: 300px;
+  max-width: 100%;
+  height: 200px;
+  margin: 0 auto;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  overflow: visible;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 18px 28px rgba(22, 34, 27, 0.25));
+  transition: transform 0.35s ease;
+}
+
+.sobre:hover {
+  background: transparent;
+  transform: translateY(-3px);
+}
+
+/* 1. Interior completo del sobre abierto */
+.sobre-base {
+  position: absolute;
+  inset: 0;
+  background-image: url("../../images/sobre-abierto.png");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: translateZ(0px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* 2. Contenedor transparente para que salgan las fotos sueltas */
+.sobre-carta {
+  position: absolute;
+  inset: 0;
+  background: transparent; /* Sin tarjeta blanca de fondo */
+  box-shadow: none;
+  padding: 0;
+  transform: translateZ(1px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Texto "Para ti, con cariño ♡" */
+.sobre-carta p {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  font-family: "Great Vibes", cursive;
+  font-size: 24px;
+  color: #3a4a3f;
+  text-shadow: 0 2px 6px rgba(255, 255, 255, 0.8);
+  opacity: 0;
+  transform: translateY(0px);
+  transition: opacity 0.45s ease 0s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0s;
+}
+
+/* 3. Fotos individuales con marco tipo impresión fina */
+.fotos-sobre {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.fotos-sobre img {
+  position: absolute;
+  bottom: 24px; /* Guardadas dentro del sobre */
+  left: 50%;
+  display: block;
+  width: 90px;
+  height: 112px;
+  object-fit: cover;
+  object-position: center;
+  border: 4px solid #fffdf9;
+  border-bottom-width: 14px;
+  border-radius: 2px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+  background-color: #fffdf9;
+  backface-visibility: hidden;
+  opacity: 0;
+  /* Posición inicial apilada al centro */
+  transform: translateX(-50%) translateY(0px) rotate(0deg) scale(0.85);
+  transition: 
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease,
+    box-shadow 0.85s ease;
+}
+
+/* 4. Bolsillo frontal que cubre la parte inferior de las fotos */
+.sobre-bolsillo {
+  position: absolute;
+  inset: 0;
+  background-image: url("../../images/sobre-abierto.png");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  /* Recorta solo el bolsillo inferior para que las fotos emerjan de adentro */
+  clip-path: polygon(0 38%, 50% 66%, 100% 38%, 100% 100%, 0 100%);
+  transform: translateZ(2px);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* 5. Vista frontal del sobre cerrado */
+.sobre-solapa {
+  position: absolute;
+  inset: 0;
+  background-image: url("../../images/sobre-cerrado.png");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform-origin: top center;
+  transform: translateZ(3px) rotateX(0deg);
+  opacity: 1;
+  z-index: 4;
+  transition: 
+    opacity 0.45s ease 0.2s,
+    transform 0.65s cubic-bezier(0.4, 0, 0.2, 1) 0.15s;
+  pointer-events: none;
+}
+
+/* 6. Sello de perlas y flores */
+.sello-imagen {
+  position: absolute;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%) translateZ(4px) scale(1);
+  width: 62px;
+  height: auto;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.28));
+  z-index: 10;
+  transition: opacity 0.25s ease 0.25s, transform 0.3s ease 0.25s;
+  pointer-events: none;
+}
+
+.instruccion {
+  margin-top: 14px;
+}
+
+/* ===================================
+   ESTADO ABIERTO (.sobre.abierto)
+=================================== */
+
+/* Desaparece el sello */
+.sobre.abierto .sello-imagen {
+  opacity: 0;
+  transform: translateX(-50%) translateZ(4px) scale(1.12);
+  transition-delay: 0s;
+}
+
+/* Se levanta y desvanece el sobre cerrado */
+.sobre.abierto .sobre-solapa {
+  opacity: 0;
+  transform: translateZ(0px) rotateX(35deg);
+  transition-delay: 0.1s;
+}
+
+/* Las fotos salen en abanico con tiempos escalonados */
+.sobre.abierto .fotos-sobre img {
+  opacity: 1;
+  box-shadow: 0 12px 22px rgba(20, 30, 24, 0.24);
+}
+
+/* Foto 1 (izquierda) */
+.sobre.abierto .fotos-sobre img:nth-child(1) {
+  transform: translateX(-115%) translateY(-102px) rotate(-14deg) scale(1);
+  transition-delay: 0.30s;
+}
+
+/* Foto 2 (centro) */
+.sobre.abierto .fotos-sobre img:nth-child(2) {
+  transform: translateX(-50%) translateY(-122px) rotate(1deg) scale(1.04);
+  z-index: 3;
+  transition-delay: 0.40s;
+}
+
+/* Foto 3 (derecha) */
+.sobre.abierto .fotos-sobre img:nth-child(3) {
+  transform: translateX(15%) translateY(-100px) rotate(13deg) scale(1);
+  transition-delay: 0.48s;
+}
+
+/* Sube el texto "Para ti, con cariño ♡" por encima de las fotos */
+.sobre.abierto .sobre-carta p {
+  opacity: 1;
+  transform: translateY(-235px);
+  transition-delay: 0.55s;
+}
+
