@@ -199,13 +199,13 @@
 .countdown-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-  margin-top: 35px;
+  gap: 8px;
+  margin-top: 30px;
 }
 .tiempo {
-  padding: 20px 10px;
-  border: 1px solid var(--champagne);
-  background: var(--surface);
+  padding: 5px 0;
+  background: transparent;
+  border: none;
 }
 .tiempo strong {
   display: block;
@@ -216,16 +216,21 @@
 }
 .tiempo span { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; }
 
+.tiempo:not(:last-child) {
+  border-right: 1px solid rgba(158, 129, 93, 0.35);
+}
+
+
 /* ===================================
    LUGAR
    Tarjeta con foto, info y mapa
 =================================== */
-.tarjeta-lugar {
-  margin: 40px auto;
-  max-width: 650px;
-  background: var(--surface);
-  box-shadow: 0 15px 45px #0001;
-  overflow: hidden;
+. tarjeta-lugar {
+margin: 40px auto;
+max-width: 650px;
+background: var (--surface);
+box-shadow: 0 15px 45px #0001;
+overflow: hidden;
 }
 .tarjeta-lugar img {
   display: block;
@@ -250,6 +255,18 @@
   margin: 0 auto 12px; /* Lo centra y le da espacio abajo */
   object-fit: contain;
 }
+
+
+.tarjeta-lugar img[src*="jardin.png"] {
+  display: block;
+  width: 100%;
+  max-width: 340px; /* Ajusta este valor si la quieres un poco más grande o chica */
+  height: auto;     /* Respeta su proporción real sin recortar las orillas */
+  object-fit: contain;
+  margin: 0 auto 16px;
+}
+
+
 
 /* ===================================
    DRESS CODE

@@ -13,95 +13,157 @@
     const $ = (id) => document.getElementById(id);
 
     // ===================================
-    // SOBRE ANIMADO - Abrir / Cerrar
-    // ===================================
-    const sobre = $("sobre");
-    if (sobre) {
-      sobre.addEventListener("click", () => {
-        const abierto = sobre.classList.toggle("abierto");
-        sobre.setAttribute("aria-expanded", String(abierto));
-        sobre.setAttribute("aria-label", abierto ? "Cerrar sobre" : "Abrir sobre");
-      });
+// MÚSICA - Vinilo (Declarado primero para usarlo al abrir el sobre)
+// ===================================
+const audio = $("audioBoda");
+const vinilo = $("vinilo");
+const control = $("controlMusica");
+const error = $("errorMusica");
+
+const reproducirMusica = async () => {
+  if (!audio || !audio.paused) return;
+  try {
+    if (error) error.textContent = "";
+    audio.muted = false;
+    audio.volume = 1;
+    await audio.play();
+  } catch (e) {
+    if (error) error.textContent = "No se pudo reproducir. Revisa el archivo musica/cancion.mp3.";
+    console.error("Audio:", e);
+  }
+};
+
+if (audio && vinilo && control) {
+  const sync = () => {
+    const on = !audio.paused;
+    vinilo.classList.toggle("reproduciendo", on);
+    vinilo.setAttribute("aria-pressed", String(on));
+    control.textContent = on ? "❚❚ Pausar música" : "▶ Reproducir";
+  };
+
+  const toggleAudio = () => {
+    if (!audio.paused) {
+      audio.pause();
+    } else {
+      reproducirMusica();
     }
+  };
 
-    // ===================================
-    // VISOR DE FOTOS DEL SOBRE
-    // Tocar una fotito del sobre la abre en grande.
-    // Solo funciona si el sobre está abierto.
-    // ===================================
-    const fotos = document.querySelectorAll(".fotos-sobre img");
-    const visor = $("visor-foto");
-    const fotoAmpliada = $("foto-ampliada");
-    const btnCerrar = $("cerrar-visor");
+  vinilo.addEventListener("click", toggleAudio);
+  control.addEventListener("click", toggleAudio);
+  audio.addEventListener("play", sync);
+  audio.addEventListener("pause", sync);
+  audio.addEventListener("error", () => {
+    if (error) error.textContent = "Canción no disponible. Comprueba la ruta y el formato MP3.";
+    sync();
+  });
+}
 
-    const cerrarVisor = () => {
-      if (!visor) return;
-      visor.classList.remove("activo");
-      visor.setAttribute("aria-hidden", "true");
-    };
+// ===================================
+// SOBRE ANIMADO + VUELO SECUENCIAL DE FOTOS + DESBLOQUEO DE SCROLL
+// ===================================
+const sobre = $("sobre");
+const fotos = document.querySelectorAll(".fotos-sobre img");
+const instruccionSobre = document.querySelector(".instruccion");
+let secuenciaEjecutada = false;
 
-    if (visor && fotoAmpliada && btnCerrar) {
-      fotos.forEach((foto) => {
-        foto.addEventListener("click", (e) => {
-          if (!sobre || !sobre.classList.contains("abierto")) return;
-          e.stopPropagation(); // Evita que el sobre se cierre al tocar la foto
-          fotoAmpliada.src = foto.src;
-          fotoAmpliada.alt = foto.alt || "Foto ampliada";
-          visor.classList.add("activo");
-          visor.setAttribute("aria-hidden", "false");
-        });
-      });
+// Bloquear scroll al inicio para que el sobre sea la vista principal
+if (sobre) {
+  document.body.classList.add("bloqueado");
+}
 
-      // Cerrar con el botón tache (✕)
-      btnCerrar.addEventListener("click", cerrarVisor);
+// Creamos dinámicamente el escenario donde vuelan las fotos al frente
+const overlayVuelo = document.createElement("div");
+overlayVuelo.className = "vuelo-fotos-overlay";
+document.body.appendChild(overlayVuelo);
 
-      // Cerrar también si tocan el fondo oscuro fuera de la foto
-      visor.addEventListener("click", (e) => {
-        if (e.target === visor) cerrarVisor();
-      });
+const esperar = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const iniciarVueloSecuencial = async () => {
+  if (!fotos.length) {
+    document.body.classList.remove("bloqueado");
+    return;
+  }
+
+  // Espera un momento a que el sobre se abra y empiecen a asomar las fotos
+  await esperar(550);
+  overlayVuelo.classList.add("activo");
+
+  for (let i = 0; i < fotos.length; i++) {
+    const imgClon = document.createElement("img");
+    imgClon.src = fotos[i].src;
+    imgClon.alt = fotos[i].alt || `Recuerdo ${i + 1}`;
+    imgClon.className = "foto-voladora";
+    overlayVuelo.appendChild(imgClon);
+
+    // Forzar reflow para disparar la transición CSS desde adentro del sobre hacia el frente
+    void imgClon.offsetWidth;
+    imgClon.classList.add("al-frente");
+
+    // Tiempo que cada foto permanece al frente para admirarla (1.7 segundos)
+    await esperar(1700);
+
+    // Retira la foto suavemente hacia el sobre
+    imgClon.classList.remove("al-frente");
+    imgClon.classList.add("saliendo");
+
+    await esperar(450);
+    imgClon.remove();
+  }
+
+  // Termina la secuencia: oculta el fondo oscuro, deja el sobre abierto y permite bajar
+  overlayVuelo.classList.remove("activo");
+  document.body.classList.remove("bloqueado");
+  if (instruccionSobre) {
+    instruccionSobre.textContent = "Desliza hacia abajo para ver los detalles ↓";
+  }
+};
+
+if (sobre) {
+  sobre.addEventListener("click", () => {
+    const abierto = sobre.classList.toggle("abierto");
+    sobre.setAttribute("aria-expanded", String(abierto));
+    sobre.setAttribute("aria-label", abierto ? "Cerrar sobre" : "Abrir sobre");
+
+    if (abierto && !secuenciaEjecutada) {
+      secuenciaEjecutada = true;
+      reproducirMusica(); // Inicia la música automáticamente
+      iniciarVueloSecuencial(); // Lanza las 3 fotos al frente una por una
     }
+  });
+}
 
-    // ===================================
-    // MÚSICA - Vinilo
-    // ===================================
-    const audio = $("audioBoda");
-    const vinilo = $("vinilo");
-    const control = $("controlMusica");
-    const error = $("errorMusica");
+// ===================================
+// VISOR MANUAL DE FOTOS DEL SOBRE (Por si desean volver a ver alguna)
+// ===================================
+const visor = $("visor-foto");
+const fotoAmpliada = $("foto-ampliada");
+const btnCerrar = $("cerrar-visor");
 
-    if (audio && vinilo && control) {
-      const sync = () => {
-        const on = !audio.paused;
-        vinilo.classList.toggle("reproduciendo", on);
-        vinilo.setAttribute("aria-pressed", String(on));
-        control.textContent = on ? "❚❚ Pausar música" : "▶ Reproducir";
-      };
+const cerrarVisor = () => {
+  if (!visor) return;
+  visor.classList.remove("activo");
+  visor.setAttribute("aria-hidden", "true");
+};
 
-      async function toggleAudio() {
-        if (!audio.paused) {
-          audio.pause();
-          return;
-        }
-        try {
-          if (error) error.textContent = "";
-          audio.muted = false;
-          audio.volume = 1;
-          await audio.play();
-        } catch (e) {
-          if (error) error.textContent = "No se pudo reproducir. Revisa el archivo musica/cancion.mp3.";
-          console.error("Audio:", e);
-        }
-      }
+if (visor && fotoAmpliada && btnCerrar) {
+  fotos.forEach((foto) => {
+    foto.addEventListener("click", (e) => {
+      if (!sobre || !sobre.classList.contains("abierto")) return;
+      e.stopPropagation();
+      fotoAmpliada.src = foto.src;
+      fotoAmpliada.alt = foto.alt || "Foto ampliada";
+      visor.classList.add("activo");
+      visor.setAttribute("aria-hidden", "false");
+    });
+  });
 
-      vinilo.addEventListener("click", toggleAudio);
-      control.addEventListener("click", toggleAudio);
-      audio.addEventListener("play", sync);
-      audio.addEventListener("pause", sync);
-      audio.addEventListener("error", () => {
-        if (error) error.textContent = "Canción no disponible. Comprueba la ruta y el formato MP3.";
-        sync();
-      });
-    }
+  btnCerrar.addEventListener("click", cerrarVisor);
+  visor.addEventListener("click", (e) => {
+    if (e.target === visor) cerrarVisor();
+  });
+}
+
 
     // ===================================
     // SCROLL ANIMATIONS - Reveal

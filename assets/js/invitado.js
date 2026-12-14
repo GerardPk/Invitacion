@@ -400,7 +400,7 @@ function mostrarError(mensaje) {
 
 async function cargarInvitado() {
 	if (!token) {
-		mostrarError("Enlace de invitación inválido");
+		//mostrarError("Enlace de invitación inválido");
 
 		return;
 	}
@@ -448,7 +448,7 @@ async function cargarInvitado() {
 	} catch (error) {
 		console.error(error);
 
-		mostrarError("No pudimos cargar tu invitación. Intenta nuevamente.");
+		//mostrarError("No pudimos cargar tu invitación. Intenta nuevamente.");
 	}
 }
 
