@@ -60,17 +60,28 @@ if (audio && vinilo && control) {
 }
 
 // ===================================
-// SOBRE ANIMADO + VUELO SECUENCIAL DE FOTOS + DESBLOQUEO DE SCROLL
+// SOBRE ANIMADO + VUELO SECUENCIAL + SCROLL AL VINILO
 // ===================================
 const sobre = $("sobre");
 const fotos = document.querySelectorAll(".fotos-sobre img");
 const instruccionSobre = document.querySelector(".instruccion");
 let secuenciaEjecutada = false;
 
-// Bloquear scroll al inicio para que el sobre sea la vista principal
+// Bloquear scroll y gestos táctiles al inicio
+const bloquearScroll = (e) => e.preventDefault();
+
 if (sobre) {
+  window.scrollTo(0, 0); // Asegura que inicie arriba en el sobre
   document.body.classList.add("bloqueado");
+  window.addEventListener("wheel", bloquearScroll, { passive: false });
+  window.addEventListener("touchmove", bloquearScroll, { passive: false });
 }
+
+const desbloquearScroll = () => {
+  document.body.classList.remove("bloqueado");
+  window.removeEventListener("wheel", bloquearScroll);
+  window.removeEventListener("touchmove", bloquearScroll);
+};
 
 // Creamos dinámicamente el escenario donde vuelan las fotos al frente
 const overlayVuelo = document.createElement("div");
@@ -81,11 +92,11 @@ const esperar = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const iniciarVueloSecuencial = async () => {
   if (!fotos.length) {
-    document.body.classList.remove("bloqueado");
+    desbloquearScroll();
     return;
   }
 
-  // Espera un momento a que el sobre se abra y empiecen a asomar las fotos
+  // Espera a que el sobre se abra y asomen las fotos
   await esperar(550);
   overlayVuelo.classList.add("activo");
 
@@ -96,14 +107,11 @@ const iniciarVueloSecuencial = async () => {
     imgClon.className = "foto-voladora";
     overlayVuelo.appendChild(imgClon);
 
-    // Forzar reflow para disparar la transición CSS desde adentro del sobre hacia el frente
     void imgClon.offsetWidth;
     imgClon.classList.add("al-frente");
 
-    // Tiempo que cada foto permanece al frente para admirarla (1.7 segundos)
     await esperar(1700);
 
-    // Retira la foto suavemente hacia el sobre
     imgClon.classList.remove("al-frente");
     imgClon.classList.add("saliendo");
 
@@ -111,11 +119,19 @@ const iniciarVueloSecuencial = async () => {
     imgClon.remove();
   }
 
-  // Termina la secuencia: oculta el fondo oscuro, deja el sobre abierto y permite bajar
+  // Termina la secuencia: oculta el fondo oscuro y desbloquea la pantalla
   overlayVuelo.classList.remove("activo");
-  document.body.classList.remove("bloqueado");
+  desbloquearScroll();
+
   if (instruccionSobre) {
     instruccionSobre.textContent = "Desliza hacia abajo para ver los detalles ↓";
+  }
+
+    // Pequeña pausa y baja suave directo hacia el reproductor del vinilo
+  await esperar(450);
+  const bloqueVinilo = document.querySelector(".reproductor") || vinilo;
+  if (bloqueVinilo) {
+    bloqueVinilo.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 };
 
@@ -127,11 +143,12 @@ if (sobre) {
 
     if (abierto && !secuenciaEjecutada) {
       secuenciaEjecutada = true;
-      reproducirMusica(); // Inicia la música automáticamente
-      iniciarVueloSecuencial(); // Lanza las 3 fotos al frente una por una
+      reproducirMusica();
+      iniciarVueloSecuencial();
     }
   });
 }
+
 
 // ===================================
 // VISOR MANUAL DE FOTOS DEL SOBRE (Por si desean volver a ver alguna)
@@ -481,4 +498,7 @@ if (visor && fotoAmpliada && btnCerrar) {
     // Para que no marque la función como no usada si la usas desde otro archivo
     window.obtenerRestriccionesAlimentarias = obtenerRestriccionesAlimentarias;
   });
+  
+  
+  
 })();

@@ -1,11 +1,10 @@
 /* ===================================
    02 - BASE
    Reseteo, body y protección de invitación.
-   YA NO hay body::before con papel.jpg en
-   toda la pantalla. El papel ahora vive
-   solo dentro de .marco-encaje.
 =================================== */
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body.boda-page {
   margin: 0;
@@ -17,32 +16,73 @@ body.boda-page {
   overflow-x: hidden;
 }
 
-.boda-page *, .boda-page *::before, .boda-page *::after { box-sizing: border-box; }
-.boda-page button, .boda-page a { -webkit-tap-highlight-color: transparent; }
-.boda-page a { border-bottom: none; }
-.boda-page p { margin: 0 0 1.5rem; }
+.boda-page *,
+.boda-page *::before,
+.boda-page *::after {
+  box-sizing: border-box;
+}
 
-/* Protección de invitación privada */
-main[hidden], .pantalla-bloqueo[hidden] { display: none !important; }
+.boda-page button,
+.boda-page a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.boda-page a {
+  border-bottom: none;
+}
+
+.boda-page p {
+  margin: 0 0 1.5rem;
+}
+
+/* Protección de invitación privada (Token) */
+main[hidden],
+.pantalla-bloqueo[hidden] {
+  display: none !important;
+}
+
 .pantalla-bloqueo {
   min-height: 100vh;
-  display: flex; align-items: center; justify-content: center;
-  padding: 24px; text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
 }
 
-
-/* Bloquea el scroll hasta que se abra el sobre por primera vez */
+/* ===================================
+   BLOQUEO INICIAL EN PORTADA (SOLO SE VE EL SOBRE)
+=================================== */
+html:has(body.bloqueado),
 body.bloqueado {
-  overflow: hidden;
-  height: 100svh;
+  overflow: hidden !important;
+  height: 100svh !important;
+  touch-action: none;
 }
 
-/* Asegura que la portada con el sobre ocupe toda la vista inicial */
+/* Oculta el vinilo, el botón y las secciones de abajo hasta abrir el sobre */
+body.bloqueado .escena-sobre ~ *,
+body.bloqueado #portada ~ section {
+  display: none !important;
+}
+
+/* Centra el sobre en toda la pantalla inicial */
+body.bloqueado #portada {
+  min-height: 100svh !important;
+  height: 100svh !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden !important;
+}
+
 #portada {
   min-height: 100svh;
 }
 
-/* Contenedor de la secuencia automática de vuelo al frente */
+/* ===================================
+   SECUENCIA AUTOMÁTICA DE VUELO DE FOTOS
+=================================== */
 .vuelo-fotos-overlay {
   position: fixed;
   inset: 0;
@@ -62,7 +102,7 @@ body.bloqueado {
 .vuelo-fotos-overlay.activo {
   opacity: 1;
   visibility: visible;
-  pointer-events: auto; /* Permite tocar para saltar si el usuario quiere */
+  pointer-events: auto;
 }
 
 .foto-voladora {
@@ -75,24 +115,22 @@ body.bloqueado {
   border-radius: 4px;
   box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
   opacity: 0;
-  /* Inicia pequeña como viniendo desde el interior del sobre */
   transform: translateY(160px) scale(0.22) rotate(-12deg);
-  transition: 
+  transition:
     transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.45s ease;
 }
 
-/* Estado cuando vuela al frente de la pantalla */
 .foto-voladora.al-frente {
   opacity: 1;
   transform: translateY(0px) scale(1) rotate(0deg);
 }
 
-/* Estado cuando se retira suavemente para dar paso a la siguiente */
 .foto-voladora.saliendo {
   opacity: 0;
   transform: translateY(-90px) scale(0.75) rotate(8deg);
-  transition: 
+  transition:
     transform 0.55s cubic-bezier(0.4, 0, 0.2, 1),
     opacity 0.4s ease;
 }
+

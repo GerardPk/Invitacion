@@ -34,133 +34,125 @@
 <link rel="stylesheet" href="assets/css/07-modales-confirmacion.css">
 <link rel="stylesheet" href="assets/css/08-responsive.css">
 	</head>
-	<body class="boda-page">
-    <body class="boda-page">
-	<!-- Pantalla de bloqueo (se muestra solo si el token falla) -->
-	<div id="pantallaBloqueo" class="pantalla-bloqueo" hidden>
-		<div class="marco-encaje">
-			<span class="borde-horizontal"></span>
-			<img class="sello-marco" src="images/sello-rosa.png" alt="Sello de cera" />
-			<p class="etiqueta">ACCESO PRIVADO</p>
-			<h2 class="titulo-romantico">Sarai &amp; Gerardo</h2>
-			<p id="mensajeBloqueo" class="texto-central">
-				Verificando tu invitación...
-			</p>
-		</div>
-	</div>
+	<body class="boda-page bloqueado">
+  <!-- Pantalla de bloqueo (se muestra solo si el token falla) -->
+  <div id="pantallaBloqueo" class="pantalla-bloqueo" hidden>
+    <div class="marco-encaje">
+      <span class="borde-horizontal"></span>
+      <img class="sello-marco" src="images/sello-rosa.png" alt="Sello de cera" />
+      <p class="etiqueta">ACCESO PRIVADO</p>
+      <h2 class="titulo-romantico">Sarai &amp; Gerardo</h2>
+      <p id="mensajeBloqueo" class="texto-central">
+        Verificando tu invitación...
+      </p>
+    </div>
+  </div>
 
-	  <!-- Todo el contenido de la boda inicia OCULTO hasta validar el token -->
-	  <main id="contenidoInvitacion">
-			<section id="portada" class="portada">
-				<div class="contenido portada-contenido">
-					<p class="etiqueta">estas imvitado a</p>
-					<h1 class="titulo-romantico">Nuestra boda</h1>
-					<p class="texto-central">Queremos compartir este momento contigo.</p>
-					<div class="escena-sobre">
-						<button
-							id="sobre"
-							class="sobre"
-							type="button"
-							aria-label="Abrir sobre"
-							aria-expanded="false"
-						>
-							<div class="sobre-base"></div>
-							<div class="sobre-carta">
-								<div class="fotos-sobre">
-									<img
-										src="images/pareja1.jpg"
-										alt="Recuerdo de Sarai y Gerardo"
-									/><img
-										src="images/pareja2.jpg"
-										alt="Fotografía de la pareja"
-									/><img src="images/pareja3.jpg" alt="Otro momento especial" />
-								</div>
-								<p>Para ti, con cariño ♡</p>
-							</div>
-							<div class="sobre-bolsillo"></div>
-							<div class="sobre-solapa"></div>
-							<img
-								class="sello-imagen"
-								src="images/sello-amarillo.png"
-								alt="Sello dorado"
-							/>
-						</button>
-						<p class="instruccion">Toca el sobre para abrirlo</p>
-					</div>
+  <!-- Todo el contenido de la boda inicia OCULTO hasta validar el token -->
+  <main id="contenidoInvitacion">
+    <section id="portada" class="portada">
+      <div class="contenido portada-contenido">
+        <p class="etiqueta">Estás invitado a</p>
+        <h1 class="titulo-romantico">Nuestra boda</h1>
+        <p class="texto-central">Queremos compartir este momento contigo.</p>
 
-					<div class="reproductor">
-						<div class="vinilo-wrapper">
-							<img
-								src="images/portada.jpg"
-								class="portada-album"
-								alt="Portada de nuestra canción"
-							/>
-							<div class="portada-texto">
-								<span class="portada-nombres">Sarai &amp; Gerardo</span>
-								<small class="portada-fecha">04.04.27</small>
-							</div>
+        <div class="escena-sobre">
+          <button
+            id="sobre"
+            class="sobre"
+            type="button"
+            aria-label="Abrir sobre"
+            aria-expanded="false"
+          >
+            <div class="sobre-base"></div>
+            <div class="sobre-carta">
+              <div class="fotos-sobre">
+                <img
+                  src="images/pareja1.jpg"
+                  alt="Recuerdo de Sarai y Gerardo"
+                /><img
+                  src="images/pareja2.jpg"
+                  alt="Fotografía de la pareja"
+                /><img
+                  src="images/pareja3.jpg"
+                  alt="Otro momento especial"
+                />
+              </div>
+              <p>Para ti, con cariño ♡</p>
+            </div>
+            <div class="sobre-bolsillo"></div>
+            <div class="sobre-solapa"></div>
+            <img
+              class="sello-imagen"
+              src="images/sello-perlas.png"
+              alt="Sello de perlas"
+            />
+          </button>
+          <p class="instruccion">Toca el sobre para abrirlo</p>
+        </div>
 
-							<button
-								id="vinilo"
-								class="vinilo"
-								type="button"
-								aria-label="Reproducir música"
-								aria-pressed="false"
-							>
-								<span class="vinilo-centro">♡</span>
-							</button>
-						</div>
-						<p>Nuestra canción</p>
-						<button id="controlMusica" class="boton-musica" type="button">
-							▶ Reproducir
-						</button>
-						<p id="errorMusica" class="mensaje-audio" role="status"></p>
-						<audio
-							id="audioBoda"
-							preload="metadata"
-							loop
-							src="musica/cancion.mp3"
-						></audio>
-					</div>
-					<a class="boton-elegante" href="#cuenta-regresiva"
-						>Descubre nuestra invitación ↓</a
-					>
-				</div>
-			</section>
-			
-			<!-- Visor de fotos ampliadas -->
-<div id="visor-foto" class="visor-foto" aria-hidden="true">
-  <button id="cerrar-visor" class="cerrar-visor" type="button" aria-label="Cerrar foto">✕</button>
-  <img id="foto-ampliada" src="" alt="Recuerdo ampliado" />
-</div>
+        <div class="reproductor">
+          <div class="vinilo-wrapper">
+            <img
+              src="images/portada.jpg"
+              class="portada-album"
+              alt="Portada de nuestra canción"
+            />
+            <div class="portada-texto">
+              <span class="portada-nombres">Sarai &amp; Gerardo</span>
+              <small class="portada-fecha">04.04.27</small>
+            </div>
 
+            <button
+              id="vinilo"
+              class="vinilo"
+              type="button"
+              aria-label="Reproducir música"
+              aria-pressed="false"
+            >
+              <span class="vinilo-centro">♡</span>
+            </button>
+          </div>
+          <p>Nuestra canción</p>
+          <button id="controlMusica" class="boton-musica" type="button">
+            ▶ Reproducir
+          </button>
+          <p id="errorMusica" class="mensaje-audio" role="status"></p>
+          <audio
+            id="audioBoda"
+            preload="metadata"
+            loop
+            src="musica/cancion.mp3"
+          ></audio>
+        </div>
 
-			<!-- SECCIÓN 1: CUENTA REGRESIVA -->
-			<section id="cuenta-regresiva" class="seccion fondo-claro">
-				<div class="contenido reveal">
-					<div class="marco-encaje">
-						<span class="borde-horizontal"></span>
-						<img class="sello-marco" src="images/sello-rosa.png" alt="Sello de cera" />
-						<p class="etiqueta">CONTAMOS LOS DÍAS</p>
-						<div class="fecha-grande">
-							<span>DOMINGO</span><strong>04</strong><span>ABRIL 2027</span>
-						</div>
-						<p class="hora-evento">3:00 P.M.</p>
-						<div id="countdown" class="countdown-grid">
-							<div class="tiempo"><strong id="dias">00</strong><span>Días</span></div>
-							<div class="tiempo">
-								<strong id="horas">00</strong><span>Horas</span>
-							</div>
-							<div class="tiempo">
-								<strong id="minutos">00</strong><span>Minutos</span>
-							</div>
-							<div class="tiempo">
-								<strong id="segundos">00</strong><span>Segundos</span>
-							</div>
-						</div>
-					</div>
-				</div>
-			</section>
+        <a class="boton-elegante" href="#cuenta-regresiva"
+          >Descubre nuestra invitación ↓</a
+        >
+      </div>
+    </section>
+
+    <!-- SECCIÓN 1: CUENTA REGRESIVA -->
+    <section id="cuenta-regresiva" class="seccion fondo-claro">
+      <div class="contenido reveal">
+        <div class="marco-encaje">
+          <span class="borde-horizontal"></span>
+          <img class="sello-marco" src="images/sello-rosa.png" alt="Sello de cera" />
+          <p class="etiqueta">CONTAMOS LOS DÍAS</p>
+          <div class="fecha-grande">
+            <span>DOMINGO</span><strong>04</strong><span>ABRIL 2027</span>
+          </div>
+          <p class="hora-evento">3:00 P.M.</p>
+          <div id="countdown" class="countdown-grid">
+            <div class="tiempo"><strong id="dias">00</strong><span>Días</span></div>
+            <div class="tiempo"><strong id="horas">00</strong><span>Horas</span></div>
+            <div class="tiempo"><strong id="minutos">00</strong><span>Minutos</span></div>
+            <div class="tiempo"><strong id="segundos">00</strong><span>Segundos</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
 
 			<!-- SECCIÓN 2: BIENVENIDA-->
 			<section id="bienvenida" class="seccion">
@@ -510,6 +502,21 @@
 				</div>
 			</section>
 		</main>
+
+<!-- Visor de fotos ampliadas (fuera de main para que siempre quede encima de todo) -->
+  <div id="visor-foto" class="visor-foto" aria-hidden="true">
+    <button
+      id="cerrar-visor"
+      class="cerrar-visor"
+      type="button"
+      aria-label="Cerrar foto"
+    >
+      ✕
+    </button>
+    <img id="foto-ampliada" src="" alt="Recuerdo ampliado" />
+  </div>
+
+
 
 		<footer>
 			<p class="etiqueta">Creado con amor por Sarai &amp; Gerardo</p>
