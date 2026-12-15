@@ -37,7 +37,7 @@
 				<p id="mensajeBloqueo">Verificando tu invitación...</p>
 			</div>
 		</div>
-		<main id="contenidoInvitacion">
+		<main id="contenidoInvitacion" hidden>
 			<!-- 01: PORTADA / SOBRE / VINILO -->
 			<section id="portada" class="portada">
 				<div class="contenido portada-contenido">
@@ -67,7 +67,7 @@
 							</div>
 							<div class="sobre-bolsillo"></div>
 							<div class="sobre-solapa"></div>
-							<!--<img class="sello-imagen" src="images/sello-perlas.png" alt="" />-->
+							<img class="sello-imagen" src="images/sello-perlas.png" alt="" />
 						</button>
 					</div>
 					<p class="instruccion">Toca el sobre para abrirlo</p>
@@ -103,7 +103,9 @@
 							loop
 						></audio>
 					</div>
-					<a class="boton-elegante" href="#despedida">Descubre nuestra invitación ↓</a>
+					<a class="boton-elegante" href="#despedida" id="descubrirInvitacion"
+						>Descubre nuestra invitación ↓</a
+					>
 				</div>
 			</section>
 			<!-- 02: MENSAJE ESPIRITUAL -->
@@ -160,6 +162,10 @@
 					</div>
 				</div>
 			</section>
+			<!-- Separador botánico, con una sola imagen decorativa -->
+			<div class="separador-botanico" aria-hidden="true">
+				<img src="images/hojas-salvia.png" alt="" />
+			</div>
 			<!-- 04: LUGAR -->
 			<section id="lugar" class="seccion">
 				<div class="contenido reveal">
@@ -280,6 +286,43 @@
 					</div>
 				</div>
 			</section>
+			<!-- Galería adicional: fotografía editorial entre secciones -->
+			<section id="galeria-extra" class="seccion">
+				<div class="contenido reveal">
+					<div class="marco-encaje marco-ancho">
+						<span class="borde-horizontal"></span>
+						<img class="sello-marco" src="images/sello-rosa.png" alt="" />
+						<p class="etiqueta">INSTANTES QUE ATESORAMOS</p>
+						<h2 class="titulo-romantico">Nuestra historia</h2>
+						<div class="galeria-extra">
+							<figure>
+								<img
+									src="images/extra1.jpg"
+									alt="Recuerdo especial uno"
+									loading="lazy"
+								/>
+								<figcaption>Los pequeños momentos</figcaption>
+							</figure>
+							<figure>
+								<img
+									src="images/extra2.jpg"
+									alt="Recuerdo especial dos"
+									loading="lazy"
+								/>
+								<figcaption>Nuestro camino</figcaption>
+							</figure>
+							<figure>
+								<img
+									src="images/extra3.jpg"
+									alt="Recuerdo especial tres"
+									loading="lazy"
+								/>
+								<figcaption>Lo que está por venir</figcaption>
+							</figure>
+						</div>
+					</div>
+				</div>
+			</section>
 			<!-- 07: REGALOS -->
 			<section id="regalos" class="seccion">
 				<div class="contenido reveal">
@@ -335,6 +378,9 @@
 					</div>
 				</div>
 			</section>
+			<div class="separador-perlas" aria-hidden="true">
+				<img src="images/perlas.png" alt="" />
+			</div>
 			<!-- 08: CONFIRMACIÓN -->
 			<section id="confirmacion" class="seccion">
 				<div class="contenido reveal">
@@ -375,25 +421,6 @@
 								No podré asistir
 							</button>
 							<p id="estadoConfirmacion" role="status" aria-live="polite"></p>
-							<div id="bloqueCalendario" hidden>
-								<p class="etiqueta">GUARDA LA FECHA</p>
-								<div class="botones-calendario">
-									<a
-										id="btnGoogleCalendar"
-										class="boton-calendario"
-										href="#"
-										target="_blank"
-										rel="noopener noreferrer"
-										>Google / Android</a
-									><button
-										id="btnAppleCalendar"
-										class="boton-calendario"
-										type="button"
-									>
-										Apple / iOS
-									</button>
-								</div>
-							</div>
 							<div class="fecha-limite">
 								<p>Fecha límite para confirmar:</p>
 								<strong>28 de febrero de 2027</strong>
@@ -487,18 +514,119 @@
 				<p class="texto-central">
 					Consulta disponibilidad y distancia directamente con cada hotel.
 				</p>
+				<p class="texto-central">
+					Hay tarifa preferencial disponible. Pregunta directamente a los novios por ella
+					antes de reservar.
+				</p>
+				<h3 class="subtitulo-seccion">Hospedaje en Quinta Real</h3>
 				<div class="lista-hoteles">
 					<article class="tarjeta-hotel">
-						<h3>Hotel Racquet Cuernavaca</h3>
-						<p>Consulta ubicación y tarifas vigentes.</p>
+						<h3>Suite dos</h3>
+						<p>Dos camas matrimoniales · Hasta 5 personas</p>
+						<strong>$1,700 MXN</strong>
 					</article>
 					<article class="tarjeta-hotel">
-						<h3>Holiday Inn Express &amp; Suites Cuernavaca</h3>
-						<p>Consulta ubicación y tarifas vigentes.</p>
+						<h3>Suite tres</h3>
+						<p>Dos camas matrimoniales · Hasta 5 personas</p>
+						<strong>$1,700 MXN</strong>
 					</article>
 					<article class="tarjeta-hotel">
-						<h3>Casa Francisco Hotel Boutique</h3>
-						<p>Consulta ubicación y tarifas vigentes.</p>
+						<h3>Suite cuatro</h3>
+						<p>Tres camas individuales · Hasta 3 personas</p>
+						<strong>$1,600 MXN</strong>
+					</article>
+				</div>
+				<h3 class="subtitulo-seccion">Hoteles cercanos</h3>
+				<div class="lista-hoteles">
+					<article class="tarjeta-hotel">
+						<h3>Hotel Gamma Cuernavaca</h3>
+						<a
+							class="boton-elegante"
+							href="https://www.gammahoteles.com/hoteles/gamma-cuernavaca-puerta-paraiso/habitaciones"
+							target="_blank"
+							rel="noopener noreferrer"
+							>Ver hotel</a
+						>
+					</article>
+					<article class="tarjeta-hotel">
+						<h3>Hotel Grand Vista Cuernavaca</h3>
+						<a
+							class="boton-elegante"
+							href="https://www.hotelesgrandvista.com/rooms"
+							target="_blank"
+							rel="noopener noreferrer"
+							>Ver hotel</a
+						>
+					</article>
+					<article class="tarjeta-hotel">
+						<h3>Rinconada de Cortés</h3>
+						<a
+							class="boton-elegante"
+							href="https://rinconada-de-cortes.hoteles-cuernavaca.com/es/"
+							target="_blank"
+							rel="noopener noreferrer"
+							>Ver hotel</a
+						>
+					</article>
+					<article class="tarjeta-hotel">
+						<h3>Capital O VF Hotel</h3>
+						<a
+							class="boton-elegante"
+							href="https://www.hotelesvf.com/habitaciones/"
+							target="_blank"
+							rel="noopener noreferrer"
+							>Ver hotel</a
+						>
+					</article>
+					<article class="tarjeta-hotel">
+						<h3>Hotel Villa del Conquistador Cuernavaca</h3>
+						<a
+							class="boton-elegante"
+							href="https://hotelvilladelconquistador.com/"
+							target="_blank"
+							rel="noopener noreferrer"
+							>Ver hotel</a
+						>
+					</article>
+					<article class="tarjeta-hotel">
+						<h3>Hotel Posada Tlaltenango</h3>
+						<a
+							class="boton-elegante"
+							href="https://www.posadatlaltenango.com.mx/instalaciones.php"
+							target="_blank"
+							rel="noopener noreferrer"
+							>Ver hotel</a
+						>
+					</article>
+					<article class="tarjeta-hotel">
+						<h3>Hotel Villa Béjar</h3>
+						<a
+							class="boton-elegante"
+							href="https://www.villabejar.mx/cuernavaca"
+							target="_blank"
+							rel="noopener noreferrer"
+							>Ver hotel</a
+						>
+					</article>
+					<article class="tarjeta-hotel">
+						<h3>Hotel Boutique Quinta Elvira</h3>
+						<a
+							class="boton-elegante"
+							href="https://www.hotelquintaelvira.com/"
+							target="_blank"
+							rel="noopener noreferrer"
+							>Ver hotel</a
+						>
+					</article>
+					<article class="tarjeta-hotel">
+						<h3>Hotel Finca Los Cocos</h3>
+						<a
+							class="boton-elegante"
+							href="https://finca-los-cocos.hoteles-cuernavaca.com/es/"
+							target="_blank"
+							rel="noopener noreferrer"
+							>Ver hotel</a
+						>
 					</article>
 				</div>
 			</div>
@@ -518,6 +646,23 @@
 					¡Nos vemos en nuestra boda!
 				</h2>
 				<p id="textoConfirmacion" role="status"></p>
+				<div id="calendarioPopup" hidden>
+					<div id="bloqueCalendario" hidden>
+						<p class="etiqueta">GUARDA LA FECHA</p>
+						<div class="botones-calendario">
+							<a
+								id="btnGoogleCalendar"
+								class="boton-calendario"
+								href="#"
+								target="_blank"
+								rel="noopener noreferrer"
+								>Google / Android</a
+							><button id="btnAppleCalendar" class="boton-calendario" type="button">
+								Apple / iOS
+							</button>
+						</div>
+					</div>
+				</div>
 				<p class="etiqueta">04 · 04 · 2027</p>
 				<button id="aceptarConfirmacion" class="boton-elegante" type="button">
 					Continuar
