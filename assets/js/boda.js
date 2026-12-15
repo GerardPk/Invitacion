@@ -208,7 +208,7 @@ if (visor && fotoAmpliada && btnCerrar) {
     // ===================================
     // COUNTDOWN - Boda 4 abril 2027, 3pm
     // ===================================
-    const boda = new Date("2027-04-04T15:00:00-06:00").getTime();
+    const boda = new Date("2027-04-04T15:30:00-06:00").getTime();
     function cuenta() {
       const diff = Math.max(0, boda - Date.now());
       const values = [

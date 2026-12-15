@@ -285,6 +285,36 @@ overflow: hidden;
   font-size: 30px;
   font-weight: 400;
 }
+.detalle-vestimenta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin: 25px 0;
+  padding: 20px 10px;
+  border-top: 1px solid rgba(158, 129, 93, 0.28);
+  border-bottom: 1px solid rgba(158, 129, 93, 0.28);
+}
+.grupo-vestimenta h4 {
+  font-family: "Playfair Display", serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--champagne);
+  margin: 0 0 6px;
+}
+.grupo-vestimenta p {
+  font-size: 13.5px;
+  line-height: 1.65;
+  margin: 0 !important;
+}
+.nota-reservados {
+  font-size: 13.5px;
+  font-style: italic;
+  color: var(--vintage-brown);
+  margin: 18px auto 10px !important;
+  max-width: 460px;
+}
 .colores-reservados {
   display: flex;
   justify-content: center;
@@ -303,6 +333,7 @@ overflow: hidden;
 }
 .color.blanco { background: #fff; }
 .color.azul { background: #245a73; border: 2px solid #1b4559; }
+
 
 /* ===================================
    CONFIRMACIÓN - TARJETA BASE
