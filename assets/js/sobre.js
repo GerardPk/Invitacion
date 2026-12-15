@@ -44,3 +44,38 @@ export function iniciarSobre(musica) {
 		setTimeout(secuencia, 600);
 	});
 }
+
+const sobreBtn = document.getElementById("sobre");
+const fotosSobre = document.querySelectorAll(".fotos-sobre img");
+const modalFoto = document.getElementById("modalFoto");
+const fotoAmpliada = document.getElementById("fotoAmpliada");
+const cerrarFoto = document.getElementById("cerrarFoto");
+
+// Al tocar una foto dentro del sobre abierto
+fotosSobre.forEach((foto) => {
+	foto.addEventListener("click", (e) => {
+		// Solo abrir si el sobre ya está abierto
+		if (!sobreBtn.classList.contains("abierto")) return;
+
+		// Evita que el clic cierre o dispare el evento del botón #sobre
+		e.stopPropagation();
+
+		fotoAmpliada.src = foto.src;
+		fotoAmpliada.alt = foto.alt;
+		modalFoto.showModal();
+	});
+});
+
+// Cerrar con el botón ×
+cerrarFoto.addEventListener("click", () => {
+	modalFoto.close();
+});
+
+// Cerrar si el usuario toca fuera de la imagen (en el fondo oscuro del dialog)
+modalFoto.addEventListener("click", (e) => {
+	if (e.target === modalFoto) {
+		modalFoto.close();
+	}
+});
+
+

@@ -2,10 +2,13 @@
 .escena-sobre {
 	width: min(400px, 88vw);
 	height: 290px;
-	margin: 30px auto 10px;
+	margin: 150px auto 10px; /* Espacio arriba fijo desde antes de abrirse */
 	position: relative;
 	perspective: 1000px;
+	display: flex;
+	align-items: flex-end; /* Mantiene el sobre abajo desde el inicio */
 }
+
 .sobre {
 	position: relative;
 	display: block;
@@ -164,3 +167,11 @@
 	opacity: 0;
 	transform: translateY(-90px) scale(0.8) rotate(8deg);
 }
+
+/* Permite hacer clic en las fotos únicamente cuando el sobre está abierto */
+.sobre.abierto .fotos-sobre img {
+	opacity: 1;
+	pointer-events: auto;
+	cursor: pointer;
+}
+
