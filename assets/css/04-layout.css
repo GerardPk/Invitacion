@@ -1,13 +1,15 @@
 /* ===================================
    MARCOS, ENCAJE Y BOTONES (LIMPIO)
+   ESTE ES EL ÚNICO lugar donde vive .marco-encaje
 =================================== */
 .marco-encaje {
-	--grosor: 45px;
-	--mitad: 22.5px;
+	--grosor: 32px; /* Antes 45px, por eso se veía tosco */
+	--mitad: 16px; /* Siempre la mitad del grosor */
 	position: relative;
-	width: min(100%, 720px);
-	margin: 45px auto;
-	padding: clamp(40px, 5vw, 72px);
+	/* 32px de aire de cada lado + más angosto para que no se pegue */
+	width: min(calc(100% - 64px), 620px);
+	margin: 60px auto;
+	padding: clamp(48px, 6vw, 68px) clamp(24px, 6vw, 52px);
 	background: var(--ivory) url("../../images/papel.jpg") center/400px repeat;
 	box-shadow: 0 20px 55px #493b3214;
 	overflow: visible;
@@ -15,7 +17,7 @@
 }
 
 .marco-ancho {
-	width: min(100%, 1050px);
+	width: min(calc(100% - 64px), 980px);
 }
 
 /* Tiras verticales (Izquierda y Derecha) */

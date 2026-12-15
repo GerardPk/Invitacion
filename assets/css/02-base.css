@@ -58,27 +58,13 @@ body.boda-page {
 	overflow-x: clip; /* Evita scroll horizontal accidental sin cortar el sello arriba */
 }
 
-.seccion:nth-of-type(even) {
+/* Alternancia apagada, todo claro como pediste */
+/*.seccion:nth-of-type(even) {
 	background: var(--paper);
-}
+}*/
 
-.marco-encaje {
-	--grosor: 45px;
-	--mitad: 22.5px;
-	position: relative;
-	/* Resta el espacio del encaje para que siempre quede aire limpio hasta la orilla */
-	width: min(calc(100% - 48px), 720px);
-	margin: 45px auto;
-	padding: clamp(44px, 5vw, 72px) clamp(28px, 5vw, 68px);
-	background: var(--ivory) url("../../images/papel.jpg") center/400px repeat;
-	box-shadow: 0 20px 55px #493b3214;
-	overflow: visible;
-	isolation: isolate;
-}
+/* AQUÍ YA NO VA NADA DE MARCO-ENCAJE, ESO VIVE SOLO EN EL ARCHIVO DE MARCOS */
 
-.marco-ancho {
-	width: min(calc(100% - 48px), 1050px);
-}
 .portada {
 	min-height: 100svh;
 	padding: 50px 20px 90px;
