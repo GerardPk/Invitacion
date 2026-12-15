@@ -1,293 +1,124 @@
-/* ===================================
-   02 - BASE
-   Reseteo, body y protección de invitación.
-=================================== */
+/* Base: sin reglas del antiguo Dimension que sobrescriban tipografías */
 html {
-  scroll-behavior: smooth;
+	scroll-behavior: smooth;
 }
-
 body.boda-page {
-  margin: 0;
-  background: var(--paper); /* Fondo general entre secciones */
-  color: var(--text);
-  font-family: "Montserrat", sans-serif;
-  font-weight: 400;
-  line-height: 1.8;
-  overflow-x: hidden;
+	margin: 0;
+	min-width: 320px;
+	background: var(--paper);
+	color: var(--text);
+	font:
+		400 16px/1.75 Montserrat,
+		sans-serif;
+	overflow-x: hidden;
 }
-
 .boda-page *,
 .boda-page *::before,
 .boda-page *::after {
-  box-sizing: border-box;
+	box-sizing: border-box;
 }
-
+.boda-page p {
+	margin: 0 0 1.4rem;
+}
+.boda-page a {
+	text-decoration: none;
+}
 .boda-page button,
 .boda-page a {
-  -webkit-tap-highlight-color: transparent;
+	-webkit-tap-highlight-color: transparent;
 }
-
-.boda-page a {
-  border-bottom: none;
+.boda-page [hidden] {
+	display: none !important;
 }
-
-.boda-page p {
-  margin: 0 0 1.5rem;
-}
-
-/* Protección de invitación privada (Token) */
-main[hidden],
-.pantalla-bloqueo[hidden] {
-  display: none !important;
-}
-
 .pantalla-bloqueo {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  text-align: center;
+	min-height: 100svh;
+	display: grid;
+	place-items: center;
+	padding: 30px;
+	text-align: center;
 }
-
-/* ===================================
-   BLOQUEO INICIAL EN PORTADA (SOLO SE VE EL SOBRE)
-=================================== */
-html:has(body.bloqueado),
-body.bloqueado {
-  overflow: hidden !important;
-  height: 100svh !important;
-  touch-action: none;
+.bloqueado {
+	overflow: hidden;
 }
-
-/* Oculta el vinilo, el botón y las secciones de abajo hasta abrir el sobre */
-body.bloqueado .escena-sobre ~ *,
-body.bloqueado #portada ~ section {
-  display: none !important;
+.bloqueado #portada .reproductor,
+.bloqueado #portada .boton-elegante {
+	visibility: hidden;
 }
-
-/* Centra el sobre en toda la pantalla inicial */
-body.bloqueado #portada {
-  min-height: 100svh !important;
-  height: 100svh !important;
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden !important;
+.contenido {
+	width: min(100%, 1100px);
+	margin: auto;
 }
-
-#portada {
-  min-height: 100svh;
+.seccion {
+	min-height: 75vh;
+	padding: 95px 24px;
+	display: grid;
+	place-items: center;
+	text-align: center;
+	background: var(--surface);
 }
-
-/* ===================================
-   SECUENCIA AUTOMÁTICA DE VUELO DE FOTOS
-=================================== */
-.vuelo-fotos-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(24, 32, 27, 0.68);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 9998;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.45s ease, visibility 0.45s ease;
+.seccion:nth-of-type(even) {
+	background: var(--paper);
 }
-
-.vuelo-fotos-overlay.activo {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
+.portada {
+	min-height: 100svh;
+	padding: 50px 20px 90px;
+	text-align: center;
+	display: grid;
+	place-items: center;
+	background: radial-gradient(circle at 20% 20%, #fffaf3, transparent 50%), var(--paper);
 }
-
-.foto-voladora {
-  position: absolute;
-  width: min(82vw, 360px);
-  max-height: 72vh;
-  object-fit: cover;
-  border: 8px solid #fffdf9;
-  border-bottom-width: 28px;
-  border-radius: 4px;
-  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
-  opacity: 0;
-  transform: translateY(160px) scale(0.22) rotate(-12deg);
-  transition:
-    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.45s ease;
+.portada-contenido {
+	max-width: 900px;
 }
-
-.foto-voladora.al-frente {
-  opacity: 1;
-  transform: translateY(0px) scale(1) rotate(0deg);
+.reveal {
+	opacity: 0;
+	transform: translateY(36px);
+	transition:
+		opacity 0.9s ease,
+		transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
-.foto-voladora.saliendo {
-  opacity: 0;
-  transform: translateY(-90px) scale(0.75) rotate(8deg);
-  transition:
-    transform 0.55s cubic-bezier(0.4, 0, 0.2, 1),
-    opacity 0.4s ease;
+.reveal.visible {
+	opacity: 1;
+	transform: none;
 }
-
-
-
-
-
-
-
-
-/* ===================================
-   SECCIÓN DE CIERRE ANIMADA
-=================================== */
-.marco-cierre {
-  max-width: 560px;
+.reveal.visible .marco-encaje {
+	animation: marcoEntrada 0.85s ease both;
 }
-
-.cierre-contenido {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 15px 10px 10px;
+@keyframes marcoEntrada {
+	from {
+		filter: brightness(0.94);
+	}
+	to {
+		filter: brightness(1);
+	}
 }
-
-/* Marco estilo retrato fino para la fotografía */
-.cierre-foto-marco {
-  position: relative;
-  width: min(260px, 78vw);
-  margin: 10px auto 28px;
-  padding: 10px 10px 26px;
-  background: #fffdf9;
-  border: 1px solid rgba(158, 129, 93, 0.35);
-  border-radius: 4px;
-  box-shadow: 0 16px 35px rgba(80, 63, 53, 0.14);
-  opacity: 0;
-  transform: translateY(22px) scale(0.95);
-  transition:
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
-    opacity 0.8s ease 0.1s;
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
 }
-
-.cierre-foto-marco img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: 2px;
-  cursor: zoom-in;
+button {
+	cursor: pointer;
 }
-
-/* Corazón flotante en el borde inferior de la foto */
-.cierre-corazon {
-  position: absolute;
-  bottom: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 34px;
-  height: 34px;
-  background: #fffdf9;
-  border: 1px solid rgba(158, 129, 93, 0.35);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 15px;
-  box-shadow: 0 4px 12px rgba(80, 63, 53, 0.12);
-  animation: latidoSuave 2.6s ease-in-out infinite;
+button:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
 }
-
-/* Frase principal */
-.cierre-mensaje {
-  max-width: 430px;
-  font-size: 15px;
-  line-height: 1.9;
-  color: var(--text);
-  margin: 0 auto 22px !important;
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s,
-    opacity 0.7s ease 0.3s;
+:focus-visible {
+	outline: 3px solid var(--wine);
+	outline-offset: 4px;
 }
-
-/* Línea divisoria con destello */
-.cierre-separador {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: 180px;
-  margin: 4px auto 20px;
-  opacity: 0;
-  transform: scaleX(0.6);
-  transition:
-    transform 0.8s ease 0.45s,
-    opacity 0.7s ease 0.45s;
+footer {
+	text-align: center;
+	padding: 28px 15px;
+	background: var(--paper);
+	font-size: 12px;
 }
-
-.cierre-separador span {
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--champagne), transparent);
+footer p {
+	margin: 0 !important;
 }
-
-.cierre-separador i {
-  font-style: normal;
-  font-size: 12px;
-  color: var(--champagne);
+footer small {
+	color: var(--vintage-brown);
 }
-
-/* "Con todo nuestro amor," */
-.cierre-despedida {
-  font-size: 13px;
-  font-style: italic;
-  letter-spacing: 0.5px;
-  color: var(--vintage-brown);
-  margin: 0 0 6px !important;
-  opacity: 0;
-  transform: translateY(12px);
-  transition:
-    transform 0.7s ease 0.55s,
-    opacity 0.7s ease 0.55s;
-}
-
-/* Nombres en caligrafía romántica */
-.cierre-nombres {
-  margin: 0 !important;
-  font-size: clamp(34px, 7vw, 48px);
-  color: var(--text);
-  opacity: 0;
-  transform: translateY(14px) scale(0.96);
-  transition:
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.68s,
-    opacity 0.8s ease 0.68s;
-}
-
-/* Activa la animación escalonada cuando aparece en pantalla */
-.reveal.visible .cierre-foto-marco,
-.reveal.active .cierre-foto-marco,
-.reveal.visible .cierre-mensaje,
-.reveal.active .cierre-mensaje,
-.reveal.visible .cierre-separador,
-.reveal.active .cierre-separador,
-.reveal.visible .cierre-despedida,
-.reveal.active .cierre-despedida,
-.reveal.visible .cierre-nombres,
-.reveal.active .cierre-nombres {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-@keyframes latidoSuave {
-  0%, 100% {
-    transform: translateX(-50%) scale(1);
-  }
-  50% {
-    transform: translateX(-50%) scale(1.14);
-  }
-}
-

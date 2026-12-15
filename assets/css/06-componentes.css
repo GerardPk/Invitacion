@@ -1,707 +1,330 @@
-/* ===================================
-   06 - COMPONENTES
-   Vinilo, tarjetas, fecha, countdown,
-   lugar, dress code, regalos, collage,
-   footer y animaciones de scroll.
-   Todo con variables de 01-variables.css
-   para no repetir colores.
-=================================== */
-
-/* ===================================
-   VINILO / REPRODUCTOR
-   Portada + vinilo que sale por la derecha
-=================================== */
+/* Reproductor original y botón flotante */
 .reproductor {
-  margin: 65px auto 40px;
-  text-align: center;
+	margin: 45px auto 30px;
 }
-
-/* Contenedor que agrupa la portada y el vinilo */
 .vinilo-wrapper {
-  position: relative;
-  width: 250px; /* Ancho de la portada */
-  height: 250px; /* Alto de la portada */
-  margin: 0 auto 15px;
-  /* Desplaza ligeramente a la izquierda para centrar visualmente portada + medio vinilo */
-  transform: translateX(-65px);
+	position: relative;
+	width: clamp(175px, 22vw, 250px);
+	aspect-ratio: 1;
+	margin: 0 auto 18px;
+	transform: translateX(-24%);
 }
-
-/* Foto de portada */
 .portada-album {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 6px;
-  z-index: 2; /* Queda por encima del vinilo */
-  box-shadow: 0 10px 20px #0004;
+	position: relative;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	border-radius: 5px;
+	box-shadow: 0 10px 22px #0004;
+	z-index: 2;
 }
-
-/* Vinilo que sobresale por la derecha */
-.vinilo {
-  position: absolute;
-  top: 2.5px; /* Centrado vertical respecto a la portada */
-  right: -125px; /* Exactamente la mitad del vinilo */
-  width: 245px;
-  height: 245px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  margin: 0;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  z-index: 1; /* Queda detrás de la portada */
-  background-image: url("../../images/vinilo.png");
-  background-size: 300px 300px;
-  background-position: center;
-  background-repeat: no-repeat;
-  box-shadow: 0 12px 25px #0003;
-}
-.vinilo:hover { background-color: #111; }
-.vinilo.reproduciendo { animation: girar 3s linear infinite; }
-
-.vinilo-centro {
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  background: var(--wax-rose);
-  display: grid;
-  place-items: center;
-  color: var(--text);
-  font-size: 25px;
-}
-
-.texto-musica {
-  font-family: "Playfair Display", serif;
-  font-size: 15px;
-}
-
-.boton-musica {
-  background: transparent;
-  color: var(--text);
-  border: 1px solid var(--champagne);
-  border-radius: 30px;
-  padding: 8px 25px;
-  font-size: 12px;
-  height: auto;
-  line-height: 1.8;
-  letter-spacing: 1px;
-  box-shadow: none;
-}
-
-@keyframes girar {
-  to { transform: rotate(360deg); }
-}
-
-/* Capa de texto sobre la portada del vinilo */
 .portada-texto {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  padding-top: 10px; /* Lo coloca casi arriba */
-  border-radius: 6px 6px 0 0;
-  z-index: 3; /* Por encima de la imagen y del vinilo */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  pointer-events: none; /* Permite hacer clic a través del texto */
-  /* Sombra degradada sutil arriba para que el texto siempre se lea bien */
-  background: linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 100%);
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	display: grid;
+	gap: 3px;
+	padding: 12px;
+	background: linear-gradient(#0009, transparent);
+	color: white;
+	z-index: 3;
+	font:
+		italic 16px "Playfair Display",
+		serif;
 }
-.portada-nombres {
-  font-family: "Playfair Display", serif;
-  font-style: italic;
-  font-size: 13px;
-  font-weight: 600;
-  color: #ffffff;
-  letter-spacing: 0.5px;
-  line-height: 1.2;
-  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+.portada-texto small {
+	font:
+		10px Montserrat,
+		sans-serif;
+	letter-spacing: 2px;
 }
-.portada-fecha {
-  font-family: "Playfair Display", serif;
-  font-size: 9px;
-  color: #f3e5d8; /* Tono crema/dorado suave */
-  letter-spacing: 2px;
-  margin-top: 2px;
-  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+.vinilo {
+	position: absolute;
+	top: 1%;
+	right: -48%;
+	width: 98%;
+	height: 98%;
+	border: 0;
+	border-radius: 50%;
+	z-index: 1;
+	background: #171717 url("../../images/vinilo.png") center/cover no-repeat;
+	box-shadow: 0 12px 20px #0003;
+	display: grid;
+	place-items: center;
 }
-
-/* ===================================
-   DECORATIVO
-   Adornos de vestido y corazón
-=================================== */
-.adorno-dress {
-  display: block;
-  width: 100px; /* Ajusta si lo quieres más grande o más pequeño */
-  height: auto; /* Mantiene la proporción sin aplastarlo */
-  margin: 15px auto 20px; /* Lo centra y le da espacio */
-  object-fit: contain;
+.vinilo-centro {
+	display: grid;
+	place-items: center;
+	width: 32%;
+	height: 32%;
+	border-radius: 50%;
+	background: var(--wax-rose);
+	color: var(--wine);
+}
+.vinilo.reproduciendo,
+.musica-flotante.reproduciendo .mini-vinilo {
+	animation: girar 3s linear infinite;
+}
+@keyframes girar {
+	to {
+		transform: rotate(360deg);
+	}
+}
+.boton-musica {
+	border: 1px solid var(--champagne);
+	border-radius: 30px;
+	padding: 10px 24px;
+	background: transparent;
+	color: var(--text);
+}
+.musica-flotante {
+	position: fixed;
+	right: clamp(14px, 2vw, 30px);
+	bottom: clamp(14px, 2vw, 30px);
+	width: 66px;
+	height: 66px;
+	padding: 5px;
+	border: 2px solid var(--champagne);
+	border-radius: 50%;
+	background: #1b1b1b;
+	z-index: 600;
+	box-shadow: 0 8px 25px #0005;
+}
+.mini-vinilo {
+	width: 100%;
+	height: 100%;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	background: repeating-radial-gradient(circle, #111 0 3px, #333 4px, #111 6px);
+}
+.mini-vinilo img {
+	width: 58%;
+	height: 58%;
+	object-fit: cover;
+	border-radius: 50%;
+	border: 2px solid var(--champagne);
 }
 .adorno-corazon {
-  display: block;
-  width: 200px;
-  height: auto;
-  margin: 15px auto 20px;
-  object-fit: contain;
+	display: block;
+	width: clamp(110px, 15vw, 190px);
+	height: auto;
+	margin: 15px auto;
 }
-
-/* ===================================
-   INVITADO
-   Tarjeta con nombre del invitado
-=================================== */
+.adorno-dress {
+	width: clamp(90px, 12vw, 150px);
+	height: auto;
+	margin: 15px auto;
+}
+.tarjeta-invitado,
+.tarjeta-confirmacion,
+.tarjeta-detalle {
+	max-width: 570px;
+	margin: 25px auto;
+	padding: 25px 12px;
+}
 .tarjeta-invitado {
-  margin: 45px auto;
-  padding: 45px 25px;
-  max-width: 550px;
-  background: var(--surface);
-  border: 1px solid var(--champagne);
-  box-shadow: 0 15px 40px #00000008;
+	border-top: 1px solid var(--champagne);
+	border-bottom: 1px solid var(--champagne);
 }
-.tarjeta-invitado h3 {
-  font-family: "Playfair Display", serif;
-  font-size: 27px;
-  font-weight: 400;
-  margin: 15px 0;
-}
-.tarjeta-invitado p { font-size: 13px; }
-
-/* ===================================
-   FECHA
-   Fecha grande del evento
-=================================== */
 .fecha-grande {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin: 35px 0;
+	display: grid;
+	justify-items: center;
+	margin: 25px auto;
 }
-.fecha-grande span { font-size: 14px; letter-spacing: 4px; }
-.fecha-grande strong {
-  font-family: "Playfair Display", serif;
-  font-size: 110px;
-  line-height: 1.3;
-  font-weight: 400;
-  color: var(--champagne);
-}
-.hora-evento {
-  font-family: "Playfair Display", serif;
-  font-size: 20px;
-}
-
-/* ===================================
-   COUNTDOWN
-   Días / Horas / Min / Seg
-=================================== */
 .countdown-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-top: 30px;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0;
+	margin: 28px auto;
 }
 .tiempo {
-  padding: 5px 0;
-  background: transparent;
-  border: none;
+	padding: 10px 5px;
+}
+.tiempo:not(:last-child) {
+	border-right: 1px solid #96785d66;
 }
 .tiempo strong {
-  display: block;
-  font-family: "Playfair Display", serif;
-  font-size: clamp(24px, 5vw, 38px);
-  font-weight: 400;
-  color: var(--champagne);
+	display: block;
+	font:
+		400 clamp(25px, 3vw, 42px) "Playfair Display",
+		serif;
+	color: var(--champagne);
 }
-.tiempo span { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; }
-
-.tiempo:not(:last-child) {
-  border-right: 1px solid rgba(158, 129, 93, 0.35);
+.tiempo span {
+	font-size: 10px;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
 }
-
-
-/* ===================================
-   LUGAR
-   Tarjeta con foto, info y mapa
-=================================== */
-. tarjeta-lugar {
-margin: 40px auto;
-max-width: 650px;
-background: var (--surface);
-box-shadow: 0 15px 45px #0001;
-overflow: hidden;
-}
-.tarjeta-lugar img {
-  display: block;
-  width: 100%;
-  height: 300px;
-  object-fit: cover;
-}
-.tarjeta-lugar-info { padding: 35px 20px; }
-.tarjeta-lugar-info h3 {
-  font-family: "Playfair Display", serif;
-  font-size: 28px;
-  font-weight: 400;
-}
-.mapa { margin-top: 35px; border-radius: 10px; overflow: hidden; }
-.mapa iframe { display: block; width: 100%; height: 350px; border: 0; }
 .logo-lugar {
-  display: block;
-  max-width: 190px; /* Ajusta si quieres el logo más chico o más grande */
-  max-height: 55px; /* Evita que se haga muy alto si el logo es vertical */
-  width: auto;
-  height: auto;
-  margin: 0 auto 12px; /* Lo centra y le da espacio abajo */
-  object-fit: contain;
+	display: block;
+	width: min(190px, 70%);
+	height: auto;
+	object-fit: contain;
+	margin: 20px auto;
 }
-
-
-.tarjeta-lugar img[src*="jardin.png"] {
-  display: block;
-  width: 100%;
-  max-width: 340px; /* Ajusta este valor si la quieres un poco más grande o chica */
-  height: auto;     /* Respeta su proporción real sin recortar las orillas */
-  object-fit: contain;
-  margin: 0 auto 16px;
-}
-
-
-
-/* ===================================
-   DRESS CODE
-   Tarjeta de detalles y colores reservados
-=================================== */
-.tarjeta-detalle {
-  margin: 35px auto;
-  max-width: 550px;
-  background: var(--surface);
-  padding: 45px 25px;
-  border: 1px solid var(--champagne);
-}
-.icono-detalle { font-size: 45px; margin-bottom: 20px; }
-.tarjeta-detalle h3 {
-  font-family: "Playfair Display", serif;
-  font-size: 30px;
-  font-weight: 400;
+.imagen-jardin {
+	display: block;
+	width: min(100%, 460px);
+	height: auto;
+	object-fit: contain;
+	margin: 12px auto 25px;
 }
 .detalle-vestimenta {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px;
-  margin: 25px 0;
-  padding: 20px 10px;
-  border-top: 1px solid rgba(158, 129, 93, 0.28);
-  border-bottom: 1px solid rgba(158, 129, 93, 0.28);
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+	border-block: 1px solid #96785d44;
+	padding: 20px 0;
+	margin: 20px auto;
 }
-.grupo-vestimenta h4 {
-  font-family: "Playfair Display", serif;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--champagne);
-  margin: 0 0 6px;
+.detalle-vestimenta h4 {
+	font:
+		600 14px Montserrat,
+		sans-serif;
+	letter-spacing: 0.1em;
+	color: var(--wine);
 }
-.grupo-vestimenta p {
-  font-size: 13.5px;
-  line-height: 1.65;
-  margin: 0 !important;
-}
-.nota-reservados {
-  font-size: 13.5px;
-  font-style: italic;
-  color: var(--vintage-brown);
-  margin: 18px auto 10px !important;
-  max-width: 460px;
+.detalle-vestimenta p {
+	font-size: 13px;
 }
 .colores-reservados {
-  display: flex;
-  justify-content: center;
-  gap: 45px;
-  margin-top: 30px;
+	display: flex;
+	justify-content: center;
+	gap: 28px;
+	margin: 25px auto;
 }
-.colores-reservados > div { flex: 1; max-width: 180px; }
-.colores-reservados p { font-size: 12px; margin-top: 12px; }
+.colores-reservados > div {
+	flex: 1;
+	max-width: 180px;
+}
+.colores-reservados p {
+	font-size: 12px;
+}
 .color {
-  display: block;
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
-  margin: auto;
-  border: 2px solid #ddd;
+	display: block;
+	width: 56px;
+	height: 56px;
+	margin: auto;
+	border-radius: 50%;
+	border: 2px solid #ddd;
 }
-.color.blanco { background: #fff; }
-.color.azul { background: #245a73; border: 2px solid #1b4559; }
-
-
-/* ===================================
-   CONFIRMACIÓN - TARJETA BASE
-   El selector y botones viven en 07
-=================================== */
-.tarjeta-confirmacion {
-  margin: 35px auto;
-  padding: 45px 25px;
-  max-width: 550px;
-  background: #fffdf9;
-  border: 1px solid var(--champagne);
+.color.blanco {
+	background: white;
 }
-
-/* ===================================
-   DESPEDIDA
-   Cita final
-=================================== */
-.despedida blockquote {
-  margin: 45px auto;
-  max-width: 500px;
-  font-family: "Playfair Display", serif;
-  font-style: italic;
-  font-size: 17px;
-  border: 0;
-  padding: 0;
-  color: var(--text);
+.color.azul {
+	background: #245a73;
+	border-color: #1b4559;
 }
-
-/* ===================================
-   MESA DE REGALOS CON TARJETAS
-=================================== */
 .regalos-grid {
-  max-width: 560px;
-  margin: 35px auto 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 32px;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 15px;
+	margin: 28px auto;
+	align-items: stretch;
 }
-/* Fila superior: 2 tarjetas lado a lado */
-.regalos-tiendas {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  align-items: center;
-}
-/* Estilo de las imágenes de tarjetas */
 .tarjeta-regalo-img {
-  display: block;
-  width: 100%;
-  border-radius: 12px;
-  overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	background: #fffdf9;
+	padding: 12px;
+	border: 1px solid #c5a57566;
+	border-radius: 10px;
+	transition:
+		transform 0.25s,
+		box-shadow 0.25s;
 }
 .tarjeta-regalo-img:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 22px rgba(80,63,53,0.16);
+	transform: translateY(-5px);
+	box-shadow: 0 12px 25px #493b3222;
 }
 .tarjeta-regalo-img img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: cover;
+	width: 100%;
+	aspect-ratio: 1.5;
+	object-fit: contain;
 }
-/* Bloque inferior: Luna de miel */
-.regalos-luna {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  width: 100%;
+.tarjeta-regalo-img span {
+	font:
+		500 18px "Cormorant Garamond",
+		serif;
+	color: var(--wine);
 }
-.titulo-luna {
-  font-family: "Playfair Display", serif;
-  font-size: 28px;
-  font-weight: 500;
-  color: #7c4d25; /* Tono café dorado cálido */
-  margin: 0 0 14px;
-}
-.tarjeta-banco {
-  max-width: 260px; /* Mismo ancho que las tarjetas de arriba */
-  margin-bottom: 14px;
-}
-.tarjeta-banco:hover { transform: none; box-shadow: none; }
 .etiqueta-tarjeta {
-  font-family: "Playfair Display", serif;
-  font-size: 15px;
-  color: var(--text);
-  margin: 0 0 6px;
+	font:
+		italic 19px "Cormorant Garamond",
+		serif;
 }
-/* Píldora redondeada con borde café - para copiar CLABE / tarjeta */
 .pildora-tarjeta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border: 1.5px solid var(--vintage-brown);
-  border-radius: 999px;
-  padding: 8px 24px;
-  cursor: pointer;
-  transition: background-color 0.25s ease, transform 0.2s ease;
-  max-width: 100%;
-  box-sizing: border-box;
-  white-space: normal;
-  text-align: center;
-  overflow-wrap: anywhere;
+	padding: 10px 22px;
+	border: 1px solid var(--vintage-brown);
+	border-radius: 24px;
+	background: transparent;
+	color: var(--text);
 }
-.pildora-tarjeta:hover:not(:disabled) {
-  background-color: #f5eee6;
-  transform: scale(1.02);
-}
-.pildora-tarjeta code {
-  font-family: "Montserrat", sans-serif;
-  font-size: 16px;
-  font-weight: 400;
-  letter-spacing: 1px;
-  color: var(--text);
-  background: transparent;
-  padding: 0;
-  margin: 0;
-}
-
-/* ===================================
-   COLLAGE EDITORIAL DE RECUERDOS
-=================================== */
-.marco-encaje.marco-ancho {
-  max-width: 860px;
-}
-
 .collage-editorial {
-  display: grid;
-  grid-template-columns: 1.05fr 1.75fr 1.15fr;
-  gap: 14px;
-  width: 100%;
-  max-width: 820px;
-  margin: 25px auto 0;
-  align-items: start;
-  position: relative;
-  z-index: 3; /* Asegura que esté por encima del fondo del marco para recibir clics */
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	align-items: center;
+	gap: 10px;
+	margin-top: 30px;
 }
-
-.collage-editorial img {
-  display: block;
-  width: 100%;
-  object-fit: cover;
-  border-radius: 3px;
-  box-shadow: 0 8px 20px rgba(80, 63, 53, 0.12);
-  cursor: zoom-in;
-  pointer-events: auto;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+.polaroid {
+	min-width: 0;
+	margin: 0;
+	padding: 7px 7px 24px;
+	background: #fff;
+	box-shadow: 0 8px 20px #493b3229;
+	transform: rotate(-4deg);
+	transition:
+		transform 0.35s,
+		box-shadow 0.35s;
+	cursor: zoom-in;
 }
-
-.collage-editorial img:hover {
-  transform: scale(1.03);
-  box-shadow: 0 12px 26px rgba(80, 63, 53, 0.2);
+.polaroid:nth-child(even) {
+	transform: translateY(18px) rotate(5deg);
 }
-
-/* Columna Izquierda */
-.col-izq {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 14px;
-  margin-top: 14px;
+.polaroid-destacada {
+	transform: translateY(-12px) rotate(0deg);
 }
-
-.foto-c1 {
-  width: 90% !important;
-  aspect-ratio: 1 / 1;
+.polaroid:hover,
+.polaroid:nth-child(even):hover {
+	transform: translateY(-12px) rotate(0deg) scale(1.07);
+	z-index: 2;
+	box-shadow: 0 18px 30px #493b3233;
 }
-
-.foto-c2 {
-  width: 100%;
-  aspect-ratio: 4 / 3.2;
+.polaroid img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 3/4;
+	object-fit: cover;
 }
-
-/* Columna Central */
-.col-centro {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+.polaroid figcaption {
+	font:
+		italic clamp(12px, 1.3vw, 17px) "Cormorant Garamond",
+		serif;
+	padding-top: 7px;
 }
-
-.foto-c3 {
-  width: 100%;
-  aspect-ratio: 4 / 4.4;
+.cierre-foto-marco {
+	width: min(300px, 90%);
+	margin: 0 auto 30px;
+	padding: 10px 10px 25px;
+	background: white;
+	box-shadow: 0 15px 35px #493b3229;
 }
-
-.collage-pie {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding-left: 4px;
+.cierre-foto-marco img {
+	width: 100%;
+	aspect-ratio: 4/5;
+	object-fit: cover;
 }
-
-.collage-pie span:first-child {
-  font-family: "Montserrat", sans-serif;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 3px;
-  color: var(--text);
-  text-transform: uppercase;
+.cierre-separador {
+	color: var(--champagne);
+	font-size: 22px;
 }
-
-.linea-decorativa {
-  display: inline-block;
-  width: 45px;
-  height: 1px;
-  background-color: var(--vintage-brown);
+.cierre-nombres {
+	font-size: clamp(38px, 5vw, 60px);
 }
-
-/* Columna Derecha */
-.col-der {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-  margin-top: 26px;
-}
-
-.foto-c4 {
-  width: 100%;
-  aspect-ratio: 3 / 4.2;
-}
-
-.foto-c5 {
-  width: 85% !important;
-  aspect-ratio: 1 / 1;
-}
-
-/* Ajuste responsivo en celulares */
-@media (max-width: 600px) {
-  .collage-editorial {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  .col-centro {
-    grid-column: 1 / -1;
-    order: -1;
-  }
-
-  .col-izq,
-  .col-der {
-    margin-top: 0;
-    align-items: stretch;
-  }
-
-  .foto-c1,
-  .foto-c5 {
-    width: 100% !important;
-  }
-}
-
-/* ===================================
-   VISOR DE FOTO AMPLIADA (LIGHTBOX)
-=================================== */
-.visor-foto {
-  position: fixed;
-  inset: 0;
-  background: rgba(20, 28, 23, 0.88);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  z-index: 99999 !important;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
-}
-
-.visor-foto.activo {
-  opacity: 1 !important;
-  visibility: visible !important;
-  pointer-events: auto !important;
-}
-
-.visor-foto img {
-  max-width: min(92vw, 480px);
-  max-height: 82vh;
-  object-fit: contain;
-  border: 8px solid #fffdf9;
-  border-bottom-width: 28px;
-  border-radius: 4px;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
-  transform: scale(0.88);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.visor-foto.activo img {
-  transform: scale(1);
-}
-
-.cerrar-visor {
-  position: fixed;
-  top: 22px;
-  right: 22px;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgba(255, 253, 249, 0.95);
-  color: #2c3830;
-  border: none;
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-  z-index: 100000 !important;
-}
-
-.cerrar-visor:hover {
-  background: #ffffff;
-  transform: scale(1.08);
-}
-
-
-
-
-/* ===================================
-   PIE DE PÁGINA (FOOTER)
-=================================== */
-footer {
-  background-color: #f3ebe1; /* Tono crema ligeramente más cálido para cerrar la página */
-  border-top: 1px solid rgba(140,109,83,0.25); /* Línea divisoria sutil en tono bronce/café */
-  padding: 40px 20px 45px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-/* Primera línea: "Creado con amor por Sarai & Gerardo" */
-footer .etiqueta:first-child {
-  font-family: "Montserrat", sans-serif;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: var(--text);
-  margin: 0;
-}
-/* Segunda línea: "© 2026 Todos los derechos reservados" */
-footer .etiqueta:last-child {
-  font-family: "Montserrat", sans-serif;
-  font-size: 10px;
-  font-weight: 300;
-  letter-spacing: 1.5px;
-  text-transform: none;
-  color: var(--vintage-brown);
-  margin: 0;
-}
-
-/* ===================================
-   SCROLL ANIMATIONS
-   Reveal al bajar
-=================================== */
-.reveal {
-  opacity: 0;
-  transform: translateY(45px);
-  transition: opacity 1s ease, transform 1s ease;
-}
-.reveal.visible { opacity: 1; transform: translateY(0); }

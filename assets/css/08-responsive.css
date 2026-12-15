@@ -1,34 +1,164 @@
-/* ===================================
-   08 - RESPONSIVE
-   Aquí viven TODOS los @media,
-   para que no se te pierdan entre archivos
-=================================== */
-@media (max-width: 600px) {
-  .seccion { padding: 85px 20px; }
-  .portada { padding: 65px 15px; }
-  .countdown-grid { gap: 7px; }
-  .tiempo { padding: 15px 5px; }
-  .tiempo span { font-size: 9px; }
-  .fecha-grande strong { font-size: 85px; }
-  .tarjeta-lugar img { height: 230px; }
-  .colores-reservados { gap: 15px; }
-  /* Encaje más delgado en celular para que no se coma el contenido */
-  .marco-encaje { --grosor: 28px; --mitad: 14px; padding: calc(var(--grosor) + 14px); }
-  .boton-elegante, .boton-no-asistire { width: 100%; padding-left: 15px; padding-right: 15px; }
-  .botones-calendario { flex-direction: column; align-items: stretch; }
-  .boton-calendario { width: 100%; }
-  .collage-editorial { gap: 8px; }
-  .col-izq { margin-top: 10px; gap: 8px; }
-  .col-der { margin-top: 20px; gap: 8px; }
-  .collage-pie span:first-child { font-size: 7.5px; letter-spacing: 2px; }
-  .linea-decorativa { width: 28px; }
+/* Desktop: portada completa y fuentes equilibradas; móvil conserva diseño */
+@media (min-width: 901px) {
+	.portada {
+		min-height: 100svh;
+		padding: 65px 20px 100px;
+	}
+	.portada-contenido {
+		max-width: 920px;
+	}
+	.portada .titulo-romantico {
+		font-size: clamp(55px, 5vw, 84px);
+	}
+	.portada .texto-central {
+		max-width: 650px;
+	}
+	.escena-sobre {
+		margin-top: 40px;
+	}
+	.marco-encaje {
+		padding: 70px;
+	}
+	.marco-ancho {
+		padding: 65px;
+	}
+	.seccion {
+		padding: 110px 25px;
+	}
 }
-@media (max-width: 420px) {
-  .regalos-tiendas { gap: 12px; }
-  .tarjeta-banco { max-width: 220px; }
+@media (max-width: 900px) {
+	.collage-editorial {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 14px;
+	}
+	.polaroid-destacada {
+		grid-column: 2;
+	}
+	.regalos-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+@media (max-width: 600px) {
+	.seccion {
+		padding: 75px 15px;
+	}
+	.marco-encaje {
+		padding: 45px 22px;
+		margin: 30px auto;
+	}
+	.marco-ancho {
+		padding: 45px 18px;
+	}
+	.portada {
+		padding: 35px 15px 65px;
+	}
+	.portada .titulo-romantico {
+		font-size: clamp(44px, 12vw, 68px);
+	}
+	.portada .texto-central {
+		font-size: 19px;
+	}
+	.escena-sobre {
+		width: min(300px, 88vw);
+		height: 255px;
+	}
+	.sobre {
+		height: 205px;
+	}
+	.sobre-base,
+	.sobre-bolsillo {
+		height: 360px;
+	}
+	.sobre-solapa {
+		height: 205px;
+	}
+	.fotos-sobre img {
+		width: 88px;
+		height: 112px;
+	}
+	.sobre.abierto .fotos-sobre img:nth-child(1) {
+		transform: translateX(-110%) translateY(-130px) rotate(-12deg);
+	}
+	.sobre.abierto .fotos-sobre img:nth-child(2) {
+		transform: translateX(-50%) translateY(-155px);
+	}
+	.sobre.abierto .fotos-sobre img:nth-child(3) {
+		transform: translateX(10%) translateY(-130px) rotate(12deg);
+	}
+	.sobre.abierto .sobre-carta p {
+		transform: translateY(-265px);
+	}
+	.countdown-grid {
+		gap: 0;
+	}
+	.tiempo {
+		padding: 7px 3px;
+	}
+	.tiempo span {
+		font-size: 9px;
+	}
+	.detalle-vestimenta {
+		grid-template-columns: 1fr;
+	}
+	.regalos-grid {
+		grid-template-columns: 1fr;
+		max-width: 300px;
+		margin: 25px auto;
+	}
+	.tarjeta-regalo-img img {
+		height: 140px;
+		aspect-ratio: auto;
+	}
+	.collage-editorial {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 14px;
+	}
+	.polaroid-destacada {
+		grid-column: span 2;
+		width: 70%;
+		justify-self: center;
+		grid-row: 1;
+	}
+	.botones-calendario {
+		flex-direction: column;
+	}
+	.boton-elegante,
+	.boton-calendario {
+		width: 100%;
+	}
+	.musica-flotante {
+		width: 55px;
+		height: 55px;
+		right: 14px;
+		bottom: 14px;
+	}
+}
+@media (max-height: 780px) and (min-width: 901px) {
+	.portada {
+		min-height: unset;
+		padding-top: 35px;
+	}
+	.escena-sobre {
+		margin-top: 25px;
+	}
+	.reproductor {
+		margin-top: 25px;
+	}
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .vinilo.reproduciendo { animation: none; }
+	html {
+		scroll-behavior: auto;
+	}
+	.reveal {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+	.vinilo.reproduciendo,
+	.musica-flotante.reproduciendo .mini-vinilo {
+		animation: none;
+	}
+	.foto-voladora {
+		transition: none;
+	}
 }

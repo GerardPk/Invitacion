@@ -1,0 +1,81 @@
+/* Marcos y textura de papel; encaje sobre el papel */
+.marco-encaje {
+	position: relative;
+	width: min(100%, 720px);
+	margin: 45px auto;
+	padding: clamp(40px, 5vw, 72px);
+	background: var(--ivory) url("../../images/papel.jpg") center/400px repeat;
+	box-shadow: 0 20px 55px #493b3214;
+	isolation: isolate;
+}
+.marco-ancho {
+	width: min(100%, 1050px);
+}
+.marco-encaje::before,
+.marco-encaje::after {
+	content: "";
+	position: absolute;
+	left: -13px;
+	right: -13px;
+	height: 34px;
+	background: url("../../images/encaje-horizontal.png") center/auto 34px repeat-x;
+	pointer-events: none;
+}
+.marco-encaje::before {
+	top: -15px;
+}
+.marco-encaje::after {
+	bottom: -15px;
+}
+.sello-marco {
+	position: absolute;
+	top: 0;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 82px;
+	height: auto;
+	z-index: 2;
+	filter: drop-shadow(0 5px 10px #493b3233);
+}
+.boton-elegante,
+.boton-calendario,
+.boton-no-asistire {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	max-width: 100%;
+	padding: 13px 24px;
+	border-radius: 30px;
+	font:
+		600 12px/1.5 Montserrat,
+		sans-serif;
+	letter-spacing: 0.05em;
+	white-space: normal;
+	text-align: center;
+}
+.boton-elegante {
+	border: 1px solid var(--champagne);
+	background: var(--champagne);
+	color: white;
+	transition:
+		transform 0.25s,
+		background 0.25s;
+}
+.boton-elegante:hover:not(:disabled) {
+	transform: translateY(-3px);
+	background: var(--vintage-brown);
+}
+.boton-no-asistire,
+.boton-calendario {
+	border: 1px solid var(--vintage-brown);
+	color: var(--text);
+	background: transparent;
+}
+.boton-no-asistire {
+	display: flex;
+	margin: 15px auto;
+}
+.boton-calendario:hover,
+.boton-no-asistire:hover {
+	background: var(--ivory);
+}
