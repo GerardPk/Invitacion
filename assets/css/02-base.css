@@ -122,3 +122,24 @@ footer p {
 footer small {
 	color: var(--vintage-brown);
 }
+
+html:has(body.bloqueado),
+body.bloqueado {
+	overflow: hidden !important;
+	height: 100svh !important;
+	touch-action: none;
+}
+
+body.bloqueado .escena-sobre ~ *,
+body.bloqueado #portada ~ section {
+	display: none !important;
+}
+
+body.bloqueado #portada {
+	min-height: 100svh !important;
+	height: 100svh !important;
+	display: flex !important;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden !important;
+}
