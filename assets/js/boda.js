@@ -500,5 +500,55 @@ if (visor && fotoAmpliada && btnCerrar) {
   });
   
   
+  // ===================================
+// VISOR UNIVERSAL DE FOTOS (SOBRE + COLLAGE)
+// ===================================
+const visor = document.getElementById("visor-foto");
+const fotoAmpliada = document.getElementById("foto-ampliada");
+const btnCerrar = document.getElementById("cerrar-visor");
+const sobreBtn = document.getElementById("sobre");
+
+const abrirVisor = (src, alt) => {
+  if (!visor || !fotoAmpliada) return;
+  fotoAmpliada.src = src;
+  fotoAmpliada.alt = alt || "Recuerdo ampliado";
+  visor.classList.add("activo");
+  visor.setAttribute("aria-hidden", "false");
+};
+
+const cerrarVisor = () => {
+  if (!visor) return;
+  visor.classList.remove("activo");
+  visor.setAttribute("aria-hidden", "true");
+};
+
+if (visor && fotoAmpliada && btnCerrar) {
+  // 1. Fotos dentro del sobre (solo abren si el sobre está abierto)
+  document.querySelectorAll(".fotos-sobre img").forEach((foto) => {
+    foto.addEventListener("click", (e) => {
+      if (sobreBtn && !sobreBtn.classList.contains("abierto")) return;
+      e.stopPropagation();
+      abrirVisor(foto.src, foto.alt);
+    });
+  });
+
+  // 2. Fotos del collage de recuerdos
+  document.querySelectorAll(".collage-editorial img").forEach((foto) => {
+    foto.addEventListener("click", (e) => {
+      e.stopPropagation();
+      abrirVisor(foto.src, foto.alt);
+    });
+  });
+
+  // 3. Cerrar con botón tache (✕) o tocando el fondo oscuro
+  btnCerrar.addEventListener("click", cerrarVisor);
+  visor.addEventListener("click", (e) => {
+    if (e.target === visor) cerrarVisor();
+  });
+}
+
+
+
+  
   
 })();
