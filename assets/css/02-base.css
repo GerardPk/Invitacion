@@ -122,24 +122,25 @@ footer p {
 footer small {
 	color: var(--vintage-brown);
 }
-
-html:has(body.bloqueado),
-body.bloqueado {
-	overflow: hidden !important;
-	height: 100svh !important;
-	touch-action: none;
-}
-
-body.bloqueado .escena-sobre ~ *,
-body.bloqueado #portada ~ section {
+/* La portada inicial muestra solo el sobre, sin scroll hasta terminar la secuencia */
+body.bloqueado #portada .reproductor,
+body.bloqueado #portada .boton-elegante {
 	display: none !important;
 }
-
+body.bloqueado #contenidoInvitacion > .seccion,
+body.bloqueado #contenidoInvitacion > .separador-botanico,
+body.bloqueado #contenidoInvitacion > .separador-perlas {
+	display: none !important;
+}
+body.bloqueado {
+	overflow: hidden;
+	height: 100svh;
+}
 body.bloqueado #portada {
-	min-height: 100svh !important;
-	height: 100svh !important;
-	display: flex !important;
-	align-items: center;
-	justify-content: center;
-	overflow: hidden !important;
+	height: 100svh;
+	min-height: 100svh;
+	overflow: hidden;
+}
+body.bloqueado .portada-contenido {
+	transform: translateY(45px);
 }

@@ -81,7 +81,7 @@ export function iniciarInvitados() {
 	}
 	async function cargar() {
 		if (!token) {
-			//errorCarga("El enlace no incluye un token de invitación. Solicita tu enlace personal.");
+			errorCarga("El enlace no incluye un token de invitación. Solicita tu enlace personal.");
 			return;
 		}
 		try {
@@ -95,7 +95,7 @@ export function iniciarInvitados() {
 			$("boletos").textContent = `${d.boletos} lugar(es) reservado(s).`;
 			$("nombreConfirmacion").textContent = d.nombre;
 			$("lugaresDisponibles").textContent = `Lugares disponibles: ${d.boletos}`;
-			$("bloqueCalendario").hidden = !d.confirmado || cantidad <= 0;
+			$("bloqueCalendario").hidden = true;
 			estado.textContent = d.confirmado
 				? cantidad === 0
 					? "Has indicado que no podrás asistir."
@@ -183,6 +183,7 @@ export function iniciarInvitados() {
 			restaurarAlergias(alergias);
 			cantidadUI();
 			$("bloqueCalendario").hidden = n <= 0;
+			$("calendarioPopup").hidden = n <= 0;
 			estado.textContent =
 				n === 0 ? "Has indicado que no podrás asistir." : `Ya confirmaste ${n} persona(s).`;
 			popup(n);

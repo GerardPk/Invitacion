@@ -17,13 +17,20 @@ export function iniciarGaleria() {
 		render();
 	});
 	const dialog = $("modalFoto");
-	document.querySelectorAll(".collage-editorial img,.cierre-foto-marco img").forEach((img) =>
-		img.addEventListener("click", () => {
-			$("fotoAmpliada").src = img.src;
-			$("fotoAmpliada").alt = img.alt;
-			dialog.showModal();
-		}),
-	);
+	document
+		.querySelectorAll(
+			".collage-editorial img,.galeria-extra img,.cierre-foto-marco img,.fotos-sobre img",
+		)
+		.forEach((img) =>
+			img.addEventListener("click", (e) => {
+				if (img.closest(".fotos-sobre") && !$("sobre").classList.contains("abierto"))
+					return;
+				e.stopPropagation();
+				$("fotoAmpliada").src = img.src;
+				$("fotoAmpliada").alt = img.alt;
+				dialog.showModal();
+			}),
+		);
 	$("cerrarFoto").addEventListener("click", () => dialog.close());
 	dialog.addEventListener("click", (e) => {
 		if (e.target === dialog) dialog.close();

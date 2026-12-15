@@ -79,3 +79,36 @@
 .boton-no-asistire:hover {
 	background: var(--ivory);
 }
+/* Encaje original: tiras laterales y horizontales */
+.marco-encaje {
+	--grosor: 45px;
+	--mitad: 22.5px;
+	overflow: visible;
+	background: var(--ivory) url("../../images/papel.jpg") center/400px repeat;
+}
+.marco-encaje::before,
+.marco-encaje::after {
+	top: calc(var(--mitad) * -1);
+	bottom: calc(var(--mitad) * -1);
+	width: var(--grosor);
+	height: auto;
+	left: auto;
+	right: auto;
+	background: url("../../images/encaje-vertical.png") center/var(--grosor) auto repeat-y;
+	clip-path: polygon(0 0, 100% var(--grosor), 100% calc(100% - var(--grosor)), 0 100%);
+	z-index: 2;
+}
+.marco-encaje::before {
+	left: calc(var(--mitad) * -1);
+}
+.marco-encaje::after {
+	right: calc(var(--mitad) * -1);
+	transform: scaleX(-1);
+}
+.marco-encaje {
+	border-top: 22px solid transparent;
+	border-bottom: 22px solid transparent;
+	border-image-source: url("../../images/encaje-horizontal.png");
+	border-image-slice: 25 fill;
+	border-image-repeat: round;
+}

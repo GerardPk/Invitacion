@@ -3,6 +3,7 @@ import { $ } from "./ui.js";
 export function iniciarSobre(musica) {
 	const sobre = $("sobre");
 	if (!sobre) return;
+	window.scrollTo(0, 0);
 	let abierto = false;
 	const overlay = document.createElement("div");
 	overlay.className = "vuelo-fotos-overlay";
@@ -31,6 +32,9 @@ export function iniciarSobre(musica) {
 			.querySelector(".reproductor")
 			?.scrollIntoView({ behavior: "smooth", block: "center" });
 	};
+	$("descubrirInvitacion")?.addEventListener("click", (e) => {
+		if (!abierto) e.preventDefault();
+	});
 	sobre.addEventListener("click", () => {
 		if (abierto) return;
 		abierto = true;

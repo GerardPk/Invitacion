@@ -162,3 +162,23 @@
 		transition: none;
 	}
 }
+@media (max-width: 600px) {
+	.marco-encaje {
+		--grosor: 28px;
+		--mitad: 14px;
+	}
+	.galeria-extra {
+		grid-template-columns: 1fr;
+		max-width: 270px;
+		margin: 20px auto;
+	}
+	.galeria-extra figure:nth-child(2) {
+		transform: rotate(3deg);
+	}
+	.portada {
+		min-height: 100svh;
+	}
+	.vinilo {
+		aspect-ratio: 1/1 !important;
+	}
+}
