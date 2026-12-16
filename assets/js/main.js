@@ -6,6 +6,7 @@ import { iniciarGaleria } from "./galeria.js";
 import { iniciarCalendario } from "./calendario.js";
 import { iniciarInvitados } from "./invitado.js";
 import { FECHA_BODA } from "./config.js";
+import { iniciarExperiencia } from "./experiencia.js";
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 // El token se valida antes de mostrar el contenido.
 iniciarInvitados();
@@ -16,6 +17,7 @@ iniciarGaleria();
 iniciarCalendario();
 iniciarCopiar();
 configurarDialogo("modalHospedaje", "abrirHospedaje", "cerrarHospedaje");
+iniciarExperiencia();
 const fecha = new Date(FECHA_BODA).getTime();
 const cuenta = () => {
 	const d = Math.max(0, fecha - Date.now());
@@ -26,10 +28,10 @@ const cuenta = () => {
 		Math.floor((d % 60000) / 1000),
 	].forEach(
 		(n, i) =>
-			($(["dias", "horas", "minutos", "segundos"][i]).textContent = String(n).padStart(
-				2,
-				"0",
-			)),
+		($(["dias", "horas", "minutos", "segundos"][i]).textContent = String(n).padStart(
+			2,
+			"0",
+		)),
 	);
 };
 cuenta();

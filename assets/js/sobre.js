@@ -45,7 +45,7 @@ export function iniciarSobre(musica) {
 	});
 }
 
-const sobreBtn = document.getElementById("sobre");
+/*const sobreBtn = document.getElementById("sobre");
 const fotosSobre = document.querySelectorAll(".fotos-sobre img");
 const modalFoto = document.getElementById("modalFoto");
 const fotoAmpliada = document.getElementById("fotoAmpliada");
@@ -76,6 +76,6 @@ modalFoto.addEventListener("click", (e) => {
 	if (e.target === modalFoto) {
 		modalFoto.close();
 	}
-});
+});*/
 
 
