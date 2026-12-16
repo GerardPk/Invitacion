@@ -148,5 +148,5 @@ body.bloqueado #portada {
 	overflow: hidden;
 }
 body.bloqueado .portada-contenido {
-	transform: translateY(45px);
+	transform: translateY(0);
 }
