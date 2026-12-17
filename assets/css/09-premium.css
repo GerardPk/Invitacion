@@ -1243,3 +1243,36 @@
     }
 
 }
+
+/*** Flores***/
+
+.titulo-con-flores {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	
+	/* Tamaño exacto de la caja donde van las flores y el texto */
+	width: 100%;
+	max-width: 280px; /* Controla el tamaño total de las flores */
+	height: 150px;    /* Controla qué tan alto se ve el adorno floral */
+	margin: 0 auto 15px;
+	
+	/* Empuja un poco el texto hacia abajo para que caiga justo en el arco */
+	padding-top: 35px; 
+	isolation: isolate;
+}
+
+/* Aquí va la imagen de fondo (con fondo blanco transparente) */
+.titulo-con-flores::before {
+	content: "";
+	position: absolute;
+	inset: 0; /* Ocupa exactamente los 280px x 150px del título */
+	background-image: url("images/hojas-salvia.png"); /* <-- Pon aquí la ruta exacta de tu foto */
+	background-size: contain;
+	background-repeat: no-repeat;
+	background-position: center top;
+	mix-blend-mode: multiply; /* Borra el fondo blanco */
+	z-index: -1; /* Se va detrás de las letras */
+	pointer-events: none;
+}
