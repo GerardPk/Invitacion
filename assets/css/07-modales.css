@@ -1,4 +1,4 @@
-/* Diálogos y RSVP */
+/* Diálogos y visor */
 .modal-boda {
 	width: min(92vw, 680px);
 	max-height: 90vh;
@@ -31,7 +31,6 @@
 	background: white;
 	color: var(--wine);
 	font-size: 22px;
-	line-height: 1;
 }
 .carrusel {
 	display: flex;
@@ -77,85 +76,22 @@
 	max-height: 75vh;
 	object-fit: contain;
 }
-.selector-asistentes {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 25px;
-	margin: 25px auto;
-}
-.selector-asistentes button {
-	width: 48px;
-	height: 48px;
-	padding: 0;
-	border: 1px solid var(--champagne);
-	border-radius: 50%;
-	background: var(--paper);
-	color: var(--text);
-	font-size: 24px;
-}
-.selector-asistentes span {
-	min-width: 55px;
-	font:
-		400 48px "Playfair Display",
-		serif;
-	color: var(--champagne);
-}
-.nota-confirmacion {
-	font-size: 12px;
-	color: var(--vintage-brown);
-}
-.bloque-alergias {
-	padding: 15px;
-	background: #fff9;
-	border: 1px dashed var(--champagne);
-	margin: 18px auto;
-	text-align: left;
-}
-.item-alergia {
-	display: grid;
-	gap: 5px;
-	margin: 10px auto;
-}
-.item-alergia label {
-	font-size: 12px;
-}
-.item-alergia input {
-	width: 100%;
-	padding: 10px;
-	border: 1px solid var(--champagne);
-	border-radius: 5px;
-	font:
-		13px Montserrat,
-		sans-serif;
-	color: var(--text);
-	background: white;
-}
-.fecha-limite {
-	border-top: 1px solid var(--champagne);
-	padding-top: 20px;
-	margin-top: 25px;
-}
-.fecha-limite strong {
-	font:
-		500 22px "Cormorant Garamond",
-		serif;
-	color: var(--wine);
-}
-#estadoConfirmacion {
-	font:
-		italic 19px "Cormorant Garamond",
-		serif;
-	color: var(--wine);
-	margin-top: 20px;
-}
 .botones-calendario {
 	display: flex;
 	justify-content: center;
 	gap: 10px;
 	flex-wrap: wrap;
-	margin: 15px auto;
 }
-.modal-exito .titulo-romantico {
-	font-size: clamp(35px, 5vw, 60px);
+.modal-boda[open] {
+	animation: modalEntrada 0.4s ease both;
+}
+@keyframes modalEntrada {
+	from {
+		opacity: 0;
+		transform: scale(0.96);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
 }

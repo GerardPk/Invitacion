@@ -7,13 +7,16 @@
 	--wax-rose: #d99b98;
 	--wine: #783b4b;
 	--text: #493b32;
-	--raspberry: #cc3c57;
+	--sage: #a5ad8a;
 	--pink: #f0a0b5;
 	--coral: #fe897f;
 	--butter: #feeeb2;
 	--amber: #ed9c43;
-	--sage: #a5ad8a;
 	--marfil: var(--paper);
 	--dorado: var(--champagne);
 	--oscuro: var(--text);
+	--velocidad-hoja: 850ms;
+	--altura-sobre: 125px;
+	--ancho-flores: 320px;
+	--alto-flores: 185px;
 }

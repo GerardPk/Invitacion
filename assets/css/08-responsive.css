@@ -1,66 +1,24 @@
-/* Desktop: portada completa y fuentes equilibradas; móvil conserva diseño */
-@media (min-width: 901px) {
-	.portada {
-		min-height: 100svh;
-		padding: 65px 20px 100px;
-	}
-	.portada-contenido {
-		max-width: 920px;
-	}
-	.portada .titulo-romantico {
-		font-size: clamp(55px, 5vw, 84px);
-	}
-	.portada .texto-central {
-		max-width: 650px;
-	}
-	.escena-sobre {
-		margin-top: 40px;
-	}
-	.marco-encaje {
-		padding: 70px;
-	}
-	.marco-ancho {
-		padding: 65px;
-	}
-	.seccion {
-		padding: 110px 25px;
-	}
-}
-@media (max-width: 900px) {
-	.collage-editorial {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 14px;
-	}
-	.polaroid-destacada {
-		grid-column: 2;
-	}
-	.regalos-grid {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
-}
+/* Ajustes móviles centralizados */
 @media (max-width: 600px) {
 	.seccion {
-		padding: 75px 15px;
+		padding: 70px 15px;
 	}
 	.marco-encaje {
-		padding: 45px 22px;
+		--grosor: 28px;
+		--mitad: 14px;
+		padding: 43px 20px;
 		margin: 30px auto;
-	}
-	.marco-ancho {
-		padding: 45px 18px;
 	}
 	.portada {
 		padding: 35px 15px 65px;
 	}
 	.portada .titulo-romantico {
-		font-size: clamp(44px, 12vw, 68px);
-	}
-	.portada .texto-central {
-		font-size: 19px;
+		font-size: clamp(42px, 12vw, 65px);
 	}
 	.escena-sobre {
 		width: min(300px, 88vw);
 		height: 255px;
+		margin-top: 105px;
 	}
 	.sobre {
 		height: 205px;
@@ -88,61 +46,78 @@
 	.sobre.abierto .sobre-carta p {
 		transform: translateY(-265px);
 	}
-	.countdown-grid {
-		gap: 0;
+	.calendario-editorial {
+		grid-template-columns: 0.8fr 1.4fr;
+		gap: 10px;
 	}
-	.tiempo {
-		padding: 7px 3px;
+	.marco-video {
+		padding: 5px 5px 14px;
 	}
-	.tiempo span {
-		font-size: 9px;
+	.calendario-grid {
+		gap: 1px;
 	}
-	.detalle-vestimenta {
+	.calendario-grid span {
+		font-size: 13px;
+	}
+	.calendario-grid .dia-boda::before {
+		font-size: 39px;
+	}
+	.collage-editorial {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 15px;
+	}
+	.recuerdos-flor {
+		width: 85px;
+		left: -8px;
+	}
+	.recuerdos-mono {
+		width: 75px;
+		right: -8px;
+	}
+	.recuerdos-perlas {
+		width: 95px;
+	}
+	.galeria-extra {
 		grid-template-columns: 1fr;
+		max-width: 270px;
+		margin: 20px auto;
 	}
 	.regalos-grid {
 		grid-template-columns: 1fr;
 		max-width: 300px;
-		margin: 25px auto;
-	}
-	.tarjeta-regalo-img img {
-		height: 140px;
-		aspect-ratio: auto;
-	}
-	.collage-editorial {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 14px;
-	}
-	.polaroid-destacada {
-		grid-column: span 2;
-		width: 70%;
-		justify-self: center;
-		grid-row: 1;
-	}
-	.botones-calendario {
-		flex-direction: column;
 	}
 	.boton-elegante,
 	.boton-calendario {
-		width: 100%;
+		max-width: 100%;
 	}
 	.musica-flotante {
 		width: 55px;
-		height: 55px;
 		right: 14px;
 		bottom: 14px;
 	}
-}
-@media (max-height: 780px) and (min-width: 901px) {
-	.portada {
-		min-height: unset;
-		padding-top: 35px;
+	.inspiracion-vestimenta {
+		gap: 10px;
 	}
-	.escena-sobre {
-		margin-top: 25px;
+	.tarjeta-inspiracion img {
+		height: 150px;
 	}
-	.reproductor {
-		margin-top: 25px;
+	.tarjeta-inspiracion p {
+		font-size: 11px;
+	}
+	.titulo-con-flores {
+		--ancho-flores: 270px;
+		--alto-flores: 160px;
+	}
+	#hospedaje .marco-hexagonal {
+		width: min(94vw, 450px);
+		min-height: 450px;
+		padding: 100px 45px;
+	}
+	#hospedaje .marco-hexagonal .titulo-romantico {
+		font-size: 38px;
+	}
+	#hospedaje .adorno-hospedaje {
+		width: 65px;
 	}
 }
 @media (prefers-reduced-motion: reduce) {
@@ -158,27 +133,10 @@
 	.musica-flotante.reproduciendo .mini-vinilo {
 		animation: none;
 	}
+	.hoja-overlay img {
+		animation: none;
+	}
 	.foto-voladora {
 		transition: none;
-	}
-}
-@media (max-width: 600px) {
-	.marco-encaje {
-		--grosor: 28px;
-		--mitad: 14px;
-	}
-	.galeria-extra {
-		grid-template-columns: 1fr;
-		max-width: 270px;
-		margin: 20px auto;
-	}
-	.galeria-extra figure:nth-child(2) {
-		transform: rotate(3deg);
-	}
-	.portada {
-		min-height: 100svh;
-	}
-	.vinilo {
-		aspect-ratio: 1/1 !important;
 	}
 }

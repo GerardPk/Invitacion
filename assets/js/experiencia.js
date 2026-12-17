@@ -1,87 +1,28 @@
-/* ===================================
-   EXPERIENCIA DE INVITACIÓN
-
-   Responsabilidad:
-   Desbloquear los detalles después
-   de que el invitado toque la bandeja.
-
-   No modifica:
-   - Sobre
-   - Música
-   - Google Sheets
-   - Confirmaciones
-=================================== */
-
+// Desbloqueo de detalles al tomar la invitación de la bandeja.
+import { $ } from "./ui.js";
 export function iniciarExperiencia() {
-
-    const boton =
-        document.getElementById(
-            "descubrirDetalles"
-        );
-
-    const detalles =
-        document.getElementById(
-            "detallesBoda"
-        );
-
-    if (!boton || !detalles) {
-        return;
-    }
-
-    let desbloqueado = false;
-
-    boton.addEventListener("click", () => {
-
-        if (desbloqueado) {
-            return;
-        }
-
-        desbloqueado = true;
-
-        /* Mostrar secciones */
-
-        detalles.hidden = false;
-
-        boton.setAttribute(
-            "aria-expanded",
-            "true"
-        );
-
-        boton.textContent =
-            "♡ Nuestra historia continúa";
-
-        /* Esperar a que el navegador
-           incorpore las nuevas secciones */
-
-        requestAnimationFrame(() => {
-
-            requestAnimationFrame(() => {
-
-                const primeraSeccion =
-                    document.getElementById(
-                        "invitado-personalizado"
-                    );
-
-                if (primeraSeccion) {
-
-                    detalles.querySelectorAll(".reveal").forEach(elemento => {
-                        elemento.classList.add("visible");
-                    });
-
-                    primeraSeccion.scrollIntoView({
-
-                        behavior: "smooth",
-
-                        block: "start"
-
-                    });
-
-                }
-
-            });
-
-        });
-
-    });
-
+	const boton = $("tomarInvitacion"),
+		detalles = $("detallesBoda");
+	if (!boton || !detalles) return;
+	let ocupado = false;
+	boton.addEventListener("click", async () => {
+		if (ocupado) return;
+		ocupado = true;
+		const overlay = document.createElement("div");
+		overlay.className = "hoja-overlay";
+		overlay.setAttribute("role", "dialog");
+		overlay.setAttribute("aria-label", "Invitación ampliada");
+		const imagen = boton.querySelector("img").cloneNode();
+		overlay.append(imagen);
+		document.body.append(overlay);
+		const duracion = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 850;
+		await new Promise((r) => setTimeout(r, duracion + 550));
+		detalles.hidden = false;
+		$("tomarInvitacion").setAttribute("aria-expanded", "true");
+		overlay.remove();
+		requestAnimationFrame(() => {
+			$("invitado-personalizado").scrollIntoView({ behavior: "smooth", block: "start" });
+			ocupado = false;
+		});
+	});
 }

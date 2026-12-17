@@ -1,4 +1,4 @@
-/* Mantener familias elegidas: Tan Pearl local, Cormorant y Montserrat */
+/* Tipografía compartida; tamaños locales viven en cada sección */
 @font-face {
 	font-family: "Tan Pearl";
 	src: url("../../fonts/TanPearl.woff2") format("woff2");
@@ -6,83 +6,33 @@
 }
 .titulo-romantico {
 	font-family: "Tan Pearl", "Great Vibes", cursive;
-	font-size: clamp(3.4rem, calc(5vw + 1rem), 6.5rem);
+	font-size: clamp(3rem, 5vw + 1rem, 6rem);
 	font-weight: 400;
 	line-height: 1.25;
 	color: var(--wine);
-	letter-spacing: normal;
-	text-transform: none;
 	margin: 10px auto 22px;
 	overflow-wrap: break-word;
 }
 .etiqueta {
 	font:
-		600 clamp(10px, calc(0.8vw + 8px), 13px)/1.7 Montserrat,
+		600 clamp(10px, 0.8vw + 8px, 13px)/1.7 Montserrat,
 		sans-serif;
 	letter-spacing: 0.22em;
-	text-transform: uppercase;
 	color: var(--vintage-brown);
+	text-transform: uppercase;
 }
 .texto-central {
 	max-width: 620px;
-	margin: 20px auto !important;
+	margin: 16px auto !important;
 	font:
-		italic 500 clamp(19px, calc(1.15vw + 13px), 24px)/1.65 "Cormorant Garamond",
+		italic 500 clamp(18px, 1.15vw + 12px, 23px)/1.55 "Cormorant Garamond",
 		serif;
-	color: var(--text);
 }
-.subtitulo-seccion,
-.tarjeta-confirmacion h3,
-.tarjeta-invitado h3 {
+.subtitulo-seccion {
 	font:
-		500 clamp(24px, calc(2vw + 15px), 36px)/1.35 "Cormorant Garamond",
+		500 clamp(23px, 2vw + 15px, 35px)/1.35 "Cormorant Garamond",
 		serif;
 	color: var(--wine);
-}
-.fecha-grande strong {
-	font:
-		400 clamp(90px, 10vw, 145px)/1.1 "Playfair Display",
-		serif;
-	color: var(--champagne);
-}
-.fecha-grande span {
-	font:
-		500 clamp(14px, 1.5vw, 18px) Montserrat,
-		sans-serif;
-	letter-spacing: 0.25em;
-}
-.hora-evento {
-	font:
-		italic 500 clamp(22px, 2vw, 30px) "Cormorant Garamond",
-		serif;
-}
-.nota-reservados {
-	font:
-		italic 20px/1.5 "Cormorant Garamond",
-		serif;
-}
-.marco-encaje blockquote {
-	font:
-		italic 500 clamp(19px, calc(1.5vw + 12px), 26px)/1.65 "Cormorant Garamond",
-		serif;
-	margin: 28px auto;
-	color: var(--wine);
-}
-.marco-encaje blockquote small {
-	font:
-		600 11px Montserrat,
-		sans-serif;
-	letter-spacing: 0.16em;
-}
-.cierre-mensaje {
-	font:
-		italic 500 clamp(20px, calc(1.5vw + 13px), 27px)/1.6 "Cormorant Garamond",
-		serif;
-}
-.cierre-despedida {
-	font:
-		italic 22px "Cormorant Garamond",
-		serif;
 }
 .instruccion {
 	font-size: 13px;

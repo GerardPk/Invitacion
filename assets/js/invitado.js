@@ -1,4 +1,4 @@
-// Google Sheets: consulta, restricciones, RSVP y popup solo tras verificación.
+// Validación del token, lectura Google Sheets, RSVP y verificación posterior al POST.
 import { API } from "./config.js";
 import { $ } from "./ui.js";
 export function iniciarInvitados() {
@@ -49,13 +49,15 @@ export function iniciarInvitados() {
 	}
 	function alergiasTexto(n) {
 		if (!n) return "";
-		const a = Array.from(lista.querySelectorAll("input"))
-			.slice(0, n)
-			.map((x, i) => (x.value.trim() ? `Asistente ${i + 1}: ${x.value.trim()}` : null))
-			.filter(Boolean);
-		return a.join(" | ") || "Sin restricciones";
+		return (
+			Array.from(lista.querySelectorAll("input"))
+				.slice(0, n)
+				.map((x, i) => (x.value.trim() ? `Asistente ${i + 1}: ${x.value.trim()}` : null))
+				.filter(Boolean)
+				.join(" | ") || "Sin restricciones"
+		);
 	}
-	function restaurarAlergias(s) {
+	function restaurar(s) {
 		valores = [];
 		if (!s || s === "Sin restricciones") return;
 		for (const part of s.split(" | ")) {
@@ -90,7 +92,7 @@ export function iniciarInvitados() {
 				throw Error("Cantidad de lugares inválida");
 			invitado = d;
 			cantidad = d.confirmado ? Number(d.asistentes) : Number(d.boletos);
-			restaurarAlergias(d.alergias);
+			restaurar(d.alergias);
 			$("nombre").textContent = d.nombre;
 			$("boletos").textContent = `${d.boletos} lugar(es) reservado(s).`;
 			$("nombreConfirmacion").textContent = d.nombre;
@@ -114,7 +116,6 @@ export function iniciarInvitados() {
 			);
 		}
 	}
-	// Form POST sin CORS de lectura; la consulta GET verifica el resultado.
 	function enviar(n, alergias) {
 		return new Promise((resolve, reject) => {
 			const frame = document.createElement("iframe");
@@ -160,15 +161,6 @@ export function iniciarInvitados() {
 		}
 		return false;
 	}
-	function popup(n) {
-		$("tituloConfirmacion").textContent =
-			n === 0 ? "Gracias por avisarnos" : "¡Nos vemos en nuestra boda!";
-		$("textoConfirmacion").textContent =
-			n === 0
-				? "Lamentaremos no contar con tu presencia. Gracias por responder."
-				: `Tu asistencia ha quedado registrada: ${n} lugar(es) confirmado(s).`;
-		$("modalConfirmacion").showModal();
-	}
 	async function guardar(n) {
 		if (!invitado || !invitado.confirmacionAbierta || guardando) return;
 		const alergias = n > 0 ? alergiasTexto(n) : "";
@@ -180,13 +172,19 @@ export function iniciarInvitados() {
 			await enviar(n, alergias);
 			if (!(await verificar(n, alergias))) throw Error("No se pudo verificar el guardado");
 			cantidad = n;
-			restaurarAlergias(alergias);
+			restaurar(alergias);
 			cantidadUI();
 			$("bloqueCalendario").hidden = n <= 0;
 			$("calendarioPopup").hidden = n <= 0;
 			estado.textContent =
 				n === 0 ? "Has indicado que no podrás asistir." : `Ya confirmaste ${n} persona(s).`;
-			popup(n);
+			$("tituloConfirmacion").textContent =
+				n === 0 ? "Gracias por avisarnos" : "¡Nos vemos en nuestra boda!";
+			$("textoConfirmacion").textContent =
+				n === 0
+					? "Lamentaremos no contar con tu presencia. Gracias por responder."
+					: `Tu asistencia ha quedado registrada: ${n} lugar(es) confirmado(s).`;
+			$("modalConfirmacion").showModal();
 		} catch (e) {
 			console.error(e);
 			estado.textContent =

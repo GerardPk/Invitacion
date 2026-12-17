@@ -1,14 +1,13 @@
-/* Sobre ilustrado: se conservan las imágenes originales */
+/* Sobre y secuencia de fotos */
 .escena-sobre {
 	width: min(400px, 88vw);
 	height: 290px;
-	margin: 150px auto 10px; /* Espacio arriba fijo desde antes de abrirse */
+	margin: var(--altura-sobre) auto 10px;
 	position: relative;
 	perspective: 1000px;
 	display: flex;
-	align-items: flex-end; /* Mantiene el sobre abajo desde el inicio */
+	align-items: flex-end;
 }
-
 .sobre {
 	position: relative;
 	display: block;
@@ -28,7 +27,6 @@
 	left: 0;
 	width: 100%;
 	background-size: 100% 100%;
-	background-position: center;
 	background-repeat: no-repeat;
 	pointer-events: none;
 }
@@ -50,9 +48,7 @@
 	height: 225px;
 	background-image: url("../../images/sobre-cerrado.png");
 	z-index: 4;
-	transition:
-		opacity 0.4s,
-		transform 0.4s;
+	transition: opacity 0.4s;
 }
 .sobre-carta {
 	position: absolute;
@@ -73,50 +69,39 @@
 	opacity: 0;
 	transform: translateX(-50%) scale(0.75);
 	transition:
-		transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+		transform 0.9s,
 		opacity 0.45s;
 }
 .sobre-carta p {
 	position: absolute;
 	bottom: 26px;
-	left: 0;
 	width: 100%;
 	font:
-		400 clamp(24px, 2.5vw, 32px) "Great Vibes",
+		28px "Great Vibes",
 		cursive;
 	color: #382e2b;
-	text-shadow:
-		0 0 8px white,
-		0 0 4px white;
 	opacity: 0;
 	transition:
 		transform 0.7s,
 		opacity 0.7s;
 }
-.sello-imagen {
-	position: absolute;
-	width: 60px;
-	left: 50%;
-	bottom: 70px;
-	transform: translateX(-50%);
-	z-index: 5;
-}
 .sobre.abierto .sobre-base,
-.sobre.abierto .sobre-bolsillo {
+.sobre.abierto .sobre-bolsillo,
+.sobre.abierto .fotos-sobre img {
 	opacity: 1;
 }
-.sobre.abierto .sobre-solapa,
-.sobre.abierto .sello-imagen {
+.sobre.abierto .sobre-solapa {
 	opacity: 0;
 }
 .sobre.abierto .fotos-sobre img {
-	opacity: 1;
+	pointer-events: auto;
+	cursor: zoom-in;
 }
 .sobre.abierto .fotos-sobre img:nth-child(1) {
 	transform: translateX(-115%) translateY(-155px) rotate(-12deg);
 }
 .sobre.abierto .fotos-sobre img:nth-child(2) {
-	transform: translateX(-50%) translateY(-185px) rotate(1deg);
+	transform: translateX(-50%) translateY(-185px);
 }
 .sobre.abierto .fotos-sobre img:nth-child(3) {
 	transform: translateX(15%) translateY(-155px) rotate(12deg);
@@ -167,11 +152,3 @@
 	opacity: 0;
 	transform: translateY(-90px) scale(0.8) rotate(8deg);
 }
-
-/* Permite hacer clic en las fotos únicamente cuando el sobre está abierto */
-.sobre.abierto .fotos-sobre img {
-	opacity: 1;
-	pointer-events: auto;
-	cursor: pointer;
-}
-

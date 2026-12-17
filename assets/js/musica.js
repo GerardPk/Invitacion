@@ -1,42 +1,35 @@
-// Un solo elemento audio controla el vinilo grande y el flotante.
+// Control único del audio: sobre, vinilo, botón y control flotante.
 import { $ } from "./ui.js";
 export function iniciarMusica() {
 	const audio = $("audioBoda"),
-		vinilo = $("vinilo"),
-		btn = $("controlMusica"),
-		flotante = $("musicaFlotante");
-	if (!audio) return { play: async () => {} };
-	const sync = () => {
+		flotante = $("musicaFlotante"),
+		vinilo = $("vinilo");
+	const actualizar = () => {
 		const on = !audio.paused;
 		vinilo?.classList.toggle("reproduciendo", on);
 		flotante?.classList.toggle("reproduciendo", on);
 		vinilo?.setAttribute("aria-pressed", String(on));
 		flotante?.setAttribute("aria-pressed", String(on));
-		btn.textContent = on ? "❚❚ Pausar música" : "▶ Reproducir";
+		if ($("controlMusica")) $("controlMusica").textContent = on ? "❚❚ Pausar" : "▶ Reproducir";
 	};
-	async function play() {
+	const play = async () => {
 		try {
-			$("errorMusica").textContent = "";
-			audio.muted = false;
 			await audio.play();
 		} catch (e) {
-			console.error(e);
-			$("errorMusica").textContent = "No se pudo reproducir el audio.";
+			console.warn("Reproducción bloqueada:", e);
+			if ($("errorMusica"))
+				$("errorMusica").textContent = "Toca reproducir para escuchar nuestra canción.";
 		}
-	}
-	function toggle() {
-		if (audio.paused) play();
-		else audio.pause();
-	}
-	[vinilo, btn, flotante].forEach((x) => x?.addEventListener("click", toggle));
-	["play", "pause", "ended"].forEach((ev) => audio.addEventListener(ev, sync));
-	audio.addEventListener("error", () => {
-		$("errorMusica").textContent = "No se pudo cargar musica/cancion.mp3";
-		sync();
-	});
+		actualizar();
+	};
+	const alternar = () => (audio.paused ? play() : audio.pause());
+	["vinilo", "controlMusica", "musicaFlotante"].forEach((id) =>
+		$(id)?.addEventListener("click", alternar),
+	);
+	audio.addEventListener("play", actualizar);
+	audio.addEventListener("pause", actualizar);
 	return {
 		play,
-		toggle,
 		mostrarFlotante: () => {
 			flotante.hidden = false;
 		},

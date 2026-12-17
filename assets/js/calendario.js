@@ -1,15 +1,18 @@
-// Un evento y tres alarmas para ICS. Google Calendar abre formulario de evento.
+// Google Calendar y descarga ICS con recordatorios.
 import { CALENDARIO } from "./config.js";
 import { $ } from "./ui.js";
 export function iniciarCalendario() {
-	const c = CALENDARIO,
-		u = new URL("https://calendar.google.com/calendar/render");
-	u.searchParams.set("action", "TEMPLATE");
-	u.searchParams.set("text", c.titulo);
-	u.searchParams.set("dates", `${c.inicio}/${c.fin}`);
-	u.searchParams.set("details", c.descripcion);
-	u.searchParams.set("location", c.lugar);
-	$("btnGoogleCalendar").href = u.toString();
+	const c = CALENDARIO;
+	const url = new URL("https://calendar.google.com/calendar/render");
+	for (const [k, v] of Object.entries({
+		action: "TEMPLATE",
+		text: c.titulo,
+		dates: `${c.inicio}/${c.fin}`,
+		details: c.descripcion,
+		location: c.lugar,
+	}))
+		url.searchParams.set(k, v);
+	$("btnGoogleCalendar").href = url.toString();
 	$("btnAppleCalendar").addEventListener("click", () => {
 		const escape = (s) =>
 			s
@@ -47,14 +50,13 @@ export function iniciarCalendario() {
 				"END:VALARM",
 			);
 		lines.push("END:VEVENT", "END:VCALENDAR");
-		const blob = new Blob([lines.join("\r\n") + "\r\n"], {
-			type: "text/calendar;charset=utf-8",
-		});
-		const url = URL.createObjectURL(blob);
+		const blobUrl = URL.createObjectURL(
+			new Blob([lines.join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" }),
+		);
 		const a = document.createElement("a");
-		a.href = url;
+		a.href = blobUrl;
 		a.download = "Boda-Sahian-Gerardo.ics";
 		a.click();
-		setTimeout(() => URL.revokeObjectURL(url), 1000);
+		setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
 	});
 }

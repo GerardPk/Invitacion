@@ -1,4 +1,4 @@
-/* Base: sin reglas del antiguo Dimension que sobrescriban tipografías */
+/* Reglas globales y visibilidad */
 html {
 	scroll-behavior: smooth;
 }
@@ -23,12 +23,32 @@ body.boda-page {
 .boda-page a {
 	text-decoration: none;
 }
-.boda-page button,
-.boda-page a {
-	-webkit-tap-highlight-color: transparent;
-}
 .boda-page [hidden] {
 	display: none !important;
+}
+.contenido {
+	width: min(100%, 1100px);
+	margin: auto;
+}
+.seccion {
+	min-height: 70vh;
+	padding: 85px 24px;
+	display: grid;
+	place-items: center;
+	text-align: center;
+	background: var(--surface);
+	overflow-x: clip;
+}
+.portada {
+	min-height: 100svh;
+	padding: 45px 20px 80px;
+	display: grid;
+	place-items: center;
+	text-align: center;
+	background: radial-gradient(circle at 20% 20%, #fffaf3, transparent 50%), var(--paper);
+}
+.portada-contenido {
+	max-width: 900px;
 }
 .pantalla-bloqueo {
 	min-height: 100svh;
@@ -39,64 +59,29 @@ body.boda-page {
 }
 .bloqueado {
 	overflow: hidden;
+	height: 100svh;
+}
+.bloqueado #portada {
+	height: 100svh;
+	overflow: hidden;
 }
 .bloqueado #portada .reproductor,
 .bloqueado #portada .boton-elegante {
-	visibility: hidden;
+	display: none !important;
 }
-.contenido {
-	width: min(100%, 1100px);
-	margin: auto;
-}
-.seccion {
-	min-height: 75vh;
-	padding: 100px 28px;
-	display: grid;
-	place-items: center;
-	text-align: center;
-	background: var(--surface);
-	overflow-x: clip; /* Evita scroll horizontal accidental sin cortar el sello arriba */
-}
-
-/* Alternancia apagada, todo claro como pediste */
-/*.seccion:nth-of-type(even) {
-	background: var(--paper);
-}*/
-
-/* AQUÍ YA NO VA NADA DE MARCO-ENCAJE, ESO VIVE SOLO EN EL ARCHIVO DE MARCOS */
-
-.portada {
-	min-height: 100svh;
-	padding: 50px 20px 90px;
-	text-align: center;
-	display: grid;
-	place-items: center;
-	background: radial-gradient(circle at 20% 20%, #fffaf3, transparent 50%), var(--paper);
-}
-.portada-contenido {
-	max-width: 900px;
+.bloqueado #contenidoInvitacion > .seccion {
+	display: none !important;
 }
 .reveal {
 	opacity: 0;
-	transform: translateY(36px);
+	transform: translateY(30px);
 	transition:
-		opacity 0.9s ease,
-		transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+		opacity 1s,
+		transform 1s;
 }
 .reveal.visible {
 	opacity: 1;
 	transform: none;
-}
-.reveal.visible .marco-encaje {
-	animation: marcoEntrada 0.85s ease both;
-}
-@keyframes marcoEntrada {
-	from {
-		filter: brightness(0.94);
-	}
-	to {
-		filter: brightness(1);
-	}
 }
 .sr-only {
 	position: absolute;
@@ -127,26 +112,4 @@ footer p {
 }
 footer small {
 	color: var(--vintage-brown);
-}
-/* La portada inicial muestra solo el sobre, sin scroll hasta terminar la secuencia */
-body.bloqueado #portada .reproductor,
-body.bloqueado #portada .boton-elegante {
-	display: none !important;
-}
-body.bloqueado #contenidoInvitacion > .seccion,
-body.bloqueado #contenidoInvitacion > .separador-botanico,
-body.bloqueado #contenidoInvitacion > .separador-perlas {
-	display: none !important;
-}
-body.bloqueado {
-	overflow: hidden;
-	height: 100svh;
-}
-body.bloqueado #portada {
-	height: 100svh;
-	min-height: 100svh;
-	overflow: hidden;
-}
-body.bloqueado .portada-contenido {
-	transform: translateY(0);
 }
