@@ -451,21 +451,32 @@
 	gap: 15px;
 	margin: 28px auto;
 }
+/* 1. Evita que la tarjeta corte el contenido por debajo */
 .tarjeta-regalo-img {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	padding: 12px;
-	border: 1px solid #c5a57566;
-	background: #fffdf9;
-	border-radius: 10px;
-	color: var(--wine);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: auto;       /* Libera cualquier altura fija que esté cortando abajo */
+  min-height: 0;
+  overflow: visible;  /* Muestra todo el contenido sin recortes */
 }
+
+/* 2. Iguala el tamaño responsivo de las 3 imágenes sin recortarlas */
 .tarjeta-regalo-img img {
-	width: 100%;
-	aspect-ratio: 1.5;
-	object-fit: contain;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10; /* Misma proporción para las 3 (cambia a 1 / 1 si tus tarjetas son cuadradas) */
+  object-fit: contain;   /* Evita que se recorte la imagen por arriba o por abajo */
+  display: block;
 }
+
+.img-regalo {
+  width: 100%;
+  aspect-ratio: 16 / 9; /* Ajusta la proporción a tu gusto */
+  object-fit: cover;
+  display: block;
+}
+
 .pildora-tarjeta {
 	padding: 10px 22px;
 	border: 1px solid var(--vintage-brown);
@@ -473,6 +484,7 @@
 	background: transparent;
 	color: var(--text);
 }
+
 #confirmacion .titulo-romantico {
 	font-size: clamp(38px, 5vw, 65px);
 }
