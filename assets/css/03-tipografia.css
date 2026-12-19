@@ -43,10 +43,10 @@
 	text-transform: uppercase;
 }
 .texto-central {
-	max-width: 620px;
+	max-width: 750px;
 	margin: 16px auto !important;
 	font:
-		italic 500 clamp(18px, 1.15vw + 12px, 23px)/1.55 "Cormorant Garamond",
+		italic 500 clamp(12px, 1.15vw + 12px, 23px)/1.55 "Cormorant Garamond",
 		serif;
 }
 .subtitulo-seccion {
