@@ -6,13 +6,34 @@
 }
 .titulo-romantico {
 	font-family: "Tan Pearl", "Great Vibes", cursive;
-	font-size: clamp(3rem, 5vw + 1rem, 6rem);
+	font-size: clamp(2.2rem, 3.7vw + 0.75rem, 4.45rem);
 	font-weight: 400;
 	line-height: 1.25;
+	word-spacing: 0.29em; /* Más espacio entre palabras */
+	letter-spacing: 0.02em; /* Un toque sutil de aire entre letras */
 	color: var(--wine);
 	margin: 10px auto 22px;
+	text-align: center;
 	overflow-wrap: break-word;
 }
+
+.titulo-romantico .inicial {
+	font-size: 1.35em;
+	line-height: 1.1;
+	display: inline-block;
+}
+
+.titulo-romantico .ampersand {
+	display: block; /* Coloca el & en su propio renglón, como en la imagen */
+	font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+	font-style: italic;
+	font-weight: 300;
+	font-size: 1.15em;
+	line-height: 0.75;
+	margin: -0.22em 0 0.08em; /* Sube el & sin pegarlo tanto a Gerardo */
+}
+
+
 .etiqueta {
 	font:
 		600 clamp(10px, 0.8vw + 8px, 13px)/1.7 Montserrat,
