@@ -161,7 +161,7 @@
 /* ===================================
    FOTOGRAFÍAS OCULTAS
    HASTA ABRIR EL SOBRE
-=================================== */
+===================================
 
 .sobre:not(.abierto) .fotos-sobre img {
     opacity: 0;
@@ -175,7 +175,7 @@
     pointer-events: auto;
 }
 
-/* Evitar que la carta aparezca antes de abrir */
+/* Evitar que la carta aparezca antes de abrir 
 
 .sobre:not(.abierto) .sobre-carta p {
     opacity: 0;
