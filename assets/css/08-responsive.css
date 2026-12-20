@@ -81,10 +81,6 @@
 		max-width: 270px;
 		margin: 20px auto;
 	}
-	.regalos-grid {
-  grid-template-columns: 1fr;
-  max-width: 300px;
-  gap: 24px; /* Separa verticalmente cada tarjeta en el celular */
 }
 
 	.boton-elegante,
@@ -221,6 +217,89 @@
     body.bloqueado .escena-sobre {
         margin-top: 15px;
         height: 190px;
+    }
+
+}
+
+/* ===================================
+   MESA DE REGALOS - RESPONSIVE
+
+   Liverpool y Amazon arriba.
+   Luna de miel centrada abajo.
+
+   Las tres tarjetas tienen
+   exactamente el mismo tamaño.
+=================================== */
+
+@media (max-width: 600px) {
+
+    /* Contenedor de las tarjetas */
+
+    #regalos .regalos-grid {
+        display: grid;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 14px;
+
+        width: 100%;
+        max-width: 340px;
+
+        margin: 25px auto;
+
+        justify-items: center;
+        align-items: center;
+    }
+
+
+    /* Las tres tarjetas */
+
+    #regalos .tarjeta-regalo-img {
+        width: 100%;
+        height: 125px;
+
+        padding: 5px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background: transparent;
+        border: none;
+
+        overflow: visible;
+    }
+
+
+    /* Imágenes sin recortes */
+
+    #regalos .tarjeta-regalo-img img {
+        display: block;
+
+        width: 100%;
+        height: 100%;
+
+        aspect-ratio: auto;
+
+        object-fit: contain;
+    }
+
+
+    /* Tercera tarjeta centrada */
+
+    #regalos .tarjeta-regalo-img:nth-child(3) {
+        grid-column: 1 / -1;
+
+        width: calc((100% - 14px) / 2);
+
+        justify-self: center;
+    }
+
+
+    /* Ocultar espacios vacíos de los span */
+
+    #regalos .tarjeta-regalo-img span:empty {
+        display: none;
     }
 
 }
