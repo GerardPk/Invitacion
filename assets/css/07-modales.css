@@ -95,3 +95,119 @@
 		transform: scale(1);
 	}
 }
+
+/* ===================================
+   MODALES VINTAGE
+=================================== */
+
+#modalInspiracion,
+#modalHospedaje,
+#modalConfirmacion {
+    background:
+        linear-gradient(
+            rgba(255, 249, 240, 0.88),
+            rgba(247, 239, 227, 0.88)
+        ),
+        url("../../images/papel.jpg")
+        center / 350px repeat;
+
+    border: 1px solid var(--champagne);
+    border-radius: 5px;
+
+    box-shadow:
+        0 25px 65px #0005,
+        inset 0 0 0 7px var(--ivory),
+        inset 0 0 0 9px #c5a57566;
+}
+
+/* Títulos */
+
+#modalInspiracion h2,
+#modalHospedaje h2 {
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 500;
+
+    color: var(--wine);
+
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+/* Carrusel */
+
+#modalInspiracion .carrusel {
+    padding: 15px;
+
+    background: rgba(255, 252, 247, 0.65);
+
+    border: 1px solid #c5a57566;
+}
+
+#modalInspiracion .carrusel img {
+    max-width: 100%;
+    max-height: 55vh;
+
+    object-fit: contain;
+
+    filter: drop-shadow(0 8px 15px #493b3222);
+}
+
+/* Hospedaje */
+
+#modalHospedaje .lista-hoteles {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 10px;
+}
+
+#modalHospedaje .tarjeta-hotel {
+    padding: 15px 10px;
+
+    background: rgba(255, 252, 247, 0.75);
+
+    border: 1px solid #c5a57577;
+    border-radius: 3px;
+}
+
+#modalHospedaje .tarjeta-hotel h3 {
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 19px;
+    line-height: 1.2;
+
+    color: var(--wine);
+}
+
+#modalHospedaje .tarjeta-hotel p {
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+#modalHospedaje .tarjeta-hotel .boton-elegante {
+    padding: 7px 12px;
+    font-size: 10px;
+}
+
+/* Móvil */
+
+@media (max-width: 600px) {
+
+    #modalHospedaje .lista-hoteles {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    #modalHospedaje .tarjeta-hotel h3 {
+        font-size: 16px;
+    }
+
+    #modalHospedaje .modal-contenido {
+        padding: 45px 15px 25px;
+    }
+
+}
