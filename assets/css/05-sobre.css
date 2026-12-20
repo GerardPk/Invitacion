@@ -161,8 +161,7 @@
 /* ===================================
    FOTOGRAFÍAS OCULTAS
    HASTA ABRIR EL SOBRE
-===================================
-
+===================================*/ 
 .sobre:not(.abierto) .fotos-sobre img {
     opacity: 0;
     visibility: hidden;
@@ -175,7 +174,7 @@
     pointer-events: auto;
 }
 
-/* Evitar que la carta aparezca antes de abrir 
+/* Evitar que la carta aparezca antes de abrir*/
 
 .sobre:not(.abierto) .sobre-carta p {
     opacity: 0;
@@ -188,7 +187,7 @@
 
 /* ===================================
    BOTÓN CERRAR ANIMACIÓN
-===================================
+=================================== */
 
 .cerrar-animacion-sobre {
     position: fixed;
@@ -211,4 +210,4 @@
     z-index: 1001;
 
     box-shadow: 0 8px 25px #0004;
-}*/
+}
