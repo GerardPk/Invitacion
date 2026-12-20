@@ -84,8 +84,6 @@ export function iniciarSobre(musica) {
 
             overlay.appendChild(clon);
 
-            await esperar(10);
-
             if (cancelar) break;
 
             clon.classList.add("al-frente");
