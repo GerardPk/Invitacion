@@ -28,8 +28,8 @@
 		<link rel="stylesheet" href="assets/css/09-premium.css" />
 		<link rel="stylesheet" href="assets/css/08-responsive.css" />
 	</head>
-	<body class="boda-page bloqueado">
-		<div id="pantallaBloqueo" class="pantalla-bloqueo" role="status">
+	<body class="boda-page">
+		<div id="pantallaBloqueo bloqueado" class="pantalla-bloqueo" role="status">
 			<div class="marco-encaje">
 				<span class="borde-horizontal"></span
 				><img class="sello-marco" src="images/sello-rosa.png" alt="" />
@@ -880,6 +880,17 @@
 				><img id="fotoAmpliada" src="images/collage1.jpg" alt="Fotografía ampliada" />
 			</div>
 		</dialog>
+		
+		<!-- Cerrar la secuencia de fotografías del sobre -->
+<button
+    id="cerrarAnimacionSobre"
+    class="cerrar-animacion-sobre"
+    type="button"
+    aria-label="Cerrar animación de fotografías"
+    hidden>
+    ×
+</button>
+		
 		<script type="module" src="assets/js/main.js"></script>
 	</body>
 </html>

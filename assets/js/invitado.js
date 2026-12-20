@@ -111,9 +111,7 @@ export function iniciarInvitados() {
 			requestAnimationFrame(() => window.scrollTo(0, 0));
 		} catch (e) {
 			console.error(e);
-			errorCarga(
-				"No pudimos validar tu invitación. Verifica el enlace e intenta nuevamente.",
-			);
+			errorCarga("No pudimos validar tu invitación. Verifica el enlace e intenta nuevamente.",);
 		}
 	}
 	function enviar(n, alergias) {
