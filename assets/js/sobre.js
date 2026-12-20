@@ -84,7 +84,7 @@ export function iniciarSobre(musica) {
 
             overlay.appendChild(clon);
 
-            await esperar(80);
+            await esperar(10);
 
             if (cancelar) break;
 
