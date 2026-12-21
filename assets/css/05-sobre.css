@@ -211,3 +211,84 @@
 
     box-shadow: 0 8px 25px #0004;
 }
+
+/* ===================================
+   DECORACIONES DEL SOBRE
+=================================== */
+
+.decoraciones-sobre {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 6;
+
+    pointer-events: none;
+}
+
+.decoracion-sobre {
+    position: absolute;
+
+    display: block;
+
+    width: clamp(65px, 15vw, 120px);
+    height: auto;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(0 5px 10px rgba(73, 59, 50, 0.2));
+
+    opacity: 0;
+
+    transition:
+        opacity 0.7s ease,
+        transform 0.8s ease;
+}
+
+/* Flor izquierda */
+
+.flor-sobre {
+    left: -5%;
+    bottom: 0;
+
+    transform: translateY(25px) rotate(-20deg);
+}
+
+/* Perlas centrales */
+
+.perlas-sobre {
+    left: 50%;
+    bottom: 8%;
+
+    transform:
+        translateX(-50%)
+        translateY(20px);
+}
+
+/* Hojas derechas */
+
+.hojas-sobre {
+    right: -5%;
+    bottom: 0;
+
+    transform: translateY(25px) rotate(15deg);
+}
+
+/* Mostrar después de abrir */
+
+.escena-sobre:has(.sobre.abierto) .decoracion-sobre {
+    opacity: 1;
+}
+
+.escena-sobre:has(.sobre.abierto) .flor-sobre {
+    transform: translateY(0) rotate(-20deg);
+}
+
+.escena-sobre:has(.sobre.abierto) .perlas-sobre {
+    transform: translateX(-50%) translateY(0);
+}
+
+.escena-sobre:has(.sobre.abierto) .hojas-sobre {
+    transform: translateY(0) rotate(15deg);
+}
