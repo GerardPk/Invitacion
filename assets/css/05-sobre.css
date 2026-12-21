@@ -225,7 +225,7 @@
 .decoracion-sobre {
   position: absolute;
   display: block;
-  width: clamp(95px, 22vw, 175px);
+  width: clamp(120px, 28vw, 220px);
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 5px 10px rgba(73, 59, 50, 0.2));
@@ -236,21 +236,22 @@
 /* Flor izquierda */
 .flor-sobre {
   left: -5%;
-  bottom: 12%;
+  bottom: 18%;
   transform: translateY(25px) rotate(-20deg);
 }
 
 /* Perlas centrales */
 .perlas-sobre {
   left: 50%;
-  bottom: 20%;
+  bottom: 13%;
+  width: clamp(95px, 21vw, 165px);
   transform: translateX(-50%) translateY(20px);
 }
 
 /* Hojas derechas */
 .hojas-sobre {
   right: -5%;
-  bottom: 12%;
+  bottom: 18%;
   transform: translateY(25px) rotate(15deg);
 }
 
