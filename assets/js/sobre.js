@@ -24,12 +24,17 @@ export function iniciarSobre(musica) {
         new Promise(resolve => setTimeout(resolve, ms));
 
 
+
     // ===================================
     // FINALIZAR SECUENCIA
     // ===================================
-
+    
+    let finalizado = false;
     function finalizar() {
-
+        if (finalizado) return;
+        
+        finalizado = true;
+        
         overlay.classList.remove("activo");
         overlay.replaceChildren();
 
@@ -124,7 +129,7 @@ export function iniciarSobre(musica) {
 
         musica.play();
 
-        setTimeout(secuencia, 6000);
+        setTimeout(secuencia, 350);
 
     });
 

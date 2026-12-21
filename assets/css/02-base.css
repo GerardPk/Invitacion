@@ -30,14 +30,39 @@ body.boda-page {
 	width: min(100%, 1100px);
 	margin: auto;
 }
+/* ===================================
+   FONDO EXTERIOR DE LAS SECCIONES
+
+   Textura independiente del papel
+   que ya tienen los marcos de encaje.
+=================================== */
+
 .seccion {
-	min-height: 70vh;
-	padding: 85px 24px;
-	display: grid;
-	place-items: center;
-	text-align: center;
-	background: var(--surface);
-	overflow-x: clip;
+    min-height: 70vh;
+
+    padding: 85px 24px;
+
+    display: grid;
+    place-items: center;
+
+    text-align: center;
+
+    background-color: var(--surface);
+
+    background-image:
+        linear-gradient(
+            rgba(255, 252, 247, 0.85),
+            rgba(255, 252, 247, 0.85)
+        ),
+        url("../../images/textura-fondo.png");
+
+    background-repeat: repeat;
+
+    background-position: center;
+
+    background-size: auto, 450px;
+
+    overflow-x: clip;
 }
 .portada {
 	min-height: 100svh;
