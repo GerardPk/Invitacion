@@ -228,7 +228,7 @@
   display: block;
   margin-top: 6px;
   /* Aumentado de 10px a responsivo entre 11px y 14px */
-  font-size: 10px;
+  font-size: 7px;
   letter-spacing: 1.5px; /* Le da un toque más elegante */
   text-transform: uppercase;
 }
