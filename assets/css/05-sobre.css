@@ -250,6 +250,7 @@
 
 /* Hojas derechas */
 .hojas-sobre {
+  width: clamp(90px, 21.6vw, 165px);
   right: -18%;
   bottom: 8%;
   transform: translateY(25px) rotate(15deg);
