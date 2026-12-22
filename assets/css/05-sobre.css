@@ -237,13 +237,13 @@
 .flor-sobre {
   left: -8%;
   bottom: 8%;
-  transform: translateY(25px) rotate(-20deg);
+  transform: translateY(25px) rotate(-10deg);
 }
 
 /* Corazón de encaje y sello central */
 .perlas-sobre {
   left: 50%;
-  bottom: 7%;
+  bottom: 15%;
   width: clamp(115px, 26vw, 190px);
   transform: translateX(-50%) translateY(20px);
 }
