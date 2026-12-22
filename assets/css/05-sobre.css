@@ -235,7 +235,7 @@
 
 /* Flor izquierda */
 .flor-sobre {
-  left: -8%;
+  left: -5%;
   bottom: 8%;
   transform: translateY(25px) rotate(-10deg);
 }
