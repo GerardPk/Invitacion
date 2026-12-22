@@ -202,27 +202,37 @@
 		serif;
 }
 .countdown-grid {
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	margin: 20px auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 650px; /* Evita que se estire demasiado en pantallas gigantes */
+  margin: 30px auto;
 }
+
 .tiempo {
-	padding: 8px 4px;
+  padding: 16px 8px; /* Más espacio interno */
 }
+
 .tiempo:not(:last-child) {
-	border-right: 1px solid #96785d66;
+  border-right: 1px solid #96785d66;
 }
+
 .tiempo strong {
-	display: block;
-	font:
-		clamp(25px, 3vw, 42px) "Playfair Display",
-		serif;
-	color: var(--champagne);
+  display: block;
+  /* Aumentado de (25px, 3vw, 42px) a (38px, 6vw, 64px) */
+  font: clamp(38px, 6vw, 64px) "Playfair Display", serif;
+  line-height: 1.1; /* Evita exceso de espacio vertical arriba y abajo */
+  color: var(--champagne);
 }
+
 .tiempo span {
-	font-size: 10px;
-	text-transform: uppercase;
+  display: block;
+  margin-top: 6px;
+  /* Aumentado de 10px a responsivo entre 11px y 14px */
+  font-size: clamp(11px, 1.5vw, 14px);
+  letter-spacing: 1.5px; /* Le da un toque más elegante */
+  text-transform: uppercase;
 }
+
 .seccion-fotografia {
 	position: relative;
 	min-height: 85svh;
