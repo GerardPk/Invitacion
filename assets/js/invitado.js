@@ -81,39 +81,233 @@ export function iniciarInvitados() {
 		$("contenidoInvitacion").hidden = true;
 		document.body.classList.remove("bloqueado");
 	}
-	async function cargar() {
-		if (!token) {
-			errorCarga("El enlace no incluye un token de invitación. Solicita tu enlace personal.");
-			return;
-		}
-		try {
-			const d = await consulta();
-			if (!Number.isInteger(Number(d.boletos)) || Number(d.boletos) < 0)
-				throw Error("Cantidad de lugares inválida");
-			invitado = d;
-			cantidad = d.confirmado ? Number(d.asistentes) : Number(d.boletos);
-			restaurar(d.alergias);
-			$("nombre").textContent = d.nombre;
-			$("boletos").textContent = `${d.boletos} lugar(es) reservado(s).`;
-			$("nombreConfirmacion").textContent = d.nombre;
-			$("lugaresDisponibles").textContent = `Lugares disponibles: ${d.boletos}`;
-			$("bloqueCalendario").hidden = true;
-			estado.textContent = d.confirmado
-				? cantidad === 0
-					? "Has indicado que no podrás asistir."
-					: `Ya confirmaste ${cantidad} persona(s).`
-				: "";
-			if (!d.confirmacionAbierta)
-				estado.textContent = "El periodo de confirmación ha finalizado.";
-			$("pantallaBloqueo").hidden = true;
-			$("contenidoInvitacion").hidden = false;
-			cantidadUI();
-			requestAnimationFrame(() => window.scrollTo(0, 0));
-		} catch (e) {
-			console.error(e);
-			errorCarga("No pudimos validar tu invitación. Verifica el enlace e intenta nuevamente.",);
-		}
-	}
+	/* ===================================
+   CARGAR Y VALIDAR INVITADO
+
+   1. Validar token.
+   2. Consultar Google Sheets.
+   3. Validar respuesta.
+   4. Actualizar interfaz.
+   5. Mostrar invitación.
+=================================== */
+
+async function cargar() {
+
+    // ===================================
+    // 1. VALIDAR TOKEN
+    // ===================================
+
+    if (!token) {
+
+        console.error(
+            "No se recibió el token en la URL"
+        );
+
+        errorCarga(
+            "El enlace no incluye un token válido."
+        );
+
+        return;
+    }
+
+
+    // ===================================
+    // 2. CONSULTAR GOOGLE SHEETS
+    // ===================================
+
+    let d;
+
+    try {
+
+        console.log(
+            "Consultando información del invitado..."
+        );
+
+        d = await consulta();
+
+        console.log(
+            "Respuesta de Google Sheets:",
+            {
+                nombre: d.nombre,
+                boletos: d.boletos,
+                confirmado: d.confirmado,
+                asistentes: d.asistentes
+            }
+        );
+
+    } catch (error) {
+
+        console.error(
+            "ERROR CONSULTANDO GOOGLE SHEETS:",
+            error
+        );
+
+        errorCarga(
+            "No pudimos consultar tu invitación. Intenta nuevamente."
+        );
+
+        return;
+    }
+
+
+    // ===================================
+    // 3. VALIDAR INFORMACIÓN RECIBIDA
+    // ===================================
+
+    if (
+        !d ||
+        !d.nombre ||
+        !Number.isInteger(Number(d.boletos)) ||
+        Number(d.boletos) < 0
+    ) {
+
+        console.error(
+            "Respuesta inválida de Google Sheets:",
+            d
+        );
+
+        errorCarga(
+            "La información de tu invitación está incompleta."
+        );
+
+        return;
+    }
+
+
+    // ===================================
+    // 4. VALIDAR ELEMENTOS HTML
+    // ===================================
+
+    const elementosObligatorios = [
+
+        "nombre",
+        "boletos",
+        "nombreConfirmacion",
+        "lugaresDisponibles",
+        "cantidadAsistentes",
+        "estadoConfirmacion",
+        "bloqueCalendario",
+        "contenidoInvitacion",
+        "pantallaBloqueo"
+
+    ];
+
+    const elementosFaltantes =
+        elementosObligatorios.filter(
+            id => !$(id)
+        );
+
+    if (elementosFaltantes.length > 0) {
+
+        console.error(
+            "ELEMENTOS HTML FALTANTES:",
+            elementosFaltantes
+        );
+
+        errorCarga(
+            "Ocurrió un problema al cargar la invitación."
+        );
+
+        return;
+    }
+
+
+    // ===================================
+    // 5. PREPARAR INFORMACIÓN
+    // ===================================
+
+    invitado = d;
+
+    cantidad = d.confirmado
+        ? Number(d.asistentes)
+        : Number(d.boletos);
+
+    restaurar(d.alergias);
+
+
+    // ===================================
+    // 6. ACTUALIZAR INFORMACIÓN
+    // ===================================
+
+    try {
+
+        $("nombre").textContent =
+            d.nombre;
+
+        $("boletos").textContent =
+            `${d.boletos} lugar(es) reservado(s).`;
+
+        $("nombreConfirmacion").textContent =
+            d.nombre;
+
+        $("lugaresDisponibles").textContent =
+            `Lugares disponibles: ${d.boletos}`;
+
+
+        // Estado de confirmación
+
+        estado.textContent = d.confirmado
+
+            ? cantidad === 0
+
+                ? "Has indicado que no podrás asistir."
+
+                : `Ya confirmaste ${cantidad} persona(s).`
+
+            : "";
+
+
+        if (!d.confirmacionAbierta) {
+
+            estado.textContent =
+                "El periodo de confirmación ha finalizado.";
+
+        }
+
+
+        // Calendario oculto hasta confirmar
+
+        $("bloqueCalendario").hidden = true;
+
+
+        // Actualizar asistentes y alergias
+
+        cantidadUI();
+
+    } catch (error) {
+
+        console.error(
+            "ERROR ACTUALIZANDO EL HTML:",
+            error
+        );
+
+        errorCarga(
+            "No pudimos mostrar correctamente tu invitación."
+        );
+
+        return;
+    }
+
+
+    // ===================================
+    // 7. MOSTRAR INVITACIÓN
+    // ===================================
+
+    $("pantallaBloqueo").hidden = true;
+
+    $("contenidoInvitacion").hidden = false;
+
+    console.log(
+        "INVITACIÓN VALIDADA CORRECTAMENTE"
+    );
+
+    requestAnimationFrame(() => {
+
+        window.scrollTo(0, 0);
+
+    });
+
+}
 	function enviar(n, alergias) {
 		return new Promise((resolve, reject) => {
 			const frame = document.createElement("iframe");
