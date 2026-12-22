@@ -4,7 +4,9 @@
 	--mitad: 16px;
 	/* Ajusta estos dos valores según el tono que busques */
 	--encaje-filtro: brightness(0.55) sepia(0.45) hue-rotate(310deg) saturate(1.4);
-	--encaje-sombra: drop-shadow(0 1px 2px rgba(73, 59, 50, 0.28));
+/* En tu definición de variables */
+    --encaje-sombra: brightness(0) invert(1) drop-shadow(0 1px 2px rgba(73, 59, 50, 0.28));
+
 
 	position: relative;
 	width: min(calc(100% - 64px), 620px);
