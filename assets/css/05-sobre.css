@@ -225,7 +225,7 @@
 .decoracion-sobre {
   position: absolute;
   display: block;
-  width: clamp(120px, 28vw, 220px);
+  width: clamp(150px, 36vw, 260px);
   height: auto;
   object-fit: contain;
   filter: drop-shadow(0 5px 10px rgba(73, 59, 50, 0.2));
@@ -235,24 +235,24 @@
 
 /* Flor izquierda */
 .flor-sobre {
-  left: -6%;
-  bottom: 18%;
-  transform: translateY(25px);
+  left: -8%;
+  bottom: 8%;
+  transform: translateY(25px) rotate(-20deg);
 }
 
-/* Sello, encaje y perlas centrales */
+/* Corazón de encaje y sello central */
 .perlas-sobre {
   left: 50%;
-  bottom: 16%;
-  width: clamp(110px, 24vw, 185px);
+  bottom: 7%;
+  width: clamp(115px, 26vw, 190px);
   transform: translateX(-50%) translateY(20px);
 }
 
-/* Flores y follaje derecho */
+/* Hojas derechas */
 .hojas-sobre {
-  right: -6%;
-  bottom: 12%;
-  transform: translateY(25px);
+  right: -8%;
+  bottom: 8%;
+  transform: translateY(25px) rotate(15deg);
 }
 
 /* Mostrar después de abrir */
@@ -261,7 +261,7 @@
 }
 
 .escena-sobre:has(.sobre.abierto) .flor-sobre {
-  transform: translateY(0);
+  transform: translateY(0) rotate(-20deg);
 }
 
 .escena-sobre:has(.sobre.abierto) .perlas-sobre {
@@ -269,6 +269,5 @@
 }
 
 .escena-sobre:has(.sobre.abierto) .hojas-sobre {
-  transform: translateY(0);
+  transform: translateY(0) rotate(15deg);
 }
-
