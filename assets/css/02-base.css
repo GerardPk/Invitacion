@@ -190,6 +190,21 @@ body.boda-page,
    No impide descargas mediante DevTools.
 =================================== */
 
+
+/* ===================================
+   PROTECCIÓN VISUAL
+   FOTOGRAFÍAS Y REPRODUCTOR
+
+   Evita selección, arrastre y
+   menú contextual en iPhone.
+=================================== */
+
+.portada-album,
+.vinilo,
+.vinilo-centro,
+.mini-vinilo,
+.mini-vinilo img,
+.portada-texto,
 .fotos-sobre img,
 .seccion-fotografia img,
 .collage-editorial img,
@@ -198,10 +213,9 @@ body.boda-page,
 #fotoAmpliada {
 
     -webkit-user-drag: none;
-    user-select: none;
+
     -webkit-user-select: none;
+    user-select: none;
+
     -webkit-touch-callout: none;
 }
-
-
-
