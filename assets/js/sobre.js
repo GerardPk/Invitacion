@@ -99,7 +99,7 @@ export function iniciarSobre(musica) {
 
             clon.classList.add("saliendo");
 
-            await esperar(450);
+            await esperar(550);
 
             clon.remove();
 
@@ -129,7 +129,7 @@ export function iniciarSobre(musica) {
 
         musica.play();
 
-        setTimeout(secuencia, 650);
+        setTimeout(secuencia, 850);
 
     });
 

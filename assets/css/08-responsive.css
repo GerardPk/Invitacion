@@ -222,6 +222,94 @@
 }
 
 /* ===================================
+   BOTONES CON TEXTO
+   Estilo oficial: "Continua ↓"
+
+   Se excluyen controles circulares,
+   botones del sobre y del reproductor.
+=================================== */
+
+.boton-elegante,
+.boton-inspiracion,
+.boton-calendario,
+.pildora-tarjeta {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    max-width: 100%;
+
+    padding: 13px 24px;
+
+    background: var(--champagne);
+    color: white;
+
+    border: 1px solid var(--champagne);
+    border-radius: 30px;
+
+    font-family: "Montserrat", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    letter-spacing: 0.05em;
+    text-transform: none;
+    text-decoration: none;
+
+    text-align: center;
+    white-space: normal;
+
+    box-shadow: none;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        background-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Hover uniforme */
+
+@media (hover: hover) {
+
+    .boton-elegante:hover:not(:disabled),
+    .boton-inspiracion:hover:not(:disabled),
+    .boton-calendario:hover:not(:disabled),
+    .boton-no-asistire:hover:not(:disabled),
+    .pildora-tarjeta:hover:not(:disabled) {
+
+        background: var(--vintage-brown);
+        color: white;
+
+        transform: translateY(-3px);
+
+        box-shadow:
+            0 10px 24px rgba(73, 59, 50, 0.15);
+    }
+}
+
+/* Estado deshabilitado */
+
+.boton-elegante:disabled,
+.boton-inspiracion:disabled,
+.boton-calendario:disabled,
+.boton-no-asistire:disabled,
+.pildora-tarjeta:disabled {
+
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+
+
+
+
+/* ===================================
    MESA DE REGALOS - MÓVIL
 
    Dos tarjetas arriba.
