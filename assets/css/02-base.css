@@ -182,3 +182,26 @@ body.boda-page,
     background-color: var(--surface);
 }*/
 
+
+/* ===================================
+   PROTECCIÓN VISUAL DE FOTOGRAFÍAS
+
+   Evita arrastrar y seleccionar imágenes.
+   No impide descargas mediante DevTools.
+=================================== */
+
+.fotos-sobre img,
+.seccion-fotografia img,
+.collage-editorial img,
+.galeria-extra img,
+.cierre-foto-marco img,
+#fotoAmpliada {
+
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+
+
