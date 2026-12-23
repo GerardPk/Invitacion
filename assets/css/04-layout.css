@@ -92,12 +92,12 @@
 	text-align: center;
 }
 .boton-elegante {
-	border: 1px solid var(--champagne);
-	background: var(--champagne);
-	color: white;
-	transition:
-		transform 0.3s,
-		background 0.3s;
+  border: 1px solid var(--champagne);
+  background: var(--champagne);
+  color: white;
+  transition: transform 0.3s, background 0.3s;
+  margin-top: 15px; /* Separa el botón de los elementos de arriba */
+  display: inline-block; /* Asegura que el margen superior funcione si es una etiqueta <a> */
 }
 .boton-elegante:hover {
 	transform: translateY(-3px);

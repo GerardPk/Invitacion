@@ -153,11 +153,6 @@
 	transform: translateY(-90px) scale(0.8) rotate(8deg);
 }
 
-
-
-
-
-
 /* ===================================
    FOTOGRAFÍAS OCULTAS
    HASTA ABRIR EL SOBRE
@@ -175,7 +170,6 @@
 }
 
 /* Evitar que la carta aparezca antes de abrir*/
-
 .sobre:not(.abierto) .sobre-carta p {
     opacity: 0;
     visibility: hidden;
@@ -188,27 +182,19 @@
 /* ===================================
    BOTÓN CERRAR ANIMACIÓN
 =================================== */
-
 .cerrar-animacion-sobre {
     position: fixed;
-
     top: max(20px, env(safe-area-inset-top));
     right: 20px;
-
     width: 45px;
     height: 45px;
-
     border: 1px solid var(--champagne);
     border-radius: 50%;
-
     background: var(--ivory);
     color: var(--wine);
-
     font-size: 28px;
     line-height: 1;
-
     z-index: 1001;
-
     box-shadow: 0 8px 25px #0004;
 }
 
@@ -218,8 +204,8 @@
 .decoraciones-sobre {
   position: absolute;
   inset: 0;
-  z-index: 6;
   pointer-events: none;
+  /* Se quitó z-index: 6 de aquí para que cada elemento controle su propia capa */
 }
 
 .decoracion-sobre {
@@ -233,26 +219,29 @@
   transition: opacity 0.7s ease, transform 0.8s ease;
 }
 
-/* Flor izquierda */
+/* Flor izquierda (al frente del sobre) */
 .flor-sobre {
   left: -6%;
   bottom: 18%;
   transform: translateY(25px);
+  z-index: 6;
 }
 
-/* Sello, encaje y perlas centrales */
+/* Sello, encaje y perlas centrales (dentro del sobre, como saliendo) */
 .perlas-sobre {
   left: 50%;
   bottom: 25%;
-  width: clamp(110px, 24vw, 185px);
+  width: clamp(180px, 24vw, 185px);
   transform: translateX(-50%) translateY(20px);
+  z-index: 0; /* Queda entre .sobre-base (1) y .sobre-bolsillo (3) */
 }
 
-/* Flores y follaje derecho */
+/* Flores y follaje derecho (al frente del sobre) */
 .hojas-sobre {
   right: -6%;
   bottom: 5%;
   transform: translateY(25px);
+  z-index: 6;
 }
 
 /* Mostrar después de abrir */

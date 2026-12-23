@@ -129,7 +129,7 @@ export function iniciarSobre(musica) {
 
         musica.play();
 
-        setTimeout(secuencia, 350);
+        setTimeout(secuencia, 650);
 
     });
 
